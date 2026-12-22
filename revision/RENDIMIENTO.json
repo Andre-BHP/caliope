@@ -1,471 +1,482 @@
 {
  "url": "http://127.0.0.1:4310/",
- "fecha": "2026-12-22T18:20:14.733Z",
+ "fecha": "2026-12-22T19:42:20.373Z",
  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004628) Direct3D11 vs_5_0 ps_5_0, D3D11)",
  "medidas": [
   {
    "equipo": "escritorio",
    "ronda": 1,
-   "carga": 63,
+   "carga": 62,
    "escena": "galaxia",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 16.8,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 264
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 1,
+   "carga": 62,
+   "escena": "sector",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 16.9,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 264
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 1,
+   "carga": 62,
+   "escena": "planeta",
+   "fps": 60.2,
+   "p95ms": 16.8,
+   "peorMs": 17.2,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 264
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 1,
+   "carga": 62,
+   "escena": "ciudad",
    "fps": 60.4,
    "p95ms": 16.8,
-   "peorMs": 17.6,
+   "peorMs": 16.9,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 328
+   "lcpMs": 264
   },
   {
    "equipo": "escritorio",
    "ronda": 1,
-   "carga": 63,
-   "escena": "sector",
-   "fps": 59.2,
+   "carga": 62,
+   "escena": "viaje",
+   "fps": 60,
    "p95ms": 16.8,
-   "peorMs": 50,
+   "peorMs": 17.9,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 328
+   "lcpMs": 264
   },
   {
    "equipo": "escritorio",
-   "ronda": 1,
-   "carga": 63,
+   "ronda": 2,
+   "carga": 69,
+   "escena": "galaxia",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 16.8,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 120
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 2,
+   "carga": 69,
+   "escena": "sector",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 17.1,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 120
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 2,
+   "carga": 69,
    "escena": "planeta",
    "fps": 60.1,
    "p95ms": 16.8,
-   "peorMs": 17,
+   "peorMs": 16.9,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 328
+   "lcpMs": 120
   },
   {
    "equipo": "escritorio",
-   "ronda": 1,
-   "carga": 63,
+   "ronda": 2,
+   "carga": 69,
    "escena": "ciudad",
-   "fps": 60.2,
+   "fps": 60.3,
    "p95ms": 16.8,
-   "peorMs": 17,
+   "peorMs": 17.1,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 328
+   "lcpMs": 120
   },
   {
    "equipo": "escritorio",
-   "ronda": 1,
-   "carga": 63,
+   "ronda": 2,
+   "carga": 69,
    "escena": "viaje",
    "fps": 59.9,
    "p95ms": 16.8,
    "peorMs": 17,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 328
+   "lcpMs": 120
   },
   {
    "equipo": "escritorio",
-   "ronda": 2,
-   "carga": 63,
+   "ronda": 3,
+   "carga": 54,
    "escena": "galaxia",
-   "fps": 60.1,
-   "p95ms": 16.8,
-   "peorMs": 17.3,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 2,
-   "carga": 63,
-   "escena": "sector",
-   "fps": 59.8,
-   "p95ms": 16.8,
-   "peorMs": 33.4,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 2,
-   "carga": 63,
-   "escena": "planeta",
-   "fps": 60.3,
-   "p95ms": 16.8,
-   "peorMs": 17.1,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 2,
-   "carga": 63,
-   "escena": "ciudad",
-   "fps": 60.3,
-   "p95ms": 16.8,
-   "peorMs": 17,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 2,
-   "carga": 63,
-   "escena": "viaje",
-   "fps": 59.6,
-   "p95ms": 16.8,
-   "peorMs": 33.4,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 3,
-   "carga": 60,
-   "escena": "galaxia",
-   "fps": 60.1,
-   "p95ms": 16.8,
-   "peorMs": 16.9,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 156
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 3,
-   "carga": 60,
-   "escena": "sector",
-   "fps": 60.4,
-   "p95ms": 16.8,
-   "peorMs": 16.9,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 156
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 3,
-   "carga": 60,
-   "escena": "planeta",
-   "fps": 60,
-   "p95ms": 16.8,
-   "peorMs": 17.1,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 156
-  },
-  {
-   "equipo": "escritorio",
-   "ronda": 3,
-   "carga": 60,
-   "escena": "ciudad",
    "fps": 60.2,
    "p95ms": 16.8,
    "peorMs": 17,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 156
+   "lcpMs": 116
   },
   {
    "equipo": "escritorio",
    "ronda": 3,
-   "carga": 60,
+   "carga": 54,
+   "escena": "sector",
+   "fps": 60,
+   "p95ms": 16.8,
+   "peorMs": 16.9,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 116
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 3,
+   "carga": 54,
+   "escena": "planeta",
+   "fps": 60.1,
+   "p95ms": 16.8,
+   "peorMs": 17,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 116
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 3,
+   "carga": 54,
+   "escena": "ciudad",
+   "fps": 60.1,
+   "p95ms": 16.8,
+   "peorMs": 17,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 116
+  },
+  {
+   "equipo": "escritorio",
+   "ronda": 3,
+   "carga": 54,
    "escena": "viaje",
    "fps": 60,
    "p95ms": 16.8,
-   "peorMs": 17.2,
+   "peorMs": 17.3,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 156
+   "lcpMs": 116
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 1,
-   "carga": 45,
+   "carga": 49,
    "escena": "galaxia",
-   "fps": 55,
-   "p95ms": 33.3,
-   "peorMs": 49.9,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 548
+   "fps": 57.3,
+   "p95ms": 16.8,
+   "peorMs": 66.6,
+   "largas": 1,
+   "largaMax": 75,
+   "lcpMs": 500
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 1,
-   "carga": 45,
+   "carga": 49,
    "escena": "sector",
    "fps": 60.3,
    "p95ms": 16.8,
-   "peorMs": 16.8,
+   "peorMs": 16.9,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 548
+   "lcpMs": 500
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 1,
-   "carga": 45,
+   "carga": 49,
    "escena": "planeta",
-   "fps": 59.2,
+   "fps": 59.7,
    "p95ms": 16.8,
-   "peorMs": 33.2,
+   "peorMs": 33.5,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 548
+   "lcpMs": 500
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 1,
-   "carga": 45,
+   "carga": 49,
    "escena": "ciudad",
-   "fps": 59.7,
+   "fps": 60.2,
+   "p95ms": 16.8,
+   "peorMs": 16.9,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 500
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "ronda": 1,
+   "carga": 49,
+   "escena": "viaje",
+   "fps": 56.1,
+   "p95ms": 33.2,
+   "peorMs": 66.8,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 500
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "ronda": 2,
+   "carga": 46,
+   "escena": "galaxia",
+   "fps": 53.6,
+   "p95ms": 33.4,
+   "peorMs": 66.7,
+   "largas": 1,
+   "largaMax": 60,
+   "lcpMs": 440
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "ronda": 2,
+   "carga": 46,
+   "escena": "sector",
+   "fps": 60.2,
+   "p95ms": 16.8,
+   "peorMs": 17.3,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 440
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "ronda": 2,
+   "carga": 46,
+   "escena": "planeta",
+   "fps": 59.4,
+   "p95ms": 16.8,
+   "peorMs": 33.4,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 440
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "ronda": 2,
+   "carga": 46,
+   "escena": "ciudad",
+   "fps": 60,
    "p95ms": 16.8,
    "peorMs": 33.3,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 548
+   "lcpMs": 440
   },
   {
    "equipo": "celular-cpu4x",
-   "ronda": 1,
-   "carga": 45,
+   "ronda": 2,
+   "carga": 46,
    "escena": "viaje",
-   "fps": 56,
+   "fps": 56.3,
    "p95ms": 33.3,
-   "peorMs": 83.4,
-   "largas": 2,
-   "largaMax": 55,
-   "lcpMs": 548
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "ronda": 2,
-   "carga": 56,
-   "escena": "galaxia",
-   "fps": 53.4,
-   "p95ms": 33.4,
-   "peorMs": 66.3,
-   "largas": 1,
-   "largaMax": 69,
-   "lcpMs": 544
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "ronda": 2,
-   "carga": 56,
-   "escena": "sector",
-   "fps": 60.1,
-   "p95ms": 16.7,
-   "peorMs": 17.3,
+   "peorMs": 66.6,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 544
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "ronda": 2,
-   "carga": 56,
-   "escena": "planeta",
-   "fps": 60.1,
-   "p95ms": 16.8,
-   "peorMs": 17,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 544
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "ronda": 2,
-   "carga": 56,
-   "escena": "ciudad",
-   "fps": 60.2,
-   "p95ms": 16.8,
-   "peorMs": 17,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 544
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "ronda": 2,
-   "carga": 56,
-   "escena": "viaje",
-   "fps": 55.6,
-   "p95ms": 33.3,
-   "peorMs": 83.3,
-   "largas": 2,
-   "largaMax": 62,
-   "lcpMs": 544
+   "lcpMs": 440
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 3,
-   "carga": 54,
+   "carga": 56,
    "escena": "galaxia",
-   "fps": 57.1,
-   "p95ms": 16.8,
-   "peorMs": 50,
+   "fps": 54.2,
+   "p95ms": 33.3,
+   "peorMs": 66.7,
    "largas": 1,
-   "largaMax": 50,
-   "lcpMs": 196
+   "largaMax": 73,
+   "lcpMs": 516
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 3,
-   "carga": 54,
+   "carga": 56,
    "escena": "sector",
-   "fps": 60,
+   "fps": 60.3,
    "p95ms": 16.8,
    "peorMs": 16.8,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 196
+   "lcpMs": 516
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 3,
-   "carga": 54,
+   "carga": 56,
    "escena": "planeta",
-   "fps": 60.3,
+   "fps": 59.2,
    "p95ms": 16.8,
-   "peorMs": 17.3,
+   "peorMs": 33.4,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 196
+   "lcpMs": 516
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 3,
-   "carga": 54,
+   "carga": 56,
    "escena": "ciudad",
-   "fps": 59.7,
+   "fps": 60.1,
    "p95ms": 16.8,
-   "peorMs": 33.2,
+   "peorMs": 16.9,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 196
+   "lcpMs": 516
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 3,
-   "carga": 54,
+   "carga": 56,
    "escena": "viaje",
-   "fps": 56.8,
-   "p95ms": 16.8,
-   "peorMs": 100,
-   "largas": 1,
-   "largaMax": 88,
-   "lcpMs": 196
+   "fps": 55.8,
+   "p95ms": 33.3,
+   "peorMs": 83.3,
+   "largas": 4,
+   "largaMax": 67,
+   "lcpMs": 516
   }
  ],
  "arranques": [
   {
    "equipo": "escritorio",
    "ronda": 1,
-   "carga": 63,
-   "largas": [
-    [
-     587,
-     79
-    ]
-   ]
+   "carga": 62,
+   "largas": []
   },
   {
    "equipo": "escritorio",
    "ronda": 2,
-   "carga": 63,
+   "carga": 69,
    "largas": []
   },
   {
    "equipo": "escritorio",
    "ronda": 3,
-   "carga": 60,
+   "carga": 54,
    "largas": []
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 1,
-   "carga": 45,
+   "carga": 49,
    "largas": [
     [
-     273,
-     133
+     179,
+     149
     ],
     [
-     408,
-     117
+     328,
+     147
     ],
     [
-     665,
-     80
+     588,
+     71
     ],
     [
-     853,
-     126
+     734,
+     99
     ],
     [
-     986,
-     57
+     847,
+     51
     ],
     [
-     1716,
-     106
+     1611,
+     115
+    ],
+    [
+     1783,
+     56
     ]
    ]
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 2,
-   "carga": 56,
+   "carga": 46,
    "largas": [
     [
-     230,
-     134
+     203,
+     96
     ],
     [
-     365,
-     154
+     299,
+     116
     ],
     [
-     674,
-     85
+     549,
+     50
     ],
     [
-     842,
-     110
+     701,
+     126
     ],
     [
-     1694,
-     125
+     1536,
+     126
+    ],
+    [
+     1752,
+     82
     ]
    ]
   },
   {
    "equipo": "celular-cpu4x",
    "ronda": 3,
-   "carga": 54,
+   "carga": 56,
    "largas": [
     [
-     110,
-     62
+     248,
+     125
     ],
     [
-     259,
-     93
+     374,
+     131
     ],
     [
-     366,
+     635,
+     72
+    ],
+    [
+     812,
+     115
+    ],
+    [
+     934,
      51
     ],
     [
-     1209,
-     168
+     1640,
+     145
     ]
    ]
   }
@@ -474,112 +485,112 @@
   {
    "equipo": "escritorio",
    "escena": "galaxia",
-   "fps": 60.1,
-   "p95ms": 16.8,
-   "peorMs": 17.3,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180,
-   "cargas": "63/63/60"
-  },
-  {
-   "equipo": "escritorio",
-   "escena": "sector",
-   "fps": 59.8,
-   "p95ms": 16.8,
-   "peorMs": 33.4,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180,
-   "cargas": "63/63/60"
-  },
-  {
-   "equipo": "escritorio",
-   "escena": "planeta",
-   "fps": 60.1,
-   "p95ms": 16.8,
-   "peorMs": 17.1,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180,
-   "cargas": "63/63/60"
-  },
-  {
-   "equipo": "escritorio",
-   "escena": "ciudad",
-   "fps": 60.2,
-   "p95ms": 16.8,
-   "peorMs": 17,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180,
-   "cargas": "63/63/60"
-  },
-  {
-   "equipo": "escritorio",
-   "escena": "viaje",
-   "fps": 59.9,
-   "p95ms": 16.8,
-   "peorMs": 17.2,
-   "largas": 0,
-   "largaMax": 0,
-   "lcpMs": 180,
-   "cargas": "63/63/60"
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "escena": "galaxia",
-   "fps": 55,
-   "p95ms": 33.3,
-   "peorMs": 50,
-   "largas": 1,
-   "largaMax": 50,
-   "lcpMs": 544,
-   "cargas": "45/56/54"
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "escena": "sector",
-   "fps": 60.1,
+   "fps": 60.3,
    "p95ms": 16.8,
    "peorMs": 16.8,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 544,
-   "cargas": "45/56/54"
+   "lcpMs": 120,
+   "cargas": "62/69/54"
   },
   {
-   "equipo": "celular-cpu4x",
+   "equipo": "escritorio",
+   "escena": "sector",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 16.9,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 120,
+   "cargas": "62/69/54"
+  },
+  {
+   "equipo": "escritorio",
    "escena": "planeta",
    "fps": 60.1,
+   "p95ms": 16.8,
+   "peorMs": 17,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 120,
+   "cargas": "62/69/54"
+  },
+  {
+   "equipo": "escritorio",
+   "escena": "ciudad",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 17,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 120,
+   "cargas": "62/69/54"
+  },
+  {
+   "equipo": "escritorio",
+   "escena": "viaje",
+   "fps": 60,
    "p95ms": 16.8,
    "peorMs": 17.3,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 544,
-   "cargas": "45/56/54"
+   "lcpMs": 120,
+   "cargas": "62/69/54"
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "escena": "galaxia",
+   "fps": 54.2,
+   "p95ms": 33.3,
+   "peorMs": 66.7,
+   "largas": 1,
+   "largaMax": 73,
+   "lcpMs": 500,
+   "cargas": "49/46/56"
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "escena": "sector",
+   "fps": 60.3,
+   "p95ms": 16.8,
+   "peorMs": 16.9,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 500,
+   "cargas": "49/46/56"
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "escena": "planeta",
+   "fps": 59.4,
+   "p95ms": 16.8,
+   "peorMs": 33.4,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 500,
+   "cargas": "49/46/56"
   },
   {
    "equipo": "celular-cpu4x",
    "escena": "ciudad",
-   "fps": 59.7,
+   "fps": 60.1,
    "p95ms": 16.8,
-   "peorMs": 33.2,
+   "peorMs": 16.9,
    "largas": 0,
    "largaMax": 0,
-   "lcpMs": 544,
-   "cargas": "45/56/54"
+   "lcpMs": 500,
+   "cargas": "49/46/56"
   },
   {
    "equipo": "celular-cpu4x",
    "escena": "viaje",
-   "fps": 56,
+   "fps": 56.1,
    "p95ms": 33.3,
-   "peorMs": 83.4,
-   "largas": 2,
-   "largaMax": 62,
-   "lcpMs": 544,
-   "cargas": "45/56/54"
+   "peorMs": 66.8,
+   "largas": 0,
+   "largaMax": 0,
+   "lcpMs": 500,
+   "cargas": "49/46/56"
   }
  ]
 }

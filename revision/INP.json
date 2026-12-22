@@ -1,20 +1,20 @@
 {
- "fecha": "2026-12-22T18:51:43.379Z",
+ "fecha": "2026-12-22T19:37:50.669Z",
  "inp": {
-  "celular-cpu4x": 104,
-  "escritorio": 72
+  "celular-cpu4x": 160,
+  "escritorio": 80
  },
  "pasos": [
   {
    "equipo": "celular-cpu4x",
    "paso": "abrir buscador",
-   "ms": 72,
+   "ms": 104,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "escribir «luna»",
-   "ms": 48,
+   "ms": 80,
    "interacciones": 4
   },
   {
@@ -26,49 +26,49 @@
   {
    "equipo": "celular-cpu4x",
    "paso": "abrir el resultado",
-   "ms": 72,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "lectura simple",
-   "ms": 88,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "parte siguiente",
-   "ms": 72,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "ciudad que se reacomoda",
    "ms": 96,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
+   "paso": "lectura simple",
+   "ms": 112,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "paso": "parte siguiente",
+   "ms": 160,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "paso": "ciudad que se reacomoda",
+   "ms": 128,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
    "paso": "entrar a la ciudad",
-   "ms": 104,
+   "ms": 112,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "verso siguiente 1",
-   "ms": 88,
+   "ms": 104,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "verso siguiente 2",
-   "ms": 72,
+   "ms": 96,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "verso siguiente 3",
-   "ms": 72,
+   "ms": 104,
    "interacciones": 1
   },
   {
@@ -80,19 +80,19 @@
   {
    "equipo": "celular-cpu4x",
    "paso": "cerrar",
-   "ms": 80,
+   "ms": 112,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "abrir buscador",
-   "ms": 40,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "escribir «luna»",
-   "ms": 48,
+   "ms": 64,
    "interacciones": 4
   },
   {
@@ -110,19 +110,19 @@
   {
    "equipo": "escritorio",
    "paso": "lectura simple",
-   "ms": 56,
+   "ms": 80,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "parte siguiente",
-   "ms": 56,
+   "ms": 72,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "ciudad que se reacomoda",
-   "ms": 56,
+   "ms": 80,
    "interacciones": 1
   },
   {
@@ -134,25 +134,25 @@
   {
    "equipo": "escritorio",
    "paso": "verso siguiente 1",
-   "ms": 56,
+   "ms": 80,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "verso siguiente 2",
-   "ms": 64,
+   "ms": 72,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "verso siguiente 3",
-   "ms": 64,
+   "ms": 72,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "volver al planeta",
-   "ms": 56,
+   "ms": 80,
    "interacciones": 1
   },
   {

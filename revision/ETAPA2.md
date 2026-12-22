@@ -18,25 +18,24 @@ Capturas: `nebulosa/hoja-escritorio.png` y `nebulosa/hoja-celular.png`.
 
 ## Rendimiento
 
-Medido el 2026-12-22 con `herramientas/rendimiento.mjs`: Edge sin ventana, GPU Intel UHD integrada, sitio construido, tres rondas por equipo (mediana). El procesador iba de 60 a 63 % de uso en escritorio y de 45 a 56 % en celular. Datos completos en `revision/RENDIMIENTO.json`; las seis rondas de respuesta, en `revision/INP_RONDAS.txt` (`INP.json` guarda solo la última).
+Medido el 2026-12-22 con `herramientas/rendimiento.mjs`: Edge sin ventana, GPU Intel UHD integrada, sitio construido, tres rondas por equipo (mediana). El procesador iba de 54 a 69 % de uso en escritorio y de 46 a 56 % en celular. Datos completos en `revision/RENDIMIENTO.json`; las seis rondas de respuesta, en `revision/INP_RONDAS.txt` (`INP.json` guarda solo la última).
 
 | Nivel | Escritorio 1440x900: fps / tareas de más de 50 ms | Celular 390x844, procesador 4x más lento: fps / tareas de más de 50 ms / la más larga |
 |---|---|---|
-| Galaxia (rueda) | 60.1 / 0 | 55.0 / 1 / 50 ms |
-| Sector (rueda) | 59.8 / 0 | 60.1 / 0 / ninguna |
-| Planeta (rueda) | 60.1 / 0 | 60.1 / 0 / ninguna |
-| Ciudad (cambio de verso) | 60.2 / 0 | 59.7 / 0 / ninguna |
-| Viaje completo ida y vuelta | 59.9 / 0 | 56.0 / 2 / 62 ms |
-| Peor respuesta a un toque o tecla, seis rondas | 48 a 72 ms | 104, 120 y 120 ms en tres; **264, 288 y 288 ms** en las otras tres |
-| Lighthouse, rendimiento | 100 | 98 (LCP 1.31 s, bloqueo 142 ms, CLS 0.005) |
+| Galaxia (rueda) | 60.3 / 0 | 54.2 / 1 / 73 ms |
+| Sector (rueda) | 60.3 / 0 | 60.3 / 0 / ninguna |
+| Planeta (rueda) | 60.1 / 0 | 59.4 / 0 / ninguna |
+| Ciudad (cambio de verso) | 60.3 / 0 | 60.1 / 0 / ninguna |
+| Viaje completo ida y vuelta | 60.0 / 0 | 56.1 / 0 / ninguna |
+| Peor respuesta a un toque o tecla, seis rondas | 64 a 120 ms | 136 a 176 ms |
+| Lighthouse, rendimiento | 100 | 99 (LCP 1.31 s, bloqueo 128 ms, CLS 0.005) |
 
 Lo que no cumple, todo en celular 4x:
-- «Ninguna tarea de más de 50 ms» falla al viajar entre niveles (hasta 62 ms), al arrancar (hasta 182 ms) y al abrir un autor (hasta 169 ms) o un poema (hasta 97 ms).
-- «Respuesta de menos de 200 ms» falla en tres de seis rondas, siempre al escribir la primera búsqueda. Sin resolver; detalle en `CALIFICACION.md`.
+- «Ninguna tarea de más de 50 ms» falla en la galaxia (una de 73 ms), al arrancar (hasta 182 ms) y al abrir un autor (hasta 169 ms) o un poema (hasta 97 ms).
 
 ## Pendiente
 
-- Celular 4x: la primera búsqueda tarda hasta 288 ms en responder, una de cada dos rondas; arranque con tareas de hasta 182 ms; abrir autor, hasta 169 ms.
+- Celular 4x: arranque con tareas de hasta 182 ms; abrir autor, hasta 169 ms.
 - Defectos de diseño que quedan: `CALIFICACION.md`.
 - Probar en un celular de verdad: aquí solo se simuló.
 - André: marcar `PAREJAS_50.md`.

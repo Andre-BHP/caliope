@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output, signal, viewChild, OnDestroy, effect } from '@angular/core';
 import { Autor, NOMBRE_IDIOMA, Poema } from '../motor/tipos';
+import { porEtapas } from './porTandas';
 
 export type Resultado = { tipo: 'poema'; poema: Poema; autor: string; donde: 'titulo' | 'verso' } | { tipo: 'autor'; autor: Autor };
 
@@ -38,7 +39,7 @@ export const plano = (s: string) =>
     </div>
     @if (abierto()) {
       <ul id="resultados" class="lista" role="listbox" aria-label="Resultados">
-        @for (r of resultados(); track $index; let i = $index) {
+        @for (r of filas(); track $index; let i = $index) {
           <li
             [id]="'r-' + i"
             role="option"
@@ -125,6 +126,10 @@ export class Buscador implements OnDestroy {
 
   protected readonly abierto = computed(() => this.enfocado() && !!this.consulta().trim() && !!this.buscada().trim());
 
+  /** Al abrirse, la lista entra de tres en tres filas por cuadro: acomodarla entera la primera vez detenia la letra siguiente. */
+  private readonly etapa = porEtapas(() => this.abierto(), 3);
+  protected readonly filas = computed(() => this.resultados().slice(0, 3 * (this.etapa() + 1)));
+
   enfocar() {
     this.campo().nativeElement.focus();
   }
@@ -136,7 +141,7 @@ export class Buscador implements OnDestroy {
   protected async escribir(v: string) {
     this.consulta.set(v);
     // espera una pausa corta al teclear: armar la lista con cada letra detiene la siguiente
-    await new Promise((r) => setTimeout(r, 140));
+    await new Promise((r) => setTimeout(r, 200));
     if (this.consulta() === v) this.buscar(v);
   }
 

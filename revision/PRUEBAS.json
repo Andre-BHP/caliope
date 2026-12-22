@@ -1,21 +1,6 @@
 {
- "fecha": "2026-12-22T18:14:32.861Z",
+ "fecha": "2026-12-22T19:53:47.350Z",
  "resultados": [
-  {
-   "prueba": "AA (axe) en creditos",
-   "ok": true,
-   "dato": "sin faltas"
-  },
-  {
-   "prueba": "Teclado: + acerca y Enter abre",
-   "ok": true,
-   "dato": "#poema=es-ramon-lopez-ve-huerfano"
-  },
-  {
-   "prueba": "Tab recorre los controles con foco visible",
-   "ok": true,
-   "dato": "INPUT BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON"
-  },
   {
    "prueba": "AA (axe) en galaxia",
    "ok": true,
@@ -32,11 +17,6 @@
    "dato": "#poema=it-dante-alighier-purgatorio"
   },
   {
-   "prueba": "El planeta llega a dibujarse",
-   "ok": true,
-   "dato": ""
-  },
-  {
    "prueba": "Escape sube de nivel: planeta, sector, galaxia",
    "ok": true,
    "dato": "#autor=dante-alighieri -> \"\""
@@ -47,9 +27,34 @@
    "dato": "AutorWilliam Blake1757–1827 · 12 poemas"
   },
   {
+   "prueba": "AA (axe) en creditos",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
    "prueba": "Busca una frase en los versos",
    "ok": true,
    "dato": "En el textoInfernoDante Alighieri"
+  },
+  {
+   "prueba": "Busca en chino",
+   "ok": true,
+   "dato": "7 resultados"
+  },
+  {
+   "prueba": "Teclado: + acerca y Enter abre",
+   "ok": true,
+   "dato": "#poema=es-ramon-lopez-ve-huerfano"
+  },
+  {
+   "prueba": "Tab recorre los controles con foco visible",
+   "ok": true,
+   "dato": "INPUT BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON"
+  },
+  {
+   "prueba": "El planeta llega a dibujarse",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "AA (axe) en planeta",
@@ -62,11 +67,6 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "Busca en chino",
-   "ok": true,
-   "dato": "7 resultados"
-  },
-  {
    "prueba": "Flechas cambian el verso en la ciudad; lang del verso",
    "ok": true,
    "dato": "«Мой дядя самых честных правил, -> Когда не в шутку занемог, [ru]"
@@ -75,6 +75,11 @@
    "prueba": "Escape sale de la ciudad",
    "ok": true,
    "dato": "#poema=ru-aleksandr-push-evgenii-onegin"
+  },
+  {
+   "prueba": "Zoom continuo con la rueda, ida y vuelta",
+   "ok": true,
+   "dato": "sector > planeta > ciudad > planeta > sector > galaxia"
   },
   {
    "prueba": "Camino de luz entre dos idiomas",
@@ -87,9 +92,9 @@
    "dato": "http://127.0.0.1:4310/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
   },
   {
-   "prueba": "Zoom continuo con la rueda, ida y vuelta",
+   "prueba": "AA (axe) en camino de luz",
    "ok": true,
-   "dato": "sector > planeta > ciudad > planeta > sector > galaxia"
+   "dato": "sin faltas"
   },
   {
    "prueba": "AA (axe) en lectura simple",
@@ -107,9 +112,9 @@
    "dato": "390 px"
   },
   {
-   "prueba": "AA (axe) en camino de luz",
+   "prueba": "Se adapta a 360 px, galaxia",
    "ok": true,
-   "dato": "sin faltas"
+   "dato": ""
   },
   {
    "prueba": "Movimiento reducido: la galaxia no se mueve sola",
@@ -118,11 +123,6 @@
   },
   {
    "prueba": "Botones de 24 px o mas",
-   "ok": true,
-   "dato": ""
-  },
-  {
-   "prueba": "Se adapta a 360 px, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -142,22 +142,22 @@
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 390 px, galaxia",
-   "ok": true,
-   "dato": ""
-  },
-  {
    "prueba": "Se adapta a 360 px, ciudad",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 390 px, ciudad",
+   "prueba": "Se adapta a 390 px, galaxia",
    "ok": true,
    "dato": ""
   },
   {
    "prueba": "Se adapta a 390 px, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 390 px, ciudad",
    "ok": true,
    "dato": ""
   },
@@ -192,22 +192,12 @@
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1440 px, galaxia",
-   "ok": true,
-   "dato": ""
-  },
-  {
    "prueba": "Se adapta a 1440 px, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1440 px, ciudad",
-   "ok": true,
-   "dato": ""
-  },
-  {
-   "prueba": "Se adapta a 1920 px, planeta",
+   "prueba": "Se adapta a 1440 px, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -217,7 +207,17 @@
    "dato": ""
   },
   {
+   "prueba": "Se adapta a 1440 px, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
    "prueba": "Se adapta a 1920 px, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1920 px, planeta",
    "ok": true,
    "dato": ""
   },

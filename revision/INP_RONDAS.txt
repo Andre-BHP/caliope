@@ -47,3 +47,96 @@ ronda 5
 │ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
 │ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 104 │ 1             │
 INP (peor respuesta): { 'celular-cpu4x': 104, escritorio: 72 }
+
+==================== DESPUES DEL ARREGLO DEL BUSCADOR: seis rondas, celular 4x
+
+ronda 1
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 112 │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 64  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 104 │ 1             │
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 104 │ 1             │
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 120 │ 1             │
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 88  │ 1             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 176 │ 1             │
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 88  │ 1             │
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 80  │ 1             │
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 80  │ 1             │
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 80  │ 1             │
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 80  │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 176, escritorio: 120 }
+ronda 2
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 104 │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 64  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 160 │ 7             │
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 104 │ 1             │
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 104 │ 1             │
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 120 │ 1             │
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 96  │ 1             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 120 │ 1             │
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 96  │ 1             │
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 80  │ 1             │
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 80  │ 1             │
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 72  │ 1             │
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 88  │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 160, escritorio: 88 }
+ronda 3
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 104 │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 40  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 88  │ 1             │
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 112 │ 1             │
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 152 │ 1             │
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 104 │ 1             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 152 │ 1             │
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 112 │ 1             │
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 88  │ 1             │
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 72  │ 1             │
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 80  │ 1             │
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 96  │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 152, escritorio: 64 }
+ronda 4
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 96  │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 64  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 56  │ 7             │
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 112 │ 1             │
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 120 │ 1             │
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 120 │ 1             │
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 96  │ 1             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 136 │ 1             │
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 128 │ 1             │
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 80  │ 1             │
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 80  │ 1             │
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 80  │ 1             │
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 88  │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 136, escritorio: 64 }
+ronda 5
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 136 │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 64  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 104 │ 1             │
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 104 │ 1             │
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 128 │ 1             │
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 112 │ 1             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 144 │ 1             │
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 96  │ 1             │
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 72  │ 1             │
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 80  │ 1             │
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 96  │ 1             │
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 80  │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 144, escritorio: 64 }
+ronda 6
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 104 │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 80  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 96  │ 1             │
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 112 │ 1             │
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 160 │ 1             │
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 128 │ 1             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 112 │ 1             │
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 104 │ 1             │
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 96  │ 1             │
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 104 │ 1             │
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 80  │ 1             │
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 112 │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 160, escritorio: 80 }
