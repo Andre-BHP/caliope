@@ -1,0 +1,54 @@
+/* Estilo de lectura de iro-026 (doc-edition.css), con las variables de la pagina. */
+:host { display: block; }
+.lectura { font-family: var(--letra-texto); color: var(--tinta); }
+header { margin-bottom: var(--e-4); }
+.sobre { font: 500 var(--letra-1) / 1.2 var(--letra-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
+h2 { font-family: var(--letra-titulo); font-weight: var(--peso-titulo, 500); font-size: var(--letra-6); line-height: 1.05; margin: var(--e-2) 0 var(--e-2); text-wrap: balance; }
+.autor { font: italic 400 var(--letra-4) / 1.3 var(--letra-texto); color: var(--suave); }
+.enlace { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--borde); text-underline-offset: 4px; }
+.enlace:hover { color: var(--acento); text-decoration-color: var(--acento); }
+.original { font-style: normal; margin-left: 6px; }
+.autor span:last-child { margin-left: 6px; }
+.autor span:last-child { font-style: normal; font-family: var(--letra-ui); font-size: var(--letra-2); color: var(--tenue); }
+
+.mundo { margin-top: var(--e-2); font: var(--letra-1) / 1.4 var(--letra-ui); color: var(--tenue); }
+
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-4); margin: 0 0 var(--e-2); font-family: var(--letra-ui); }
+.vistas { display: inline-flex; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+.vistas button { font-size: var(--letra-1); padding: 6px 12px; min-height: 32px; background: transparent; color: var(--suave); border: 0; cursor: pointer; }
+.vistas button + button { border-left: 1px solid var(--borde); }
+.vistas button[aria-checked='true'] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--acento); background: var(--resalte); }
+.vistas button:disabled { color: var(--tenue); opacity: 0.55; cursor: not-allowed; }
+.estado { font-size: var(--letra-1); color: var(--acento); min-height: 1em; }
+.aviso { font: var(--letra-1) / 1.4 var(--letra-ui); color: var(--tenue); margin-bottom: var(--e-4); }
+
+.versos { list-style: none; margin: 0; padding: 0; font-size: var(--letra-verso, 19px); font-weight: var(--peso-verso, 400); line-height: 1.5; }
+.versos li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; border-radius: 4px; content-visibility: auto; contain-intrinsic-size: auto 29px; }
+.versos li:hover { background: var(--resalte); }
+.hueco { height: 0.7em; }
+.n { font: 11px/1 var(--letra-mono); color: var(--tenue); background: none; border: 0; padding: 4px 6px 4px 0; text-align: right; cursor: copy; opacity: 0; }
+.marca .n, li:hover .n, .n:focus-visible { opacity: 1; }
+.n:hover { color: var(--acento); }
+
+.nota { margin-top: var(--e-5); padding-top: var(--e-3); border-top: 1px solid var(--borde); font: var(--letra-1) / 1.45 var(--letra-ui); color: var(--tenue); }
+.nota a { color: var(--suave); }
+
+@media (max-width: 760px) {
+  h2 { font-size: var(--letra-5); }
+  .versos { font-size: 17px; }
+  .n { opacity: 1; }
+}
+
+/* escrituras que no traen las letras de la pagina */
+[lang='zh'] { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; letter-spacing: 0.08em; }
+.versos:has([lang='zh']) { line-height: 1.8; }
+
+/* partes de una obra larga: se lee una a la vez */
+.partes { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-4); padding: var(--e-2) 0; border-block: 1px solid var(--borde); font-family: var(--letra-ui); }
+.partes p { text-align: center; font-size: var(--letra-2); }
+.partes strong { font-family: var(--letra-titulo); font-weight: var(--peso-titulo, 500); font-size: var(--letra-4); }
+.partes span { display: block; font-size: var(--letra-1); color: var(--tenue); }
+.partes .mini { min-height: 36px; font-size: var(--letra-4); background: transparent; border: 1px solid var(--borde); border-radius: var(--radio); color: var(--suave); cursor: pointer; }
+.partes .mini:disabled { opacity: 0.35; cursor: default; }
+.argumento { font: italic var(--letra-2) / 1.5 var(--letra-texto); color: var(--suave); margin-bottom: var(--e-4); }
+.argumento b { font-weight: 600; font-style: normal; }

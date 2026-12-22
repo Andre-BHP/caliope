@@ -1,0 +1,20 @@
+/dist
+/tmp
+/out-tsc
+/node_modules
+/.angular
+npm-debug.log
+.vscode/*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+# Python: entorno, cache de la API de Wikisource y del modelo
+__pycache__/
+.venv/
+.cache/
+*.log
+datos/crudo/prueba.json
+datos/crudo/parcial.json
+datos/crudo/prueba_parcial.json

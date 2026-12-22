@@ -1,0 +1,39 @@
+/* Nebulosa: luz sobre negro violaceo. Una escala para todo. */
+:root {
+  --letra-1: 13px; --letra-2: 15px; --letra-3: 17px; --letra-4: 20px; --letra-5: 27px; --letra-6: 38px; --letra-7: 52px;
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px;
+  --radio: 6px; --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --letra-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html {
+  --hoja-solida: #110f1f;
+  --fondo: #06050d;
+  --tinta: #f4efe6; --suave: #c9c2d6; --tenue: #9a92ad; --acento: #ffc27a;
+  --borde: rgba(255, 255, 255, 0.1); --resalte: rgba(255, 194, 122, 0.08);
+  --hoja: rgba(13, 11, 26, 0.86);
+  --letra-titulo: 'Cormorant Garamond', Georgia, serif; --peso-titulo: 500;
+  --letra-texto: 'Cormorant Garamond', Georgia, serif; --letra-verso: 21px;
+  --letra-ui: 'Alegreya Sans', system-ui, sans-serif;
+  background:
+    radial-gradient(60% 50% at 34% 42%, rgba(98, 66, 178, 0.32), transparent 70%),
+    radial-gradient(40% 38% at 62% 66%, rgba(170, 64, 128, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 48% 30%, rgba(40, 110, 150, 0.12), transparent 70%),
+    #06050d;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--tinta); }
+body { font-family: var(--letra-ui); font-size: var(--letra-3); line-height: 1.4; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+
+/* chino: las letras de la pagina no lo traen; se usa la serif del sistema */
+:lang(zh) { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; }
+
+/* el chino no tiene cursiva: el navegador solo la finge inclinando los trazos */
+:lang(zh) { font-style: normal !important; }

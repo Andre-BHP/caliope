@@ -1,0 +1,66 @@
+/* Una escala para todo; cada muestra cambia solo colores, letras y texturas. */
+:root {
+  --letra-1: 13px; --letra-2: 15px; --letra-3: 17px; --letra-4: 20px; --letra-5: 27px; --letra-6: 38px; --letra-7: 52px;
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px;
+  --radio: 6px; --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --letra-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* A · Nebulosa: luz sobre negro violaceo */
+html[data-estilo='nebulosa'] {
+  --fondo: #06050d;
+  --tinta: #f4efe6; --suave: #c9c2d6; --tenue: #9a92ad; --acento: #ffc27a;
+  --borde: rgba(255, 255, 255, 0.1); --resalte: rgba(255, 194, 122, 0.08);
+  --hoja: rgba(13, 11, 26, 0.74);
+  --letra-titulo: 'Cormorant Garamond', Georgia, serif; --peso-titulo: 500;
+  --letra-texto: 'Cormorant Garamond', Georgia, serif; --letra-verso: 21px;
+  --letra-ui: 'Alegreya Sans', system-ui, sans-serif;
+  background:
+    radial-gradient(60% 50% at 34% 42%, rgba(98, 66, 178, 0.32), transparent 70%),
+    radial-gradient(40% 38% at 62% 66%, rgba(170, 64, 128, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 48% 30%, rgba(40, 110, 150, 0.12), transparent 70%),
+    #06050d;
+}
+
+/* B · Atlas de tinta: carta celeste impresa en papel */
+html[data-estilo='atlas'] {
+  --fondo: #efe5cf;
+  --tinta: #2a2118; --suave: #4d4031; --tenue: #6b5c48; --acento: #b3261e;
+  --borde: rgba(74, 60, 44, 0.28); --resalte: rgba(179, 38, 30, 0.06);
+  --hoja: rgba(246, 239, 222, 0.94);
+  --letra-titulo: 'EB Garamond', Georgia, serif; --peso-titulo: 400;
+  --letra-texto: 'EB Garamond', Georgia, serif; --letra-verso: 19px;
+  --letra-ui: 'EB Garamond', Georgia, serif;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(120, 90, 50, 0.28)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .17 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    #efe5cf;
+}
+
+/* C · Tipos moviles: cada poema es su inicial */
+html[data-estilo='tipos'] {
+  --fondo: #0b0b0a;
+  --tinta: #efe7d6; --suave: #c8c0b0; --tenue: #8f887b; --acento: #ff5a36;
+  --borde: rgba(239, 231, 214, 0.14); --resalte: rgba(255, 90, 54, 0.08);
+  --hoja: #11100e;
+  --letra-titulo: 'Fraunces', Georgia, serif; --peso-titulo: 300;
+  --letra-texto: 'Fraunces', Georgia, serif; --letra-verso: 18px; --peso-verso: 300;
+  --letra-ui: 'IBM Plex Mono', ui-monospace, monospace;
+  background: radial-gradient(70% 60% at 45% 45%, #171613, #0b0b0a 70%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--tinta); }
+body { font-family: var(--letra-ui); font-size: var(--letra-3); line-height: 1.4; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+
+/* chino: las letras de las muestras no lo traen; se usa la serif del sistema */
+:lang(zh) { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; }
+html[data-estilo='nebulosa'] { --hoja-solida: #110f1f; }
+html[data-estilo='atlas'] { --hoja-solida: #f6efde; }
+html[data-estilo='tipos'] { --hoja-solida: #141311; }

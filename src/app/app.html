@@ -1,0 +1,199 @@
+<div class="fondo" aria-hidden="true"></div>
+<div class="cielo" #cielo [class.eligiendo]="!!eligiendoDestino()"></div>
+<div class="velo" aria-hidden="true"></div>
+<div class="etiquetas" #etiquetas></div>
+@if (!cargado()) {
+  <p class="cargando" role="status">Encendiendo {{ total() === '0' ? 'la galaxia' : total() + ' poemas' }}…</p>
+}
+
+<header class="marca" data-reservada>
+  <p class="antetitulo">{{ conteo() }}</p>
+  <h1>Cien años luz</h1>
+  <p class="bajada">{{ total() }} poemas que tardaron al menos un siglo en llegar a ser de todos. Cada autor es una estrella y cada poema un planeta; sus cantos y estrofas son ciudades. Acércate a uno.</p>
+  @if (abierto() && !enCiudad()) {
+    <button type="button" class="lupa" (click)="abrirBuscador()" [attr.aria-expanded]="buscando()" aria-label="Buscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg></button>
+  }
+  @if (datos(); as d) {
+    <app-buscador class="buscar" [poemas]="d.poemas" [autores]="autores" [lugar]="eligiendoDestino() ? 'Busca el poema de llegada' : 'Buscar título, autor o palabra'" (elegido)="buscando.set(false); elegirResultado($event)" />
+  }
+  <nav class="arriba" data-reservada aria-label="Opciones">
+    <button type="button" class="boton" (click)="sectorDesconocido()">Viajar a un sector desconocido</button>
+    <button type="button" class="boton azar" (click)="alAzar()">Al azar</button>
+    <button type="button" class="boton" (click)="abrirCreditos()">Créditos</button>
+  </nav>
+</header>
+
+@if (eligiendoDestino(); as o) {
+  <div class="eligiendo-aviso" role="status">
+    <span class="rotulo">Camino de luz</span>
+    <p>Desde <em [attr.lang]="o.l">{{ o.t }}</em>. Toca el poema de llegada o búscalo arriba.</p>
+    <button type="button" class="boton" (click)="eligiendoDestino.set(null)">Cancelar</button>
+  </div>
+}
+
+@if (caminoPoemas().length > 1) {
+  <aside class="camino" data-reservada aria-label="Camino de luz">
+    <div class="camino-cabeza">
+      <p class="rotulo">Camino de luz · {{ caminoPoemas().length - 1 }} {{ caminoPoemas().length === 2 ? 'salto' : 'saltos' }}</p>
+      <span class="camino-botones">
+      <button type="button" class="mini" (click)="verCamino()">Verlo entero</button>
+      <button type="button" class="mini" (click)="compartir()">Compartir</button>
+      <button type="button" class="mini" (click)="borrarCamino()" aria-label="Borrar el camino">Borrar</button>
+      </span>
+    </div>
+    <ol>
+      @for (p of caminoPoemas(); track p.id) {
+        <li>
+          <button type="button" [class.actual]="abierto()?.tipo === 'poema' && $any(abierto()).poema.id === p.id" (click)="abrirPoema(p.id)">
+            <span class="punto" [style.background]="color(p.l)"></span>
+            <span class="t" [attr.lang]="p.l">{{ p.t }}</span>
+            <em>{{ nombreAutor(p) }}</em>
+          </button>
+        </li>
+      }
+    </ol>
+  </aside>
+}
+
+<div class="leyenda" data-reservada role="group" aria-label="Idiomas: toca uno para verlo solo">
+  @for (i of idiomas(); track i.l) {
+    <button type="button" [attr.aria-pressed]="!todosVisibles() && esVisible(i.l)" [class.apagado]="!esVisible(i.l)" (click)="alternarIdioma(i.l)" [title]="i.n + ' poemas'">
+      <span class="punto" [style.background]="color(i.l)"></span>{{ i.nombre }}
+    </button>
+  }
+  @if (!todosVisibles()) {
+    <button type="button" class="todos" (click)="verTodos()">Ver todos</button>
+  }
+  <button type="button" class="azar-movil" (click)="alAzar()">Al azar</button>
+</div>
+
+@if (ayuda() && cargado() && !abierto()) {
+  <p class="ayuda" aria-hidden="true">Arrastra para girar · acerca con la rueda, de la galaxia hasta la ciudad · toca un sector o un planeta</p>
+}
+
+@if (enCiudad(); as ec) {
+  @if (ciudadActual(); as c) {
+    <section class="lector-ciudad" data-reservada aria-label="Ciudad que forma el verso">
+      <div class="lc-cabeza">
+        <p class="rotulo">{{ c.tipo }} · <span [attr.lang]="$any(abierto()).poema.l">{{ c.nombre }}</span></p>
+        <p class="cuenta">Verso {{ miles(ec.verso + 1) }} de {{ miles(c.versos.length) }}@if (c.inicio > 1) { · {{ miles(c.inicio + ec.verso) }} del poema}</p>
+      </div>
+      <p class="lc-verso" [attr.lang]="$any(abierto()).poema.l" aria-live="polite">{{ versoActual() }}</p>
+      <div class="lc-botones">
+        <button type="button" class="boton" (click)="avanzar(-1)" [disabled]="ec.ciudad === 0 && ec.verso === 0">Verso anterior</button>
+        <button type="button" class="boton principal" (click)="avanzar(1)">Siguiente verso</button>
+        <span class="lc-sep"></span>
+        <button type="button" class="mini" (click)="cambiarModo('simple')">Lectura simple</button>
+        <button type="button" class="mini" (click)="volver()">Volver al planeta</button>
+      </div>
+    </section>
+  }
+}
+
+@if (abierto(); as a) {
+  <section class="panel" data-reservada [class.grande]="hojaGrande()" [attr.aria-label]="a.tipo === 'poema' ? 'Poema abierto' : 'Autor'">
+    <div class="panel-barra">
+      <button type="button" class="asa" (click)="hojaGrande.set(!hojaGrande())" [attr.aria-label]="hojaGrande() ? 'Hacer más chica la hoja' : 'Hacer más grande la hoja'"></button>
+      <button type="button" class="mini" (click)="compartir()">Compartir enlace</button>
+      <button type="button" class="cerrar" (click)="cerrarLuego()" aria-label="Cerrar">×</button>
+    </div>
+
+    @if (a.tipo === 'poema') {
+      <div class="modo" role="radiogroup" aria-label="Cómo leer">
+        <button type="button" role="radio" [attr.aria-checked]="modo() === 'ciudad'" (click)="cambiarModo('ciudad')">Ciudad que se reacomoda</button>
+        <button type="button" role="radio" [attr.aria-checked]="modo() === 'simple'" (click)="cambiarModo('simple')">Lectura simple</button>
+      </div>
+      @if (modo() === 'ciudad') {
+        <button type="button" class="boton principal entrar" (click)="irA(indiceCiudadDeParte(), 0)">Entrar: {{ ciudades()[indiceCiudadDeParte()]?.nombre }}</button>
+      }
+      @if (etapa() > 0) {
+      <section class="ciudades" aria-labelledby="ciudades-titulo">
+        <h3 id="ciudades-titulo">{{ poblaciones() }}</h3>
+        <ol>
+          @for (c of ciudades().slice(0, topeCiudades()); track $index) {
+            <li>
+              <button type="button" (click)="elegirCiudad($index)" [class.actual]="modo() === 'simple' && a.texto.partes && parte() === $index">
+                <span class="tipo">{{ c.cabecera ? 'cabecera' : c.tipo }}</span>
+                <span class="t" [attr.lang]="a.poema.l">{{ c.nombre }}</span>
+                <span class="m">{{ miles(c.versos.length) }} versos</span>
+              </button>
+            </li>
+          }
+        </ol>
+      </section>
+      }
+      @if (etapa() > 1) {
+      <app-lectura [poema]="a.poema" [autor]="a.autor" [texto]="a.texto" [parte]="parte()" (cambiarParte)="parte.set($event)" (verAutor)="abrirAutor(a.autor.id)" [mundo]="mundo(a.poema)" [lunas]="lunas(a.poema)" />
+      }
+      @if (etapa() > 2) {
+      <div class="acciones">
+        <button type="button" class="boton principal" (click)="empezarCamino(a.poema)">Trazar camino desde aquí</button>
+        <button type="button" class="boton" (click)="caminoSorpresa(a.poema)">Camino sorpresa</button>
+      </div>
+      <section class="vecinos" aria-labelledby="vecinos-titulo">
+        <h3 id="vecinos-titulo">Poemas cercanos</h3>
+        <ul>
+          @for (v of vecinos(); track v.id) {
+            <li>
+              <button type="button" (click)="abrirPoema(v.id)">
+                <span class="punto" [style.background]="color(v.l)"></span>
+                <span class="t" [attr.lang]="v.l">{{ v.t }}</span>
+                <span class="m">{{ nombreAutor(v) }} · {{ nombreIdioma(v.l) }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+      }
+    } @else {
+      <article class="ficha" aria-labelledby="autor-titulo">
+        <p class="sobre">Sector · {{ nombreIdioma(a.autor.idioma) }} · {{ a.poemas.length }} {{ a.poemas.length === 1 ? 'planeta' : 'planetas' }}</p>
+        <h2 id="autor-titulo">{{ a.autor.nombre }}</h2>
+        @if (a.autor.o) { <p class="original" [attr.lang]="a.autor.idioma">{{ a.autor.o }}</p> }
+        <p class="vida">{{ a.autor.nac ?? '?' }}–{{ a.autor.muerte }}{{ a.autor.pais ? ' · ' + a.autor.pais : '' }}</p>
+        @if (a.autor.w) { <p class="fuente"><a [href]="a.autor.w" target="_blank" rel="noopener">Su página en Wikisource</a></p> }
+        <blockquote class="muestra" [attr.lang]="a.autor.idioma">
+          @if (muestra(); as m) { <button type="button" (click)="abrirPoema(m.id)" aria-label="Abrir el poema de estos versos">@for (v of m.versos; track $index) { <span>{{ v }}</span> }</button> }
+        </blockquote>
+        @if (etapa() > 0) {
+        <ol class="obras">
+          @for (p of a.poemas.slice(0, topeObras()); track p.id) {
+            <li><button type="button" [attr.data-n]="$index + 1" (click)="abrirPoema(p.id)" [attr.lang]="p.l">{{ p.t }}<span>{{ p.p ? p.p.length + ' partes · ' : '' }}{{ miles(p.n) }} versos</span></button></li>
+          }
+        </ol>
+        }
+        @if (etapa() > 1 && parientes().length) {
+        <section class="parientes" aria-labelledby="parientes-titulo">
+          <h3 id="parientes-titulo">Desde aquí, viaja a</h3>
+          <ul>
+            @for (x of parientes(); track x.id) {
+              <li><button type="button" (click)="abrirAutor(x.id)"><span class="punto" [style.background]="color(x.idioma)"></span>{{ x.nombre }}<span class="m">{{ nombreIdioma(x.idioma) }}</span></button></li>
+            }
+          </ul>
+        </section>
+        }
+      </article>
+    }
+  </section>
+}
+
+@if (senal(); as s) {
+  <div class="senal" aria-hidden="true" [style.transform]="'translate(' + s.x + 'px,' + s.y + 'px)'">
+    @if (s.b.tipo === 'poema') {
+      <span class="t" [attr.lang]="s.b.poema.l">{{ s.b.poema.t }}</span>
+      <span class="m">{{ nombreAutor(s.b.poema) }} · {{ nombreIdioma(s.b.poema.l) }} · {{ miles(s.b.poema.n) }} versos · {{ mundo(s.b.poema) }}</span>
+    } @else if (s.b.tipo === 'autor') {
+      <span class="t">{{ s.b.autor.nombre }}</span>
+      <span class="m">Sector · {{ s.b.autor.n }} {{ s.b.autor.n === 1 ? 'planeta' : 'planetas' }} · {{ s.b.autor.nac ?? '?' }}–{{ s.b.autor.muerte }}</span>
+    } @else {
+      <span class="t">{{ ciudades()[s.b.indice]?.nombre }}</span>
+      <span class="m">{{ ciudades()[s.b.indice]?.tipo }} · {{ miles(ciudades()[s.b.indice]?.versos?.length ?? 0) }} versos</span>
+    }
+  </div>
+}
+
+<p class="aviso" role="status" aria-live="polite">{{ aviso() }}</p>
+
+@if (creditos() && datos(); as d) {
+  <app-creditos [autores]="d.autores" [total]="total()" (cerrar)="cerrarCreditos()" />
+}

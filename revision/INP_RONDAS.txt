@@ -1,0 +1,49 @@
+Respuesta a toques y teclas, 2026-12-22. Seis rondas de herramientas/inp.mjs sobre el commit c70e8e6.
+La primera es la medida oficial (salida recortada); las otras cinco se corrieron para saber si el 264 era ruido.
+
+ronda oficial
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 96  
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 264 
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  
+│ 3       │ 'celular-cpu4x' │ 'abrir el resultado'          │ 80  
+│ 4       │ 'celular-cpu4x' │ 'lectura simple'              │ 80  
+│ 5       │ 'celular-cpu4x' │ 'parte siguiente'             │ 112 
+│ 6       │ 'celular-cpu4x' │ 'ciudad que se reacomoda'     │ 96  
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 120 
+│ 8       │ 'celular-cpu4x' │ 'verso siguiente 1'           │ 96  
+│ 9       │ 'celular-cpu4x' │ 'verso siguiente 2'           │ 72  
+│ 10      │ 'celular-cpu4x' │ 'verso siguiente 3'           │ 72  
+│ 11      │ 'celular-cpu4x' │ 'volver al planeta'           │ 80  
+│ 12      │ 'celular-cpu4x' │ 'cerrar'                      │ 72  
+INP (peor respuesta): { 'celular-cpu4x': 264, escritorio: 64 }
+
+ronda 1
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 80  │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 288 │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 56  │ 7             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 152 │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 288, escritorio: 56 }
+ronda 2
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 72  │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 80  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 120 │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 120, escritorio: 48 }
+ronda 3
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 72  │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 64  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 88  │ 7             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 120 │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 120, escritorio: 72 }
+ronda 4
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 72  │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 288 │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 104 │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 288, escritorio: 64 }
+ronda 5
+│ 0       │ 'celular-cpu4x' │ 'abrir buscador'              │ 72  │ 1             │
+│ 1       │ 'celular-cpu4x' │ 'escribir «luna»'             │ 48  │ 4             │
+│ 2       │ 'celular-cpu4x' │ 'borrar y escribir «inferno»' │ 64  │ 7             │
+│ 7       │ 'celular-cpu4x' │ 'entrar a la ciudad'          │ 104 │ 1             │
+INP (peor respuesta): { 'celular-cpu4x': 104, escritorio: 72 }
