@@ -61,7 +61,7 @@ export const IDIOMAS = Object.keys(NOMBRE_IDIOMA) as Idioma[];
 const HOY: [RegExp, string][] = [
   [/^(Reino Unido|Reino de Inglaterra|Reino de Gran Bretaña|Inglaterra)/, 'Reino Unido'],
   [/^Reino de Francia/, 'Francia'], [/^(Reino de España|Corona de Castilla)/, 'España'], [/^Reino de Portugal/, 'Portugal'],
-  [/^Imperio del Brasil/, 'Brasil'], [/^(Reino de Italia|República de (Florencia|Venecia)|Estados Pontificios)/, 'Italia'],
+  [/^Imperio del Brasil/, 'Brasil'], [/^(Reino de Italia|República de (Florencia|Venecia|Siena)|Estados Pontificios)/, 'Italia'],
   [/^(Reino de (Prusia|Wurtemberg|Baviera)|Ducado de|Sacro Imperio|Hesse)/, 'Alemania'], [/^Imperio aust/, 'Austria'],
   [/^(Imperio ruso|Rusia|República Rusa|República Socialista)/, 'Rusia'], [/^dinastía/, 'China'], [/^Raj/, 'India'],
   [/^Virreinato del Perú/, 'Perú'], [/Filipinas/, 'Filipinas'], [/^Imperio español/, 'Cuba'],

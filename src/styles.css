@@ -14,7 +14,8 @@ html {
   --hoja: rgba(13, 11, 26, 0.86);
   --letra-titulo: 'Cormorant Garamond', Georgia, serif; --peso-titulo: 500;
   --letra-texto: 'Cormorant Garamond', Georgia, serif; --letra-verso: 21px;
-  --letra-ui: 'Alegreya Sans', system-ui, sans-serif;
+  --letra-ui: 'Alegreya Sans', system-ui, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --letra-han: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
   background:
     radial-gradient(60% 50% at 34% 42%, rgba(98, 66, 178, 0.32), transparent 70%),
     radial-gradient(40% 38% at 62% 66%, rgba(170, 64, 128, 0.16), transparent 70%),
@@ -34,6 +35,9 @@ a { color: inherit; text-underline-offset: 3px; }
 
 /* chino: las letras de la pagina no lo traen; se usa la serif del sistema */
 :lang(zh) { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; }
+
+/* en chico, sin remates: los trazos finos de la serif se rompen */
+small:lang(zh), .otro-titulo:lang(zh), .lc-otro :lang(zh) { font-family: var(--letra-han); }
 
 /* el chino no tiene cursiva: el navegador solo la finge inclinando los trazos */
 :lang(zh) { font-style: normal !important; }

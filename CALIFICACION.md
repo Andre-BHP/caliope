@@ -1,8 +1,28 @@
-# Calificación (2026-12-22)
+# Calificación (2026-12-23, entrega `idiomas`)
 
-**Nota A (medida): 95 de 100. Nota B (gusto): 81 de 100, por debajo de la meta de 90.**
+**Nota A (medida): 95 de 100. Nota B (gusto): 81 de 100, por debajo de la meta de 90.** La nota B es del 2026-12-22: esta entrega no cambia el diseño y no la calificó nadie de nuevo.
 
-B usó las dos rondas de la tanda nueva. Lo que se corrigió después no lo volvió a calificar nadie: el 81 se queda.
+## Esta entrega contra lo publicado
+
+Las dos versiones se midieron en el mismo equipo y alternadas, celular con procesador 4x más lento. La máquina no siempre estaba sola: por eso van todas las corridas y no solo la mejor.
+
+| Medida | Publicada | `idiomas` |
+|---|---|---|
+| Lighthouse celular, cinco corridas | 99, 96, 93, 100, 99 | 99, 90, 99, 96, 96 |
+| Primer contenido y LCP (mediana) | 1.31 s | 1.45 s (11 % más; el tope acordado es 15 %) |
+| Bloqueo (mediana) | 129 ms | 203 ms |
+| Tarea más larga al arrancar, siete vueltas alternadas en dos órdenes (medianas) | 167 y 155 ms | 182 y 200 ms |
+| Suma de tareas largas al arrancar | 650 y 606 ms | 593 y 648 ms |
+| Fluidez: galaxia, sector, planeta, ciudad, viaje | 55.8, 60.2, 59.7, 60.3, 56.4 fps | 52.6 a 59.1, 59.7 a 60.2, 55.6 a 60.3, 60.2 a 60.4, 53.9 a 56.9 fps |
+| Escritorio | Lighthouse 100, 60 fps | Lighthouse 100, 59 a 60 fps |
+| Pruebas | 48 de 48 | 65 de 65, en corrida completa |
+| Accesibilidad, buenas prácticas, SEO | 100, 100, 100 | 100, 100, 100 |
+
+Lo que sube: 0.14 s de carga y unos 70 ms de bloqueo, por los nombres en español que ahora viajan al abrir. Todo queda dentro de las metas (LCP menor a 2.5 s, 50 fps o más en celular), pero no es igual que antes y se dice.
+
+Corregido al medir: el nombre doble de un autor («Yakov Polonsky · Яков Полонский») era a veces el texto más grande de la página y, pintado tarde, contaba como una carga de 4.7 s. El nombre original va ahora en su propia caja.
+
+# Medida anterior (2026-12-22)
 
 ## Nota A
 

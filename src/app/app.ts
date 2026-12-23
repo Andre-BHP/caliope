@@ -1,18 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, OnDestroy, signal, viewChild, afterNextRender, effect, HostListener } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, OnDestroy, signal, viewChild, afterNextRender, effect, HostListener, inject, linkedSignal } from '@angular/core';
 import type { Blanco, DatoEtiqueta, Escena } from '../motor/escena';
 import { NEBULOSA } from '../motor/estilos';
-import { caminoEntre, familiaDe, MUNDOS, sorteo, tipoCiudad, TipoCiudad } from '../motor/mundos';
-import { Autor, Galaxia, IDIOMAS, Idioma, miles, NOMBRE_IDIOMA, paisDeHoy, Poema, radioPlaneta, Texto } from '../motor/tipos';
+import { caminoEntre, familiaDe, MUNDOS, MUNDOS_EN, sorteo, tipoCiudad, TipoCiudad, TIPO_EN } from '../motor/mundos';
+import { Autor, Galaxia, IDIOMAS, Idioma, miles, paisDeHoy, Poema, radioPlaneta, Texto } from '../motor/tipos';
 import { otroCuadro, porEtapas, porTandas } from './porTandas';
 import { Buscador, Resultado } from './buscador';
 import { Creditos } from './creditos';
-import { Lectura } from './lectura';
+import { Biografia } from './biografia';
+import { Lectura, Vista } from './lectura';
+import { Ficha, Lengua, LENGUAS, Lenguas, Traduccion } from './lengua';
 
 /** Una ciudad del planeta abierto: una parte (canto, libro) o, en poemas cortos, una estrofa. */
 export interface CiudadPoema {
   nombre: string;
+  lang: string; // en que lengua va el nombre
   tipo: TipoCiudad;
   versos: string[]; // solo los renglones con texto
+  tr: string[] | null; // los mismos renglones, traducidos
   inicio: number; // numero del primer verso dentro del poema
   cabecera: boolean; // la primera estrofa de un poema largo: el pueblo entre caserios
 }
@@ -36,10 +40,10 @@ type Abierto =
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Lectura, Buscador, Creditos],
+  imports: [Lectura, Biografia, Buscador, Creditos],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  host: { '[class.con-panel]': '!!abierto() && !enCiudad()', '[class.en-ciudad]': '!!enCiudad()', '[class.buscando]': 'buscando()' },
+  host: { '[class.con-panel]': '!!abierto() && !enCiudad()', '[class.en-ciudad]': '!!enCiudad()', '[class.buscando]': 'buscando()', '[class.dos-textos]': 'dosTextos()' },
 })
 export class App implements OnDestroy {
   private readonly cielo = viewChild.required<ElementRef<HTMLElement>>('cielo');
@@ -47,6 +51,8 @@ export class App implements OnDestroy {
   private readonly buscador = viewChild(Buscador);
   private readonly params = new URLSearchParams(location.search);
   private readonly quieto = this.params.has('quieto');
+  protected readonly L = inject(Lenguas);
+  protected readonly lenguas = LENGUAS;
 
   protected readonly datos = signal<Galaxia | null>(null);
   protected readonly cargado = signal(false);
@@ -71,7 +77,26 @@ export class App implements OnDestroy {
   protected readonly parte = signal(0);
   protected readonly enCiudad = signal<{ ciudad: number; verso: number } | null>(null);
   protected readonly ciudadActual = computed(() => { const c = this.enCiudad(); return c ? this.ciudades()[c.ciudad] : null; });
-  protected readonly versoActual = computed(() => { const c = this.enCiudad(), x = this.ciudadActual(); return c && x ? x.versos[c.verso] ?? '' : ''; });
+  /** La ciudad forma el verso en la lengua que se lee; un boton cambia al original y de regreso. */
+  protected readonly ciudadOriginal = linkedSignal(() => this.L.actual() === 'original');
+  protected readonly versoActual = computed(() => { const c = this.enCiudad(); return c ? this.versoDe(c.ciudad, c.verso) : null; });
+  private versoDe(ciudad: number, k: number) {
+    const x = this.ciudades()[ciudad], a = this.abierto(), l = a?.tipo === 'poema' ? a.poema.l : 'es';
+    const o = { t: x?.versos[k] ?? '', l: l as string }, t = x?.tr?.[k] ? { t: x.tr[k], l: this.L.ui() as string } : null;
+    return t && !this.ciudadOriginal() ? { ...t, otro: o } : { ...o, otro: t };
+  }
+
+  /** Renglones traducidos del poema abierto, si ya los hay. */
+  protected readonly traduccion = signal<Traduccion | null>(null);
+  private vistaGuardada = leer('galaxia-vista') === 'ambos' ? 'ambos' as const : 'traduccion' as const;
+  protected readonly vista = linkedSignal<Vista>(() => (this.L.actual() === 'original' ? 'original' : this.vistaGuardada));
+  protected readonly dosTextos = computed(() => { const a = this.abierto(); return a?.tipo === 'poema' && this.vista() === 'ambos' && !!this.traduccion(); });
+  protected cambiarVista(v: Vista) {
+    this.vista.set(v);
+    if (v !== 'original') guardar('galaxia-vista', (this.vistaGuardada = v));
+    this.encuadrar();
+  }
+  protected readonly ficha = signal<Ficha | null>(null);
 
   protected autores = new Map<string, Autor>();
   private poemas = new Map<string, Poema>();
@@ -80,14 +105,14 @@ export class App implements OnDestroy {
 
   protected readonly idiomas = computed(() => {
     const d = this.datos();
-    return d ? IDIOMAS.filter((l) => d.poemas.some((p) => p.l === l)).map((l) => ({ l, nombre: NOMBRE_IDIOMA[l], n: d.poemas.filter((p) => p.l === l).length })) : [];
+    return d ? IDIOMAS.filter((l) => d.poemas.some((p) => p.l === l)).map((l) => ({ l, nombre: this.L.idioma(l), n: d.poemas.filter((p) => p.l === l).length })) : [];
   });
   protected readonly total = computed(() => miles(this.datos()?.poemas.length ?? 0));
   protected readonly conteo = computed(() => {
     const d = this.datos();
     if (!d) return '';
     const paises = new Set(d.autores.flatMap((a) => (a.pais ? [paisDeHoy(a.pais)] : []))).size;
-    return `${d.autores.length} autores · ${this.idiomas().length} idiomas · ${paises} países`;
+    return this.L.tr(`${d.autores.length} autores · ${this.idiomas().length} idiomas · ${paises} países`, `${d.autores.length} authors · ${this.idiomas().length} languages · ${paises} countries`);
   });
   protected readonly caminoPoemas = computed(() => this.camino().map((id) => this.poemas.get(id)!).filter(Boolean));
   protected readonly vecinos = computed(() => {
@@ -107,7 +132,9 @@ export class App implements OnDestroy {
     // el motor (Three.js) baja aparte, a la vez que los datos: la pagina se pinta sin esperarlo
     this.motor = import('../motor/escena');
     const grafica = despertarGrafica();
+    const nombres = this.L.cargar();
     const datos: Galaxia = await (await fetch('datos/galaxia.json')).json();
+    await nombres; // antes de pintar: que nadie aparezca un momento en una escritura que no lee
     // «XCIV - Novellamente…» se escribe «XCIV. Novellamente…»; el titulo de la fuente no se toca en los datos
     for (const p of datos.poemas) p.t = p.t.replace(/^([IVXLCDM]+) - /, '$1. ');
     this.autores = new Map(datos.autores.map((a) => [a.id, a]));
@@ -126,7 +153,7 @@ export class App implements OnDestroy {
     await document.fonts.ready.catch(() => null);
     this.escena?.destruir();
     const { Escena } = await this.motor;
-    const e = await Escena.crear(this.cielo().nativeElement, this.capaEtiquetas().nativeElement, datos, { quieto: this.quieto });
+    const e = await Escena.crear(this.cielo().nativeElement, this.capaEtiquetas().nativeElement, datos, this.L, { quieto: this.quieto });
     this.escena = e;
     e.alTocar = (b) => this.tocar(b);
     e.alAvanzar = (d) => this.avanzar(d);
@@ -147,7 +174,7 @@ export class App implements OnDestroy {
     const angosto = innerWidth < 760;
     const panel = !!this.abierto() && !this.enCiudad();
     if (this.enCiudad()) return this.escena?.encuadrar(0, angosto ? -0.13 : -0.07);
-    this.escena?.encuadrar(angosto ? 0 : panel ? -0.15 : 0.05, angosto ? (panel ? -0.215 : 0.02) : panel ? 0.02 : -0.015);
+    this.escena?.encuadrar(angosto ? 0 : panel ? (this.dosTextos() ? -0.22 : -0.15) : 0.05, angosto ? (panel ? -0.215 : 0.02) : panel ? 0.02 : -0.015);
   }
 
   /**
@@ -174,14 +201,14 @@ export class App implements OnDestroy {
     const fijos: DatoEtiqueta[] = [];
     const c = this.caminoPoemas();
     if (c.length > 1) {
-      fijos.push({ texto: c[0].t, clase: 'de-poema', xyz: c[0].xyz, peso: 1001, radio: radioPlaneta(c[0].n), lang: c[0].l });
-      fijos.push({ texto: c[c.length - 1].t, clase: 'de-poema fin', xyz: c[c.length - 1].xyz, peso: 1001, radio: radioPlaneta(c[c.length - 1].n), lang: c[c.length - 1].l });
+      for (const [p, clase] of [[c[0], 'de-poema'], [c[c.length - 1], 'de-poema fin']] as const)
+        fijos.push({ texto: this.L.titulo(p), clase, xyz: p.xyz, peso: 1001, radio: radioPlaneta(p.n), lang: this.L.langTitulo(p) });
     }
     const a = this.abierto();
-    if (a?.tipo === 'poema' && !c.some((p) => p.id === a.poema.id)) fijos.push({ texto: a.poema.t, clase: 'de-poema', xyz: a.poema.xyz, peso: 1000, radio: radioPlaneta(a.poema.n), lang: a.poema.l });
+    if (a?.tipo === 'poema' && !c.some((p) => p.id === a.poema.id)) fijos.push({ texto: this.L.titulo(a.poema), clase: 'de-poema', xyz: a.poema.xyz, peso: 1000, radio: radioPlaneta(a.poema.n), lang: this.L.langTitulo(a.poema) });
     const vis = this.visibles(), enGalaxia = !a;
     this.escena.ponerEtiquetas([
-      ...d.autores.filter((x) => vis.has(x.idioma)).map((x) => ({ texto: x.nombre, clase: x.n >= 25 ? 'de-autor grande' : 'de-autor', xyz: x.xyz, peso: (enGalaxia ? this.turno(x) : x.n) + (a?.tipo === 'autor' && a.autor.id === x.id ? 2000 : 0) + (a?.tipo === 'poema' && a.poema.a === x.id ? 400 : 0) })),
+      ...d.autores.filter((x) => vis.has(x.idioma)).map((x) => ({ texto: this.L.letrero(x), clase: x.n >= 25 ? 'de-autor grande' : 'de-autor', xyz: x.xyz, peso: (enGalaxia ? this.turno(x) : x.n) + (a?.tipo === 'autor' && a.autor.id === x.id ? 2000 : 0) + (a?.tipo === 'poema' && a.poema.a === x.id ? 400 : 0) })),
       ...fijos,
     ]);
   }
@@ -197,14 +224,16 @@ export class App implements OnDestroy {
     if (!poema) return;
     const texto = (await this.cargarTextos(poema.a)).find((t) => t.id === id);
     if (!texto) return;
+    const traduccion = await this.L.traduccion(poema, texto);
     const origen = this.eligiendoDestino();
     if (origen) {
       this.eligiendoDestino.set(null);
       if (origen.id !== id) this.trazar(origen.id, id);
     }
     this.salirCiudad(false);
+    this.traduccion.set(traduccion);
     this.abierto.set({ tipo: 'poema', poema, autor: this.autores.get(poema.a)!, texto });
-    this.ciudades.set(ciudadesDe(poema, texto));
+    this.ciudades.set(ciudadesDe(poema, texto, traduccion, this.L));
     this.parte.set(0);
     this.hojaGrande.set(false);
     this.visitar(poema.a);
@@ -232,12 +261,8 @@ export class App implements OnDestroy {
     if (!autor) return;
     this.salirCiudad(false);
     this.abierto.set({ tipo: 'autor', autor, poemas: this.datos()!.poemas.filter((p) => p.a === id).sort((a, b) => +!!b.p - +!!a.p) });
-    this.muestra.set(null);
-    // unos versos suyos para recibir a quien llega; cambian en cada visita
-    this.cargarTextos(id).then((t) => {
-      const a = this.abierto(), k = t[Math.floor(Math.random() * t.length)];
-      if (a?.tipo === 'autor' && a.autor.id === id && k) this.muestra.set({ id: k.id, versos: k.texto.split(/\n\s*\n/).map((e) => e.split('\n').filter((l) => l.trim())).find((e) => e.length > 1)?.slice(0, 4) ?? [] });
-    }).catch(() => {});
+    this.traduccion.set(null);
+    this.presentar(autor);
     this.ciudades.set([]);
     this.hojaGrande.set(false);
     this.visitar(id);
@@ -253,6 +278,22 @@ export class App implements OnDestroy {
       if (opciones.viaje !== false) this.escena?.enfocar(autor.xyz, this.distSector(autor));
       return otroCuadro().then(() => { if (sigue()) this.ponerEtiquetas(); });
     });
+  }
+
+  /** Su biografia y unos versos suyos para recibir a quien llega; los versos cambian en cada visita. */
+  private presentar(autor: Autor) {
+    const l = this.L.actual(), sigue = () => { const a = this.abierto(); return a?.tipo === 'autor' && a.autor.id === autor.id && this.L.actual() === l; };
+    this.ficha.set(null);
+    this.muestra.set(null);
+    this.L.ficha(autor.id).then((f) => { if (sigue()) this.ficha.set(f); });
+    this.cargarTextos(autor.id).then(async (t) => {
+      const k = t[Math.floor(Math.random() * t.length)], p = this.poemas.get(k?.id);
+      if (!p) return;
+      const tr = l === 'original' ? null : await this.L.traduccion(p, k), hasta = tr ? tr.lineas.findIndex((x) => x === undefined) : -1;
+      const lineas = tr ? (tr.lineas as string[]).slice(0, hasta < 0 ? undefined : hasta) : k.texto.split('\n');
+      const versos = lineas.join('\n').split(/\n\s*\n/).map((e) => e.split('\n').filter((x) => x.trim())).find((e) => e.length > 1)?.slice(0, 4) ?? [];
+      if (sigue()) this.muestra.set({ id: k.id, versos, lang: tr ? this.L.ui() : p.l });
+    }).catch(() => {});
   }
 
   /** Escape y el boton de cerrar suben un nivel: ciudad, planeta, sector, galaxia. */
@@ -301,13 +342,13 @@ export class App implements OnDestroy {
     if (!b) return;
     if (b.tipo === 'ciudad') this.elegirCiudad(b.indice);
     else if (b.tipo === 'poema') this.abrirPoema(b.poema.id);
-    else if (this.eligiendoDestino()) this.decir('Elige un poema, no un autor.');
+    else if (this.eligiendoDestino()) this.decir(this.L.tr('Elige un poema, no un autor.', 'Choose a poem, not an author.'));
     else this.abrirAutor(b.autor.id);
   }
 
   protected readonly miles = miles;
   /** Primeros versos de un poema del autor abierto. */
-  protected readonly muestra = signal<{ id: string; versos: string[] } | null>(null);
+  protected readonly muestra = signal<{ id: string; versos: string[]; lang: string } | null>(null);
   /** Autores a los que llevan los poemas parecidos del autor abierto. */
   protected readonly parientes = computed(() => {
     const a = this.abierto();
@@ -317,7 +358,12 @@ export class App implements OnDestroy {
     return [...cuenta].sort((x, y) => y[1] - x[1]).slice(0, 5).map(([id]) => this.autores.get(id)!);
   });
   protected poblaciones(): string {
-    const c = this.ciudades(), t = c[0]?.tipo, plural = { caserío: 'caseríos', pueblo: 'pueblos', ciudad: 'ciudades', metrópoli: 'metrópolis' };
+    const c = this.ciudades(), t = c[0]?.tipo;
+    if (this.L.ui() === 'en') {
+      const igual = c.every((x) => x.tipo === t), varias = { caserío: 'hamlets', pueblo: 'towns', ciudad: 'cities', metrópoli: 'metropolises' };
+      return c.length === 1 ? `Its ${TIPO_EN[t]}` : `${c.length} ${igual ? varias[t] : 'settlements'} on this planet`;
+    }
+    const plural = { caserío: 'caseríos', pueblo: 'pueblos', ciudad: 'ciudades', metrópoli: 'metrópolis' };
     if (c.length === 1) return `Su ${t}`;
     return `${c.length} ${c.every((x) => x.tipo === t) ? plural[t!] : 'poblaciones'} en este planeta`;
   }
@@ -349,7 +395,7 @@ export class App implements OnDestroy {
     let candidatos = d.autores.filter((a) => !vistos.has(a.id) && a.id !== actual && this.visibles().has(a.idioma));
     if (!candidatos.length) { guardarSesion('galaxia-visitados', '[]'); candidatos = d.autores.filter((a) => a.id !== actual); }
     const a = candidatos[Math.floor(Math.random() * candidatos.length)];
-    if (a) { this.abrirAutor(a.id); this.decir(`Sector ${a.nombre}: ${a.n} ${a.n === 1 ? 'planeta' : 'planetas'}.`); }
+    if (a) { this.abrirAutor(a.id); this.decir(this.L.tr(`Sector ${this.L.autor(a)}: ${a.n} ${a.n === 1 ? 'planeta' : 'planetas'}.`, `${this.L.autor(a)} sector: ${a.n} ${a.n === 1 ? 'planet' : 'planets'}.`)); }
   }
 
   private visitar(id: string) {
@@ -380,7 +426,7 @@ export class App implements OnDestroy {
   }
 
   private partesPlaneta() {
-    return this.ciudades().map((c) => ({ nombre: c.nombre, versos: c.versos.length, tipo: c.tipo }));
+    return this.ciudades().map((c) => ({ nombre: c.nombre, lang: c.lang, versos: c.versos.length, tipo: c.tipo }));
   }
 
   /** Ciudad que corresponde a la parte que se esta leyendo (para «Entrar a…»). */
@@ -406,8 +452,18 @@ export class App implements OnDestroy {
     this.enCiudad.set({ ciudad, verso: v });
     if (nueva) this.encuadrar();
     this.senal.set(null);
-    this.escena?.entrarCiudad(c.versos[v] ?? '', a.poema.l, ciudad);
+    this.formar();
     this.escribirHash();
+  }
+
+  /** La ciudad forma el verso elegido, en la lengua elegida. */
+  private formar() {
+    const c = this.enCiudad(), v = this.versoActual();
+    if (c && v) this.escena?.entrarCiudad(v.t, v.l, c.ciudad);
+  }
+  protected alternarOriginal() {
+    this.ciudadOriginal.update((x) => !x);
+    this.formar();
   }
 
   protected avanzar(d: number) {
@@ -416,7 +472,7 @@ export class App implements OnDestroy {
     const lista = this.ciudades();
     let { ciudad, verso } = c;
     verso += d;
-    if (verso >= lista[ciudad].versos.length) { if (ciudad + 1 >= lista.length) return this.decir('Fin del poema.'); ciudad++; verso = 0; }
+    if (verso >= lista[ciudad].versos.length) { if (ciudad + 1 >= lista.length) return this.decir(this.L.tr('Fin del poema.', 'End of the poem.')); ciudad++; verso = 0; }
     if (verso < 0) { if (ciudad === 0) return; ciudad--; verso = lista[ciudad].versos.length - 1; }
     this.irA(ciudad, verso);
   }
@@ -458,13 +514,14 @@ export class App implements OnDestroy {
 
   private trazar(desde: string, hasta: string) {
     const ruta = caminoEntre(this.datos()!.poemas, desde, hasta);
-    if (ruta.length < 2) return this.decir('No hay camino entre esos dos poemas.');
+    if (ruta.length < 2) return this.decir(this.L.tr('No hay camino entre esos dos poemas.', 'There is no path between those two poems.'));
     this.camino.set(ruta);
     this.escena?.trazarCamino(ruta);
     this.ponerEtiquetas();
     this.escribirHash();
     const a = this.poemas.get(desde)!, b = this.poemas.get(hasta)!;
-    this.decir(`Camino de ${ruta.length - 1} ${ruta.length === 2 ? 'salto' : 'saltos'}, del ${NOMBRE_IDIOMA[a.l].toLowerCase()} al ${NOMBRE_IDIOMA[b.l].toLowerCase()}.`);
+    const s = ruta.length - 1, de = this.L.idiomaMenor(a.l), al = this.L.idiomaMenor(b.l);
+    this.decir(this.L.tr(`Camino de ${s} ${s === 1 ? 'salto' : 'saltos'}, del ${de} al ${al}.`, `Path of ${s} ${s === 1 ? 'leap' : 'leaps'}, from ${de} to ${al}.`));
   }
 
   /** Se aleja hasta ver el camino entero. */
@@ -479,6 +536,26 @@ export class App implements OnDestroy {
     this.escena?.borrarCamino();
     this.ponerEtiquetas();
     this.escribirHash();
+  }
+
+  // ------------------------------------------------------------ lengua
+  /** Cambia en que se lee, sin mover la camara ni cerrar lo abierto. */
+  protected async cambiarLengua(l: Lengua, enlace = true) {
+    if (!(await this.L.poner(l))) return;
+    const a = this.abierto(), sigue = () => this.abierto() === a && this.L.actual() === l;
+    if (a?.tipo === 'poema') {
+      const t = await this.L.traduccion(a.poema, a.texto);
+      if (!sigue()) return;
+      this.traduccion.set(t);
+      this.ciudades.set(ciudadesDe(a.poema, a.texto, t, this.L));
+      if (this.enCiudad()) this.formar();
+    } else if (a) this.presentar(a.autor);
+    if (enlace) this.escribirHash(true);
+    await otroCuadro();
+    if (!sigue()) return;
+    this.escena?.cambiarLengua(this.ciudades());
+    this.encuadrar();
+    if (!this.enCiudad()) this.ponerEtiquetas();
   }
 
   // ------------------------------------------------------------ filtros
@@ -510,7 +587,7 @@ export class App implements OnDestroy {
   }
 
   // ------------------------------------------------------------ enlaces (#)
-  private escribirHash() {
+  private escribirHash(reemplazar = false) {
     const a = this.abierto(), c = this.camino();
     const partes: string[] = [];
     if (this.creditos()) partes.push('creditos');
@@ -519,15 +596,18 @@ export class App implements OnDestroy {
     const ec = this.enCiudad();
     if (ec) partes.push(`ciudad=${ec.ciudad + 1}`, `verso=${ec.verso + 1}`);
     if (a?.tipo === 'autor') partes.push(`autor=${a.autor.id}`);
+    if (this.L.actual() !== 'es') partes.push(`lengua=${this.L.actual()}`);
     const h = partes.length ? '#' + partes.join('&') : '';
     if (h === location.hash) return;
-    history.pushState(null, '', h || location.pathname + location.search);
+    history[reemplazar ? 'replaceState' : 'pushState'](null, '', h || location.pathname + location.search);
   }
 
   private alCambiarHash = () => this.leerHash();
 
   private async leerHash() {
     const h = new URLSearchParams(location.hash.slice(1));
+    const lengua = h.get('lengua') as Lengua | null;
+    if (lengua && LENGUAS.includes(lengua) && lengua !== this.L.actual()) await this.cambiarLengua(lengua, false);
     this.creditos.set(h.has('creditos'));
     const camino = h.get('camino')?.split(',');
     if (camino?.length === 2 && this.poemas.has(camino[0]) && this.poemas.has(camino[1])) {
@@ -559,7 +639,7 @@ export class App implements OnDestroy {
   protected async compartir() {
     try {
       await navigator.clipboard.writeText(location.href);
-      this.decir('Enlace copiado. Quien lo abra llega a este mismo lugar.');
+      this.decir(this.L.tr('Enlace copiado. Quien lo abra llega a este mismo lugar.', 'Link copied. Whoever opens it arrives at this same place.'));
     } catch {
       this.decir(location.href);
     }
@@ -592,10 +672,11 @@ export class App implements OnDestroy {
   }
 
   protected color = (l: Idioma) => NEBULOSA.idioma[l];
-  protected nombreAutor = (p: Poema) => this.autores.get(p.a)?.nombre ?? '';
-  protected mundo = (p: Poema) => MUNDOS[familiaDe(p)];
+  protected nombreAutor = (p: Poema) => { const a = this.autores.get(p.a); return a ? this.L.autor(a) : ''; };
+  protected mundo = (p: Poema) => (this.L.ui() === 'en' ? MUNDOS_EN : MUNDOS)[familiaDe(p)];
+  protected tipo = (t?: TipoCiudad) => (t ? this.L.tr(t, TIPO_EN[t]) : '');
+  protected poema = (id?: string) => (id ? this.poemas.get(id) : undefined);
   protected lunas = (p: Poema) => Math.min(4, p.v.filter((id) => this.poemas.get(id)?.l !== p.l).length);
-  protected nombreIdioma = (l: Idioma) => NOMBRE_IDIOMA[l];
   protected esVisible = (l: Idioma) => this.visibles().has(l);
 
   ngOnDestroy() {
@@ -605,16 +686,18 @@ export class App implements OnDestroy {
   }
 }
 
+interface Renglon { o: string; t: string }
 /** Ciudades del poema: sus partes si es obra larga; si no, cada estrofa (nombrada por su primer verso). */
-function ciudadesDe(p: Poema, t: Texto): CiudadPoema[] {
-  const lineas = t.texto.split('\n');
-  const bloques: { nombre: string; lineas: string[] }[] = [];
+function ciudadesDe(p: Poema, t: Texto, tr: Traduccion | null, L: Lenguas): CiudadPoema[] {
+  // cada renglon con su traduccion, para que las estrofas se corten igual en todas las lenguas
+  const lineas = t.texto.split('\n').map((o, i): Renglon => ({ o, t: tr?.lineas[i] || '' }));
+  const bloques: { nombre: string; lang?: string; lineas: Renglon[] }[] = [];
   if (t.partes?.length) {
-    t.partes.forEach((x, k) => bloques.push({ nombre: x.nombre, lineas: lineas.slice(x.verso, t.partes![k + 1]?.verso ?? lineas.length) }));
+    t.partes.forEach((x, k) => bloques.push({ nombre: L.parte(p, k, x.nombre), lang: L.langParte(p, k, x.nombre), lineas: lineas.slice(x.verso, t.partes![k + 1]?.verso ?? lineas.length) }));
   } else {
-    let actual: string[] = [];
-    for (const l of [...lineas, '']) {
-      if (l.trim()) actual.push(l);
+    let actual: Renglon[] = [];
+    for (const l of [...lineas, { o: '', t: '' }]) {
+      if (l.o.trim()) actual.push(l);
       else if (actual.length) { bloques.push({ nombre: '', lineas: actual }); actual = []; }
     }
     // estrofas muy cortas se juntan: a lo mas doce caserios por planeta
@@ -623,15 +706,19 @@ function ciudadesDe(p: Poema, t: Texto): CiudadPoema[] {
       for (let i = 1; i < bloques.length - 1; i++) if (bloques[i].lineas.length + bloques[i + 1].lineas.length < bloques[k].lineas.length + bloques[k + 1].lineas.length) k = i;
       bloques.splice(k, 2, { nombre: '', lineas: [...bloques[k].lineas, ...bloques[k + 1].lineas] });
     }
-    if (bloques.length === 1) bloques[0].nombre = p.t;
-    for (const b of bloques) if (!b.nombre) b.nombre = recortar(b.lineas[0].trim());
+    if (bloques.length === 1) { bloques[0].nombre = L.titulo(p); bloques[0].lang = L.langTitulo(p); }
+    for (const b of bloques) if (!b.nombre) {
+      const { o, t: x } = b.lineas[0], traducido = !!x && L.actual() !== 'original';
+      b.nombre = recortar((traducido ? x : o).trim());
+      b.lang = traducido ? L.ui() : p.l;
+    }
   }
   let n = 0;
   // en un poema de 60 versos o mas la primera estrofa es la cabecera: un pueblo entre caserios
   const cabecera = !t.partes?.length && p.n >= 60;
   return bloques.map((b, i) => {
-    const versos = b.lineas.filter((l) => l.trim());
-    const c = { cabecera: cabecera && i === 0, nombre: b.nombre, tipo: tipoCiudad(cabecera && i === 0 ? Math.max(60, versos.length) : versos.length), versos, inicio: n + 1 };
+    const llenos = b.lineas.filter((l) => l.o.trim()), versos = llenos.map((l) => l.o);
+    const c = { cabecera: cabecera && i === 0, nombre: b.nombre, lang: b.lang ?? p.l, tr: llenos.some((l) => l.t) ? llenos.map((l) => l.t) : null, tipo: tipoCiudad(cabecera && i === 0 ? Math.max(60, versos.length) : versos.length), versos, inicio: n + 1 };
     n += versos.length;
     return c;
   });

@@ -1,74 +1,74 @@
 {
- "fecha": "2026-12-22T19:37:50.669Z",
+ "fecha": "2026-12-23T15:57:50.576Z",
  "inp": {
-  "celular-cpu4x": 160,
-  "escritorio": 80
+  "celular-cpu4x": 152,
+  "escritorio": 64
  },
  "pasos": [
   {
    "equipo": "celular-cpu4x",
    "paso": "abrir buscador",
-   "ms": 104,
+   "ms": 80,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "escribir «luna»",
-   "ms": 80,
+   "ms": 56,
    "interacciones": 4
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "borrar y escribir «inferno»",
-   "ms": 64,
+   "ms": 88,
    "interacciones": 7
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "abrir el resultado",
-   "ms": 96,
+   "ms": 80,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
    "paso": "lectura simple",
-   "ms": 112,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "parte siguiente",
-   "ms": 160,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "ciudad que se reacomoda",
-   "ms": 128,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "entrar a la ciudad",
-   "ms": 112,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "verso siguiente 1",
-   "ms": 104,
-   "interacciones": 1
-  },
-  {
-   "equipo": "celular-cpu4x",
-   "paso": "verso siguiente 2",
    "ms": 96,
    "interacciones": 1
   },
   {
    "equipo": "celular-cpu4x",
+   "paso": "parte siguiente",
+   "ms": 152,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "paso": "ciudad que se reacomoda",
+   "ms": 80,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "paso": "entrar a la ciudad",
+   "ms": 144,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "paso": "verso siguiente 1",
+   "ms": 72,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
+   "paso": "verso siguiente 2",
+   "ms": 80,
+   "interacciones": 1
+  },
+  {
+   "equipo": "celular-cpu4x",
    "paso": "verso siguiente 3",
-   "ms": 104,
+   "ms": 72,
    "interacciones": 1
   },
   {
@@ -80,79 +80,79 @@
   {
    "equipo": "celular-cpu4x",
    "paso": "cerrar",
-   "ms": 112,
+   "ms": 80,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "abrir buscador",
-   "ms": 56,
+   "ms": 48,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "escribir «luna»",
-   "ms": 64,
+   "ms": 48,
    "interacciones": 4
   },
   {
    "equipo": "escritorio",
    "paso": "borrar y escribir «inferno»",
-   "ms": 48,
+   "ms": 64,
    "interacciones": 7
   },
   {
    "equipo": "escritorio",
    "paso": "abrir el resultado",
-   "ms": 40,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "lectura simple",
-   "ms": 80,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "parte siguiente",
-   "ms": 72,
+   "ms": 64,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "ciudad que se reacomoda",
-   "ms": 80,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "entrar a la ciudad",
-   "ms": 72,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "verso siguiente 1",
-   "ms": 80,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "verso siguiente 2",
-   "ms": 72,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "verso siguiente 3",
-   "ms": 72,
+   "ms": 56,
    "interacciones": 1
   },
   {
    "equipo": "escritorio",
    "paso": "volver al planeta",
-   "ms": 80,
+   "ms": 64,
    "interacciones": 1
   },
   {

@@ -16,6 +16,37 @@ def clave(linea: str) -> str:
     return "".join(c for c in s if c.isalnum())
 
 
+def idiomas(poemas: list) -> list[str]:
+    """Lo que baja la pagina: nada que se lea solo en chino o en cirilico, y cada verso traducido en su renglon."""
+    pub, fallas = RAIZ / "public" / "datos", []
+    ajeno, legible = re.compile(r"[\u0400-\u04ff\u3400-\u9fff]"), re.compile(r"[A-Za-z\u00c0-\u024f]")
+
+    def leer(f: Path) -> dict:
+        return json.loads(f.read_text(encoding="utf-8"))
+    autores, por_id = leer(pub / "galaxia.json")["autores"], {p["id"]: p for p in poemas}
+    for l in ("es", "en"):
+        n = leer(pub / f"nombres-{l}.json")
+        for p in poemas:
+            t = n["t"].get(p["id"], p["titulo"])
+            if ajeno.search(t) or not legible.search(t):
+                fallas.append(f"título ilegible ({l}): {p['id']} {t}")
+        for a in autores:
+            nombre, f = n["a"].get(a["id"], a["nombre"]), pub / "fichas" / l / f"{a['id']}.json"
+            if ajeno.search(nombre):
+                fallas.append(f"nombre ilegible ({l}): {a['id']} {nombre}")
+            if not f.exists() or not leer(f)["bio"]:
+                fallas.append(f"sin biografía ({l}): {a['id']}")
+        for f in (pub / "traducciones" / l).glob("*.json"):
+            for i, t in leer(f).items():
+                renglones, cortes = por_id[i]["texto"].split("\n"), [x["verso"] for x in por_id[i].get("partes") or []] + [None]
+                tramos = [(renglones, t["texto"])] if "texto" in t else [(renglones[cortes[int(k)]:cortes[int(k) + 1]], x) for k, x in t.get("partes", {}).items()]
+                for a, b in tramos:
+                    a, b = "\n".join(a).rstrip("\n").split("\n"), b.split("\n")
+                    if len(a) != len(b) or any(bool(x.strip()) != bool(y.strip()) for x, y in zip(a, b)):
+                        fallas.append(f"traducción desalineada ({l}): {i}")
+    return fallas
+
+
 def main() -> int:
     poemas = json.loads((RAIZ / "datos/poemas.json").read_text(encoding="utf-8"))["poemas"]
     fallas: list[str] = []
@@ -49,7 +80,8 @@ def main() -> int:
     # falsificaciones confesadas por Iglesias Figueroa que Wikisource numera entre las rimas de Bécquer
     falsas = ("paraquelosleasconlosojosgrises", "paraquelosleascontusojosgrises", "nohassentidoenlanoche")
     fallas += [f"falso Bécquer: {p['id']}" for p in poemas if p["autor"] == "gustavo-adolfo-becquer" and clave(p["texto"].split("\n")[0]) in falsas]
-    print("\n".join(fallas) or f"{len(poemas)} poemas, {len(por_autor)} autores: sin copias, sin restos, sin pasar de 40 por autor")
+    fallas += idiomas(poemas)
+    print("\n".join(fallas) or f"{len(poemas)} poemas, {len(por_autor)} autores: sin copias, sin restos, sin pasar de 40 por autor; nombres, títulos y biografías en español e inglés; traducciones verso con verso")
     return bool(fallas)
 
 

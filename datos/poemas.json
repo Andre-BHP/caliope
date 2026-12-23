@@ -94,7 +94,7 @@
    "nacimiento": 365,
    "muerte": 427,
    "paises": [
-    "Q306928"
+    "dinastía Jin del Este"
    ],
    "idioma": "zh",
    "nombre_original": "陶渊明",
@@ -341,7 +341,9 @@
    "nombre": "Cecco Angiolieri",
    "nacimiento": 1260,
    "muerte": 1312,
-   "paises": [],
+   "paises": [
+    "República de Siena"
+   ],
    "idioma": "it",
    "wikidata": "https://www.wikidata.org/wiki/Q660359",
    "wikisource": "https://it.wikisource.org/wiki/Autore%3ACecco_Angiolieri"
@@ -434,7 +436,7 @@
   },
   {
    "id": "wang-changlin",
-   "nombre": "Wang Changlin",
+   "nombre": "Wang Changling",
    "nacimiento": 698,
    "muerte": 756,
    "paises": [
@@ -625,7 +627,9 @@
    "nombre": "Vittoria Colonna",
    "nacimiento": 1490,
    "muerte": 1547,
-   "paises": [],
+   "paises": [
+    "Italia"
+   ],
    "idioma": "it",
    "wikidata": "https://www.wikidata.org/wiki/Q255368",
    "wikisource": "https://it.wikisource.org/wiki/Autore%3AVittoria_Colonna"
@@ -808,7 +812,9 @@
    "nombre": "Giuseppe Parini",
    "nacimiento": 1729,
    "muerte": 1799,
-   "paises": [],
+   "paises": [
+    "Italia"
+   ],
    "idioma": "it",
    "wikidata": "https://www.wikidata.org/wiki/Q529146",
    "wikisource": "https://it.wikisource.org/wiki/Autore%3AGiuseppe_Parini"
@@ -1126,7 +1132,9 @@
    "nombre": "Giuseppe Giusti",
    "nacimiento": 1809,
    "muerte": 1850,
-   "paises": [],
+   "paises": [
+    "Italia"
+   ],
    "idioma": "it",
    "wikidata": "https://www.wikidata.org/wiki/Q982512",
    "wikisource": "https://it.wikisource.org/wiki/Autore%3AGiuseppe_Giusti"
@@ -1136,7 +1144,9 @@
    "nombre": "Annette von Droste-Hülshoff",
    "nacimiento": 1797,
    "muerte": 1848,
-   "paises": [],
+   "paises": [
+    "Alemania"
+   ],
    "idioma": "de",
    "wikidata": "https://www.wikidata.org/wiki/Q57307",
    "wikisource": "https://de.wikisource.org/wiki/Annette_von_Droste-H%C3%BClshoff"
@@ -1329,8 +1339,8 @@
    "nacimiento": 1814,
    "muerte": 1873,
    "paises": [
-    "Imperio español",
-    "Virreinato de Nueva España"
+    "Cuba",
+    "España"
    ],
    "idioma": "es",
    "wikidata": "https://www.wikidata.org/wiki/Q283353",
@@ -1475,7 +1485,7 @@
    "nacimiento": 1803,
    "muerte": 1839,
    "paises": [
-    "Reino de España (1700-1873)",
+    "Cuba",
     "México"
    ],
    "idioma": "es",
@@ -1488,8 +1498,8 @@
    "nacimiento": 1781,
    "muerte": 1865,
    "paises": [
-    "Chile",
-    "Venezuela"
+    "Venezuela",
+    "Chile"
    ],
    "idioma": "es",
    "wikidata": "https://www.wikidata.org/wiki/Q439195",
@@ -1596,7 +1606,7 @@
   {
    "id": "francisco-de-quevedo",
    "nombre": "Francisco de Quevedo",
-   "nacimiento": 1584,
+   "nacimiento": 1580,
    "muerte": 1645,
    "paises": [
     "España"
@@ -1741,7 +1751,7 @@
   {
    "id": "juan-ramon-molina",
    "nombre": "Juan Ramón Molina",
-   "nacimiento": 1876,
+   "nacimiento": 1875,
    "muerte": 1908,
    "paises": [
     "Honduras"
@@ -1814,7 +1824,7 @@
   {
    "id": "manuel-reina-montilla",
    "nombre": "Manuel Reina",
-   "nacimiento": 1857,
+   "nacimiento": 1856,
    "muerte": 1905,
    "paises": [
     "España"
@@ -2191,7 +2201,7 @@
    "nacimiento": 1037,
    "muerte": 1101,
    "paises": [
-    "Q319460"
+    "dinastía Song del Norte"
    ],
    "idioma": "zh",
    "nombre_original": "蘇軾",
@@ -2487,7 +2497,6 @@
    "nacimiento": 1854,
    "muerte": 1900,
    "paises": [
-    "Reino Unido de Gran Bretaña e Irlanda",
     "Irlanda"
    ],
    "idioma": "en",
@@ -2791,7 +2800,7 @@
   {
    "id": "clement-marot",
    "nombre": "Clément Marot",
-   "nacimiento": 1495,
+   "nacimiento": 1496,
    "muerte": 1544,
    "paises": [
     "Reino de Francia"
@@ -2950,7 +2959,9 @@
    "nombre": "Henry Louis Vivian Derozio",
    "nacimiento": 1809,
    "muerte": 1831,
-   "paises": [],
+   "paises": [
+    "India"
+   ],
    "idioma": "en",
    "wikidata": "https://www.wikidata.org/wiki/Q3345852",
    "wikisource": "https://en.wikisource.org/wiki/Author%3AHenry_Louis_Vivian_Derozio"
@@ -2986,7 +2997,6 @@
    "nacimiento": 1833,
    "muerte": 1870,
    "paises": [
-    "Reino Unido de Gran Bretaña e Irlanda",
     "Australia"
    ],
    "idioma": "en",
@@ -3012,7 +3022,7 @@
    "nacimiento": 1858,
    "muerte": 1905,
    "paises": [
-    "Reino Unido de Gran Bretaña e Irlanda"
+    "Australia"
    ],
    "idioma": "en",
    "wikidata": "https://www.wikidata.org/wiki/Q4156856",
@@ -3024,7 +3034,7 @@
    "nacimiento": 1866,
    "muerte": 1892,
    "paises": [
-    "Reino Unido de Gran Bretaña e Irlanda"
+    "Australia"
    ],
    "idioma": "en",
    "wikidata": "https://www.wikidata.org/wiki/Q4860006",
@@ -3035,7 +3045,9 @@
    "nombre": "James Brunton Stephens",
    "nacimiento": 1835,
    "muerte": 1902,
-   "paises": [],
+   "paises": [
+    "Australia"
+   ],
    "idioma": "en",
    "wikidata": "https://www.wikidata.org/wiki/Q6130402",
    "wikisource": "https://en.wikisource.org/wiki/Author%3AJames_Brunton_Stephens"
@@ -3056,7 +3068,7 @@
   {
    "id": "isabella-valancy-crawford",
    "nombre": "Isabella Valancy Crawford",
-   "nacimiento": 1850,
+   "nacimiento": 1846,
    "muerte": 1887,
    "paises": [
     "Canadá"
@@ -23861,7 +23873,7 @@
   },
   {
    "id": "ru-aleksandr-push-do",
-   "titulo": "ДО",
+   "titulo": "Сказка о рыбаке и рыбке",
    "autor": "aleksandr-pushkin",
    "idioma": "ru",
    "anio": 1833,
@@ -24425,7 +24437,7 @@
   },
   {
    "id": "ru-afanasi-fet-do",
-   "titulo": "ДО",
+   "titulo": "Легенда",
    "autor": "afanasi-fet",
    "idioma": "ru",
    "anio": 1843,
@@ -24509,7 +24521,7 @@
   },
   {
    "id": "ru-yakov-polonsky-do",
-   "titulo": "ДО",
+   "titulo": "Дубок",
    "autor": "yakov-polonsky",
    "idioma": "ru",
    "anio": 1851,
@@ -24523,7 +24535,7 @@
   },
   {
    "id": "ru-yakov-polonsky-do-2",
-   "titulo": "ДО",
+   "titulo": "Не мои ли страсти",
    "autor": "yakov-polonsky",
    "idioma": "ru",
    "anio": 1850,
@@ -24537,7 +24549,7 @@
   },
   {
    "id": "ru-yakov-polonsky-do-3",
-   "titulo": "ДО",
+   "titulo": "Из Бурдильёна",
    "autor": "yakov-polonsky",
    "idioma": "ru",
    "anio": 1874,
@@ -24551,7 +24563,7 @@
   },
   {
    "id": "ru-yakov-polonsky-do-4",
-   "titulo": "ДО",
+   "titulo": "Ночь",
    "autor": "yakov-polonsky",
    "idioma": "ru",
    "anio": 1850,
@@ -24733,7 +24745,7 @@
   },
   {
    "id": "ru-mirra-lokhvits-do",
-   "titulo": "ДО",
+   "titulo": "Восковая свеча",
    "autor": "mirra-lokhvitskaya",
    "idioma": "ru",
    "anio": null,
@@ -24867,7 +24879,7 @@
   },
   {
    "id": "ru-nikolai-gumili-do",
-   "titulo": "ДО",
+   "titulo": "Мик",
    "autor": "nikolai-gumiliov",
    "idioma": "ru",
    "anio": null,
@@ -24987,7 +24999,7 @@
   },
   {
    "id": "ru-velimir-jlebni-do",
-   "titulo": "ДО",
+   "titulo": "Кузнечик",
    "autor": "velimir-jlebnikov",
    "idioma": "ru",
    "anio": 1908,
@@ -25879,7 +25891,7 @@
    "autor": "du-fu",
    "idioma": "zh",
    "anio": null,
-   "texto": "永日不可暮，\n炎蒸毒我腸。\n\n安得萬里風，\n飄颻吹我裳。\n\n昊天出華月，\n茂林延疏光。\n\n仲夏苦夜短，\n開軒納微涼。\n\n虛明見纖毫，\n羽蟲亦飛揚。\n\n物情無巨細，\n自適固其常。\n\n念彼荷戈士，\n窮年守邊疆。\n\n何由一洗濯，\n執熱互相望。\n\n竟夕擊刁斗，\n喧聲連萬方。\n\n青紫雖被體，\n不如早還鄉。\n\n北城悲笳發，\n鸛鶴號且翔。\n\n況復煩促倦，\n激烈思時康。\n\n文本來源",
+   "texto": "永日不可暮，\n炎蒸毒我腸。\n\n安得萬里風，\n飄颻吹我裳。\n\n昊天出華月，\n茂林延疏光。\n\n仲夏苦夜短，\n開軒納微涼。\n\n虛明見纖毫，\n羽蟲亦飛揚。\n\n物情無巨細，\n自適固其常。\n\n念彼荷戈士，\n窮年守邊疆。\n\n何由一洗濯，\n執熱互相望。\n\n竟夕擊刁斗，\n喧聲連萬方。\n\n青紫雖被體，\n不如早還鄉。\n\n北城悲笳發，\n鸛鶴號且翔。\n\n況復煩促倦，\n激烈思時康。",
    "fuente": "https://zh.wikisource.org/w/index.php?title=%E5%A4%8F%E5%A4%9C%E5%98%86&oldid=13371085",
    "pagina_wikisource": "夏夜嘆",
    "escaneo": null,

@@ -31,6 +31,18 @@ Cada una se puede revertir. Fecha: 22 de diciembre de 2026.
 | El verso se levanta sobre el suelo de su población; al cambiar, primero se abre el lote y luego cruzan las casas | Parecía escrito en una losa negra y las casas atravesaban a sus vecinas | `git revert` de «Ciudad y planetas: el verso sobre suelo del lugar…» |
 | Los mundos de mar son azules, sin importar el idioma del poema | En español salían de color olivo | `segundoColor()` en `src/motor/planetas.ts` |
 | Copias dentro de un mismo canto recortadas; el argumento en prosa de La Araucana va como nota y no como verso | La fuente traía cantos duplicados y triplicados | `sin_copias()` y `separar_argumento()` en `herramientas/preparar_corpus.py` |
+| El nombre legible del autor va siempre primero, también leyendo en «Original» | André: «me meto a un artista chino solo viene todo en chino hasta el nombre del autor y no entiendo nada» | `letrero` y `autor` en `src/app/lengua.ts` |
+| Con «Original» los botones y las biografías quedan en español | Es la lengua de la página; solo los poemas cambian | `ui` en `src/app/lengua.ts` |
+| Las traducciones se muestran primero solas; «Los dos» se recuerda para el siguiente poema | Quien entra a un poema chino quiere entenderlo; el original queda a un toque | `vista` en `src/app/app.ts` |
+| Seis fechas de Wikidata corregidas con Wikipedia: Quevedo, Molina, Reina, Marot, Crawford y Ercilla | No coincidían; Quevedo aparecía nacido en 1584 | `VIDAS` en `herramientas/preparar_corpus.py` |
+| José María Heredia y Gómez de Avellaneda cuentan como de Cuba; Wilde, de Irlanda; Bello, de Venezuela | Wikidata daba el Estado de su época. Se puede cambiar | `PAISES` en `herramientas/preparar_corpus.py` |
+| 329 poemas traducidos enteros; quedan unos 1,500 | Se empezó por lo que nadie podía leer (chino y ruso) y por el poema con que abre cada autor. Los demás dicen «Todavía sin traducción» | Agregar bloques en `datos/idiomas/fuente/` y correr `herramientas/traducciones.py` |
+| Las traducciones se revisaron contra el original solo en parte | Un revisor de solo lectura cotejó 20 poemas chinos: 11 sin error, 9 con alguno (6 claros). Se corrigieron y se releyeron los otros 118, con 12 arreglos más. El ruso y las otras lenguas solo los releyó quien los tradujo. Hace falta un especialista | No aplica |
+| De 40 biografías cotejadas al azar, 25 salieron limpias y 15 con algún error, casi todos leves | Se corrigieron las 15. En las otras 212 solo se cotejaron por programa las edades y las fechas | Corregir en `datos/idiomas/fichas/` |
+| Cinco retratos se quitaron a mano: Mera, Lu You, Carlos de Orleans, Daley y He Zhizhang | No eran su retrato o no se le veía la cara | `NO_SIRVEN` en `herramientas/retratos.py` |
+| «Non sum qualis eram…» de Dowson lleva título en español y en inglés | Es un verso de Horacio en latín: nadie sabría qué dice | `datos/idiomas/titulos.tsv` |
+| Rimbaud y Laforgue no tienen poema de entrada traducido | De Rimbaud solo hay «Poison perdu», de autoría discutida; de Laforgue, una dedicatoria. Se cambian en la entrega de más poetas | `datos/poemas.json` |
+| Nueve poemas rusos se llamaban «ДО» y ahora llevan el título de su poema | «ДО» es la marca de Wikisource para la ortografía anterior a 1918, no un título | Donde dice «ДО» en `herramientas/preparar_corpus.py` |
 
 ## Publicar
 

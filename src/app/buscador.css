@@ -20,3 +20,4 @@ li.activo { background: var(--resalte); }
 @media (hover: none) { kbd { display: none; } }
 /* en el celular el desenfoque obliga a repintar con cada cuadro de la galaxia; el fondo es solido y no se nota */
 @media (max-width: 760px) { .lista { backdrop-filter: none; box-shadow: none; } }
+.t small { margin-left: 6px; font-size: var(--letra-1); color: var(--tenue); }

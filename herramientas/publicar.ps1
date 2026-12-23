@@ -20,6 +20,10 @@ if (git -C $copia ls-files) { git -C $copia rm -rqf .; Assert-Ok 'vaciar la copi
 git archive -o .cache/publico.tar HEAD -- . ':!ENCARGO.md'; Assert-Ok 'copiar'
 tar -xf .cache/publico.tar -C $copia; Assert-Ok 'extraer'
 Remove-Item .cache/publico.tar
+# el README lleva arriba, tras el titulo y la descripcion, el enlace de la pagina (regla de Andre, 2026-12-23)
+$pagina = "https://$($usuario.ToLower()).github.io/$Repo/"
+$arriba = (Get-Content "$copia/README.md" -TotalCount 8 -Encoding UTF8) -join ' '
+if (-not $arriba.Contains($pagina)) { throw "Falta $pagina en las primeras lineas del README.md" }
 git -C $copia add -A; Assert-Ok 'agregar'
 # nada debe llevar el correo de los commits locales ni la carpeta personal
 $buscar = @('-e', (git log -1 --format=%ae), '-e', "Users/$env:USERNAME", '-e', "Users\$env:USERNAME")

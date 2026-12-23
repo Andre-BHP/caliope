@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output, signal, viewChild, OnDestroy, effect } from '@angular/core';
-import { Autor, NOMBRE_IDIOMA, Poema } from '../motor/tipos';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output, signal, viewChild, OnDestroy, effect, inject } from '@angular/core';
+import { Autor, Poema } from '../motor/tipos';
+import { Lenguas } from './lengua';
 import { porEtapas } from './porTandas';
 
 export type Resultado = { tipo: 'poema'; poema: Poema; autor: string; donde: 'titulo' | 'verso' } | { tipo: 'autor'; autor: Autor };
@@ -19,7 +20,7 @@ export const plano = (s: string) =>
         #campo
         type="search"
         [placeholder]="lugar()"
-        aria-label="Buscar por título, autor o palabra"
+        [attr.aria-label]="L.tr('Buscar por título, autor o palabra', 'Search by title, author or word')"
         role="combobox"
         aria-autocomplete="list"
         aria-controls="resultados"
@@ -27,18 +28,18 @@ export const plano = (s: string) =>
         [attr.aria-activedescendant]="abierto() && resultados().length ? 'r-' + activo() : null"
         [value]="consulta()"
         (input)="escribir($any($event.target).value)"
-        (focus)="enfocado.set(true)"
+        (focus)="enfocado.set(true); L.cargarOtra()"
         (blur)="soltar()"
         (keydown)="tecla($event)"
       />
       @if (consulta()) {
-        <button type="button" class="borrar" (mousedown)="$event.preventDefault()" (click)="limpiar()" aria-label="Borrar búsqueda">×</button>
+        <button type="button" class="borrar" (mousedown)="$event.preventDefault()" (click)="limpiar()" [attr.aria-label]="L.tr('Borrar búsqueda', 'Clear search')">×</button>
       } @else {
         <kbd aria-hidden="true">/</kbd>
       }
     </div>
     @if (abierto()) {
-      <ul id="resultados" class="lista" role="listbox" aria-label="Resultados">
+      <ul id="resultados" class="lista" role="listbox" [attr.aria-label]="L.tr('Resultados', 'Results')">
         @for (r of filas(); track $index; let i = $index) {
           <li
             [id]="'r-' + i"
@@ -50,17 +51,17 @@ export const plano = (s: string) =>
             (mouseenter)="activo.set(i)"
           >
             @if (r.tipo === 'autor') {
-              <span class="tipo">Autor</span>
-              <span class="t">{{ r.autor.nombre }}</span>
-              <span class="m">{{ r.autor.nac ?? '?' }}–{{ r.autor.muerte }} · {{ r.autor.n }} poemas</span>
+              <span class="tipo">{{ L.tr('Autor', 'Author') }}</span>
+              <span class="t">{{ L.letrero(r.autor) }}</span>
+              <span class="m">{{ r.autor.nac ?? '?' }}–{{ r.autor.muerte }} · {{ r.autor.n }} {{ r.autor.n === 1 ? L.tr('poema', 'poem') : L.tr('poemas', 'poems') }}</span>
             } @else {
-              <span class="tipo">{{ r.donde === 'verso' ? 'En el texto' : idioma(r.poema) }}</span>
-              <span class="t" [attr.lang]="r.poema.l">{{ r.poema.t }}</span>
+              <span class="tipo">{{ r.donde === 'verso' ? L.tr('En el texto', 'In the text') : L.idioma(r.poema.l) }}</span>
+              <span class="t"><span [attr.lang]="L.langTitulo(r.poema)">{{ L.titulo(r.poema) }}</span>@if (L.otroTitulo(r.poema); as o) { <small [attr.lang]="o.l">{{ o.t }}</small> }</span>
               <span class="m">{{ r.autor }}</span>
             }
           </li>
         } @empty {
-          <li class="vacio" role="presentation">{{ cargando() ? 'Buscando en los versos…' : 'Nada con «' + consulta() + '».' }}</li>
+          <li class="vacio" role="presentation">{{ cargando() ? L.tr('Buscando en los versos…', 'Searching the lines…') : L.tr('Nada con «' + consulta() + '».', 'Nothing for “' + consulta() + '”.') }}</li>
         }
       </ul>
     }
@@ -68,6 +69,7 @@ export const plano = (s: string) =>
   styleUrl: './buscador.css',
 })
 export class Buscador implements OnDestroy {
+  protected readonly L = inject(Lenguas);
   readonly poemas = input.required<Poema[]>();
   readonly autores = input.required<Map<string, Autor>>();
   readonly lugar = input('Buscar título, autor o palabra');
@@ -87,6 +89,8 @@ export class Buscador implements OnDestroy {
   private readonly memoria = new Map<string, string>();
   private readonly preparar = effect((alTerminar) => {
     const lista = this.poemas();
+    this.L.version(); // llegaron nombres en otra lengua: se rehace
+    this.memoria.clear();
     let i = 0, vivo = true;
     alTerminar(() => (vivo = false));
     const tanda = () => {
@@ -99,19 +103,20 @@ export class Buscador implements OnDestroy {
   });
   private limpio(p: Poema): string {
     let t = this.memoria.get(p.id);
-    if (t === undefined) this.memoria.set(p.id, (t = plano(p.t)));
+    if (t === undefined) this.memoria.set(p.id, (t = this.L.aliasTitulo(p).map(plano).join('\n')));
     return t;
   }
-  private readonly planos = computed(() => this.poemas().map((p) => ({ p, t: this.limpio(p) })));
-  private readonly autoresPlanos = computed(() => [...this.autores().values()].map((a) => ({ a, t: plano(a.nombre + ' ' + (a.o ?? '')) })));
+  private readonly planos = computed(() => { this.L.version(); return this.poemas().map((p) => ({ p, t: this.limpio(p) })); });
+  private readonly autoresPlanos = computed(() => [...this.autores().values()].map((a) => ({ a, t: plano(this.L.aliasAutor(a)) })));
 
   protected readonly resultados = computed<Resultado[]>(() => {
     const q = plano(this.buscada());
     if (!q) return [];
-    const nombre = (p: Poema) => this.autores().get(p.a)?.nombre ?? '';
+    const nombre = (p: Poema) => { const a = this.autores().get(p.a); return a ? this.L.autor(a) : ''; };
     const autores = this.autoresPlanos().filter((x) => x.t.includes(q)).slice(0, 3).map((x) => ({ tipo: 'autor' as const, autor: x.a }));
     const titulos = this.planos().filter((x) => x.t.includes(q));
-    titulos.sort((a, b) => Number(!a.t.startsWith(q)) - Number(!b.t.startsWith(q)));
+    const lejos = (t: string) => Number(!('\n' + t).includes('\n' + q));
+    titulos.sort((a, b) => lejos(a.t) - lejos(b.t));
     const enTitulo = new Set(titulos.map((x) => x.p.id));
     const res: Resultado[] = [...autores, ...titulos.slice(0, 7).map((x) => ({ tipo: 'poema' as const, poema: x.p, autor: nombre(x.p), donde: 'titulo' as const }))];
     const v = this.enVersos();
@@ -133,8 +138,6 @@ export class Buscador implements OnDestroy {
   enfocar() {
     this.campo().nativeElement.focus();
   }
-
-  protected idioma = (p: Poema) => NOMBRE_IDIOMA[p.l];
 
   /** Lo que ya se busco: va un poco detras de lo escrito, para que la letra aparezca sin esperar a la lista. */
   private readonly buscada = signal('');
@@ -159,7 +162,8 @@ export class Buscador implements OnDestroy {
       };
     }
     this.cargando.set(true);
-    this.obrero.postMessage({ url: new URL('datos/busqueda.json', document.baseURI).href, q, tope: 24 });
+    // los versos como se escribieron y los ya traducidos a la lengua que se lee
+    this.obrero.postMessage({ urls: ['busqueda', 'busqueda-' + this.L.ui()].map((x) => new URL(`datos/${x}.json`, document.baseURI).href), q, tope: 24 });
   }
 
   protected soltar() {

@@ -1,6 +1,91 @@
 {
- "fecha": "2026-12-22T19:53:47.350Z",
+ "fecha": "2026-12-23T20:34:17.190Z",
  "resultados": [
+  {
+   "prueba": "Biografia antes de la lista, con sus fuentes",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "English cambia textos, biografia y enlace",
+   "ok": true,
+   "dato": "en | He was born in 701, perhaps in Central A | #autor=li-bai&lengua=en | Moon Over the Mountain Passes關山月"
+  },
+  {
+   "prueba": "AA (axe) en autor en ingles",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "La lengua se recuerda",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se lee en espanol, con el aviso de IA",
+   "ok": true,
+   "dato": "Lanzo un largo silbido, el canto de Liangfu:"
+  },
+  {
+   "prueba": "Los dos textos, verso con verso",
+   "ok": true,
+   "dato": "43 versos"
+  },
+  {
+   "prueba": "Pinyin sobre cada verso",
+   "ok": true,
+   "dato": "Cháng xiào liáng fǔ yín,"
+  },
+  {
+   "prueba": "Parte sin traducir: lo dice y da su resumen",
+   "ok": true,
+   "dato": "Esta parte todavía no tiene traducción (hay 1 de 8). Se muestra el original en ruso."
+  },
+  {
+   "prueba": "Busca por titulo en ingles",
+   "ok": true,
+   "dato": "Chino clásicoQueja en la escalera de jade玉階怨Li Bai"
+  },
+  {
+   "prueba": "Busca por titulo en espanol",
+   "ok": true,
+   "dato": "Chino clásicoQueja en la escalera de jade玉階怨Li Bai"
+  },
+  {
+   "prueba": "Zoom continuo con la rueda, ida y vuelta",
+   "ok": true,
+   "dato": "sector > planeta > ciudad > planeta > sector > galaxia"
+  },
+  {
+   "prueba": "Busca por verso traducido",
+   "ok": true,
+   "dato": "En el textoQueja en la escalera de jade玉階怨Li Bai"
+  },
+  {
+   "prueba": "Busca por nombre en ingles",
+   "ok": true,
+   "dato": "AutorVelimir Jlébnikov · Велимир Хлебников1885–1922 · 8 poemas"
+  },
+  {
+   "prueba": "Busca por nombre en chino",
+   "ok": true,
+   "dato": "AutorLi Bai · 李白701–762 · 19 poemas"
+  },
+  {
+   "prueba": "Ningun nombre ni titulo solo en chino o ruso (en)",
+   "ok": true,
+   "dato": "431 textos"
+  },
+  {
+   "prueba": "Original: titulo como se escribio, autor legible",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Ningun nombre ni titulo solo en chino o ruso (es)",
+   "ok": true,
+   "dato": "431 textos"
+  },
   {
    "prueba": "AA (axe) en galaxia",
    "ok": true,
@@ -17,6 +102,11 @@
    "dato": "#poema=it-dante-alighier-purgatorio"
   },
   {
+   "prueba": "El planeta llega a dibujarse",
+   "ok": true,
+   "dato": ""
+  },
+  {
    "prueba": "Escape sube de nivel: planeta, sector, galaxia",
    "ok": true,
    "dato": "#autor=dante-alighieri -> \"\""
@@ -27,34 +117,9 @@
    "dato": "AutorWilliam Blake1757–1827 · 12 poemas"
   },
   {
-   "prueba": "AA (axe) en creditos",
-   "ok": true,
-   "dato": "sin faltas"
-  },
-  {
    "prueba": "Busca una frase en los versos",
    "ok": true,
-   "dato": "En el textoInfernoDante Alighieri"
-  },
-  {
-   "prueba": "Busca en chino",
-   "ok": true,
-   "dato": "7 resultados"
-  },
-  {
-   "prueba": "Teclado: + acerca y Enter abre",
-   "ok": true,
-   "dato": "#poema=es-ramon-lopez-ve-huerfano"
-  },
-  {
-   "prueba": "Tab recorre los controles con foco visible",
-   "ok": true,
-   "dato": "INPUT BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON BUTTON"
-  },
-  {
-   "prueba": "El planeta llega a dibujarse",
-   "ok": true,
-   "dato": ""
+   "dato": "PortuguésNel mezzo del cammin...Nel Mezzo Del Camin...Olavo Bilac"
   },
   {
    "prueba": "AA (axe) en planeta",
@@ -62,29 +127,19 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "AA (axe) en ciudad",
+   "prueba": "Busca en chino",
+   "ok": true,
+   "dato": "7 resultados"
+  },
+  {
+   "prueba": "AA (axe) en creditos",
    "ok": true,
    "dato": "sin faltas"
   },
   {
-   "prueba": "Flechas cambian el verso en la ciudad; lang del verso",
-   "ok": true,
-   "dato": "«Мой дядя самых честных правил, -> Когда не в шутку занемог, [ru]"
-  },
-  {
-   "prueba": "Escape sale de la ciudad",
-   "ok": true,
-   "dato": "#poema=ru-aleksandr-push-evgenii-onegin"
-  },
-  {
-   "prueba": "Zoom continuo con la rueda, ida y vuelta",
-   "ok": true,
-   "dato": "sector > planeta > ciudad > planeta > sector > galaxia"
-  },
-  {
    "prueba": "Camino de luz entre dos idiomas",
    "ok": true,
-   "dato": "Inferno (it) > « À pas lents et tardifs tout seul je me promène » (fr) > On the desert (en) > Der Tag (de) > Paradise Lost (en)"
+   "dato": "Infierno (es) > «A pasos lentos y tardíos, solo, me paseo» (es) > En el desierto (es) > El día (es) > El paraíso perdido (es)"
   },
   {
    "prueba": "Compartir copia un enlace con #",
@@ -97,9 +152,59 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "AA (axe) en lectura simple",
+   "prueba": "AA (axe) en ciudad",
    "ok": true,
    "dato": "sin faltas"
+  },
+  {
+   "prueba": "Flechas cambian el verso en la ciudad; lang del verso",
+   "ok": true,
+   "dato": "«Mi tío, hombre de reglas honradísimas, -> cuando enfermó, y no en broma, [es]"
+  },
+  {
+   "prueba": "El enlace vuelve a abrir el mismo camino",
+   "ok": true,
+   "dato": "5 poemas"
+  },
+  {
+   "prueba": "En la ciudad, «Ver original» cambia el verso",
+   "ok": true,
+   "dato": "Когда не в шутку занемог,"
+  },
+  {
+   "prueba": "Teclado: + acerca y Enter abre",
+   "ok": true,
+   "dato": "#poema=es-ramon-lopez-ve-huerfano"
+  },
+  {
+   "prueba": "Escape sale de la ciudad",
+   "ok": true,
+   "dato": "#poema=ru-aleksandr-push-evgenii-onegin"
+  },
+  {
+   "prueba": "Tab recorre los controles con foco visible",
+   "ok": true,
+   "dato": "BUTTON BUTTON BUTTON INPUT BUTTON BUTTON BUTTON BUTTON BUTTON"
+  },
+  {
+   "prueba": "Movimiento reducido: la galaxia no se mueve sola",
+   "ok": true,
+   "dato": "capturas identicas"
+  },
+  {
+   "prueba": "AA (axe) en lectura simple, los dos textos",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "lang en la lectura",
+   "ok": true,
+   "dato": "es,ru"
+  },
+  {
+   "prueba": "Se adapta a 360 px, galaxia",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "AA (axe) en celular, planeta",
@@ -112,29 +217,9 @@
    "dato": "390 px"
   },
   {
-   "prueba": "Se adapta a 360 px, galaxia",
-   "ok": true,
-   "dato": ""
-  },
-  {
-   "prueba": "Movimiento reducido: la galaxia no se mueve sola",
-   "ok": true,
-   "dato": "capturas identicas"
-  },
-  {
    "prueba": "Botones de 24 px o mas",
    "ok": true,
    "dato": ""
-  },
-  {
-   "prueba": "lang en la lectura",
-   "ok": true,
-   "dato": "ru"
-  },
-  {
-   "prueba": "El enlace vuelve a abrir el mismo camino",
-   "ok": true,
-   "dato": "5 poemas"
   },
   {
    "prueba": "Se adapta a 360 px, planeta",
@@ -182,17 +267,12 @@
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1024 px, ciudad",
-   "ok": true,
-   "dato": ""
-  },
-  {
    "prueba": "Se adapta a 1024 px, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1440 px, planeta",
+   "prueba": "Se adapta a 1024 px, ciudad",
    "ok": true,
    "dato": ""
   },
@@ -202,7 +282,7 @@
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1920 px, galaxia",
+   "prueba": "Se adapta a 1440 px, planeta",
    "ok": true,
    "dato": ""
   },
@@ -212,7 +292,7 @@
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1920 px, ciudad",
+   "prueba": "Se adapta a 1920 px, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -225,6 +305,11 @@
    "prueba": "Zoom 200 % sin desborde y con lectura a la vista",
    "ok": true,
    "dato": "true true"
+  },
+  {
+   "prueba": "Se adapta a 1920 px, ciudad",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "AA (axe) en zoom 200 %",

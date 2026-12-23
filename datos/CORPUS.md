@@ -75,7 +75,7 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | País | Poemas |
 |---|---:|
 | Francia | 260 |
-| Reino Unido de Gran Bretaña e Irlanda | 177 |
+| Reino Unido de Gran Bretaña e Irlanda | 151 |
 | México | 132 |
 | España | 116 |
 | Imperio ruso | 114 |
@@ -85,13 +85,14 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | Reino de Prusia | 63 |
 | Reino de Italia | 57 |
 | Reino de Inglaterra | 46 |
-| sin dato | 46 |
 | Reino de Portugal | 43 |
+| Australia | 41 |
 | República de Florencia | 38 |
 | Argentina | 36 |
+| Italia | 25 |
 | Ecuador | 23 |
 | Canadá | 23 |
-| Australia | 21 |
+| Cuba | 22 |
 | Reino de Wurtemberg | 21 |
 | Colombia | 18 |
 | Imperio del Brasil | 18 |
@@ -100,32 +101,31 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | Reino de Gran Bretaña | 16 |
 | República de Venecia | 15 |
 | Bélgica | 14 |
-| Cuba | 12 |
+| Alemania | 13 |
 | Uruguay | 12 |
 | Corona de Castilla | 12 |
+| Irlanda | 12 |
 | Suiza | 12 |
 | Ducado de Sajonia-Weimar-Eisenach | 12 |
 | Imperio austrohúngaro | 12 |
+| Venezuela | 10 |
 | Reino de Francia | 10 |
+| República de Siena | 10 |
 | Estados Pontificios | 10 |
 | Ducado de Holstein | 10 |
-| Alemania | 9 |
 | Sacro Imperio Romano Germánico | 8 |
-| Q319460 | 8 |
+| dinastía Song del Norte | 8 |
 | dinastía Song meridional | 7 |
 | Nicaragua | 6 |
-| Imperio español | 6 |
-| Chile | 6 |
 | Virreinato del Perú | 6 |
 | Imperio austríaco | 6 |
 | Honduras | 5 |
 | Perú | 5 |
-| Reino de España (1700-1873) | 4 |
 | Capitanía General de las Filipinas | 4 |
-| Venezuela | 4 |
 | Ducado de Wurtemberg | 4 |
-| Q306928 | 4 |
+| dinastía Jin del Este | 4 |
 | Portugal | 3 |
+| India | 1 |
 | Raj británico | 1 |
 | Nueva Zelanda | 1 |
 | Haití | 1 |
@@ -140,7 +140,7 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Johann Wolfgang von Goethe](https://de.wikisource.org/wiki/Johann_Wolfgang_von_Goethe) | 1749–1832 | Ducado de Sajonia-Weimar-Eisenach | alemán | 12 |
 | [Clemens Brentano](https://de.wikisource.org/wiki/Clemens_Brentano) | 1778–1842 | Reino de Prusia | alemán | 4 |
 | [Friedrich Hölderlin](https://de.wikisource.org/wiki/Friedrich_H%C3%B6lderlin) | 1770–1843 | Reino de Wurtemberg | alemán | 12 |
-| [Annette von Droste-Hülshoff](https://de.wikisource.org/wiki/Annette_von_Droste-H%C3%BClshoff) | 1797–1848 | sin dato | alemán | 4 |
+| [Annette von Droste-Hülshoff](https://de.wikisource.org/wiki/Annette_von_Droste-H%C3%BClshoff) | 1797–1848 | Alemania | alemán | 4 |
 | [Nikolaus Lenau](https://de.wikisource.org/wiki/Nikolaus_Lenau) | 1802–1850 | Imperio austríaco | alemán | 6 |
 | [Heinrich Heine](https://de.wikisource.org/wiki/Heinrich_Heine) | 1797–1856 | Reino de Prusia, Francia | alemán | 12 |
 | [Joseph von Eichendorff](https://de.wikisource.org/wiki/Joseph_von_Eichendorff) | 1788–1857 | Reino de Prusia | alemán | 12 |
@@ -166,7 +166,7 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [John Keats](https://en.wikisource.org/wiki/Author%3AJohn_Keats) | 1795–1821 | Reino Unido de Gran Bretaña e Irlanda | inglés | 12 |
 | [Percy Bysshe Shelley](https://en.wikisource.org/wiki/Author%3APercy_Bysshe_Shelley) | 1792–1822 | Reino Unido de Gran Bretaña e Irlanda, Reino de Gran Bretaña | inglés | 7 |
 | [William Blake](https://en.wikisource.org/wiki/Author%3AWilliam_Blake) | 1757–1827 | Reino Unido de Gran Bretaña e Irlanda, Reino de Gran Bretaña | inglés | 12 |
-| [Henry Louis Vivian Derozio](https://en.wikisource.org/wiki/Author%3AHenry_Louis_Vivian_Derozio) | 1809–1831 | sin dato | inglés | 1 |
+| [Henry Louis Vivian Derozio](https://en.wikisource.org/wiki/Author%3AHenry_Louis_Vivian_Derozio) | 1809–1831 | India | inglés | 1 |
 | [Walter Scott](https://en.wikisource.org/wiki/Author%3AWalter_Scott) | 1771–1832 | Reino de Gran Bretaña, Reino Unido | inglés | 4 |
 | [Samuel Taylor Coleridge](https://en.wikisource.org/wiki/Author%3ASamuel_Taylor_Coleridge) | 1772–1834 | Reino de Gran Bretaña, Reino Unido de Gran Bretaña e Irlanda | inglés | 12 |
 | [Felicia Hemans](https://en.wikisource.org/wiki/Author%3AFelicia_Dorothea_Hemans) | 1793–1835 | Reino Unido de Gran Bretaña e Irlanda, Reino de Gran Bretaña | inglés | 12 |
@@ -177,29 +177,29 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Arthur Hugh Clough](https://en.wikisource.org/wiki/Author%3AArthur_Hugh_Clough) | 1819–1861 | Reino Unido de Gran Bretaña e Irlanda | inglés | 10 |
 | [John Clare](https://en.wikisource.org/wiki/Author%3AJohn_Clare) | 1793–1864 | Reino Unido de Gran Bretaña e Irlanda, Reino de Gran Bretaña | inglés | 5 |
 | [Charles Harpur](https://en.wikisource.org/wiki/Author%3ACharles_Harpur) | 1813–1868 | Australia, Reino Unido de Gran Bretaña e Irlanda | inglés | 9 |
-| [Adam Lindsay Gordon](https://en.wikisource.org/wiki/Author%3AAdam_Lindsay_Gordon) | 1833–1870 | Reino Unido de Gran Bretaña e Irlanda, Australia | inglés | 3 |
+| [Adam Lindsay Gordon](https://en.wikisource.org/wiki/Author%3AAdam_Lindsay_Gordon) | 1833–1870 | Australia | inglés | 3 |
 | [Michael Madhusudan Dutt](https://en.wikisource.org/wiki/Author%3AMichael_Madhusudan_Dutt) | 1824–1873 | Raj británico | inglés | 1 |
 | [William Cullen Bryant](https://en.wikisource.org/wiki/Author%3AWilliam_Cullen_Bryant) | 1794–1878 | Estados Unidos | inglés | 12 |
 | [Sidney Lanier](https://en.wikisource.org/wiki/Author%3ASidney_Clopton_Lanier) | 1842–1881 | Estados Unidos | inglés | 12 |
 | [Henry Wadsworth Longfellow](https://en.wikisource.org/wiki/Author%3AHenry_Wadsworth_Longfellow) | 1807–1882 | Estados Unidos | inglés | 13 |
 | [Dante Gabriel Rossetti](https://en.wikisource.org/wiki/Author%3ADante_Gabriel_Rossetti) | 1828–1882 | Reino Unido de Gran Bretaña e Irlanda, Reino Unido | inglés | 1 |
 | [Emma Lazarus](https://en.wikisource.org/wiki/Author%3AEmma_Lazarus) | 1849–1887 | Estados Unidos | inglés | 1 |
-| [Isabella Valancy Crawford](https://en.wikisource.org/wiki/Author%3AIsabella_Valancy_Crawford) | 1850–1887 | Canadá | inglés | 1 |
+| [Isabella Valancy Crawford](https://en.wikisource.org/wiki/Author%3AIsabella_Valancy_Crawford) | 1846–1887 | Canadá | inglés | 1 |
 | [Robert Browning](https://en.wikisource.org/wiki/Author%3ARobert_Browning) | 1812–1889 | Reino Unido de Gran Bretaña e Irlanda, Reino Unido | inglés | 12 |
 | [Gerard Manley Hopkins](https://en.wikisource.org/wiki/Author%3AGerard_Manley_Hopkins) | 1844–1889 | Reino Unido de Gran Bretaña e Irlanda, Reino Unido | inglés | 1 |
 | [James Russell Lowell](https://en.wikisource.org/wiki/Author%3AJames_Russell_Lowell) | 1819–1891 | Estados Unidos | inglés | 10 |
 | [Walt Whitman](https://en.wikisource.org/wiki/Author%3AWalt_Whitman) | 1819–1892 | Estados Unidos | inglés | 3 |
 | [Alfred Tennyson](https://en.wikisource.org/wiki/Author%3AAlfred_Tennyson) | 1809–1892 | Reino Unido de Gran Bretaña e Irlanda | inglés | 13 |
 | [John Greenleaf Whittier](https://en.wikisource.org/wiki/Author%3AJohn_Greenleaf_Whittier) | 1807–1892 | Estados Unidos | inglés | 1 |
-| [Barcroft Boake](https://en.wikisource.org/wiki/Author%3ABarcroft_Henry_Thomas_Boake) | 1866–1892 | Reino Unido de Gran Bretaña e Irlanda | inglés | 6 |
+| [Barcroft Boake](https://en.wikisource.org/wiki/Author%3ABarcroft_Henry_Thomas_Boake) | 1866–1892 | Australia | inglés | 6 |
 | [Christina Rossetti](https://en.wikisource.org/wiki/Author%3AChristina_Georgina_Rossetti) | 1830–1894 | Reino Unido de Gran Bretaña e Irlanda | inglés | 6 |
 | [Thomas Bracken](https://en.wikisource.org/wiki/Author%3AThomas_Bracken) | 1843–1898 | Nueva Zelanda, Reino Unido de Gran Bretaña e Irlanda | inglés | 1 |
 | [Stephen Crane](https://en.wikisource.org/wiki/Author%3AStephen_Crane) | 1871–1900 | Estados Unidos | inglés | 13 |
-| [Oscar Wilde](https://en.wikisource.org/wiki/Author%3AOscar_O%27Flahertie_Wills_Wilde) | 1854–1900 | Reino Unido de Gran Bretaña e Irlanda, Irlanda | inglés | 12 |
+| [Oscar Wilde](https://en.wikisource.org/wiki/Author%3AOscar_O%27Flahertie_Wills_Wilde) | 1854–1900 | Irlanda | inglés | 12 |
 | [Ernest Dowson](https://en.wikisource.org/wiki/Author%3AErnest_Christopher_Dowson) | 1867–1900 | Reino Unido de Gran Bretaña e Irlanda | inglés | 2 |
 | [Lionel Pigot Johnson](https://en.wikisource.org/wiki/Author%3ALionel_Pigot_Johnson) | 1867–1902 | Reino Unido de Gran Bretaña e Irlanda | inglés | 1 |
-| [James Brunton Stephens](https://en.wikisource.org/wiki/Author%3AJames_Brunton_Stephens) | 1835–1902 | sin dato | inglés | 6 |
-| [Victor Daley](https://en.wikisource.org/wiki/Author%3AVictor_James_William_Patrick_Daley) | 1858–1905 | Reino Unido de Gran Bretaña e Irlanda | inglés | 5 |
+| [James Brunton Stephens](https://en.wikisource.org/wiki/Author%3AJames_Brunton_Stephens) | 1835–1902 | Australia | inglés | 6 |
+| [Victor Daley](https://en.wikisource.org/wiki/Author%3AVictor_James_William_Patrick_Daley) | 1858–1905 | Australia | inglés | 5 |
 | [Algernon Charles Swinburne](https://en.wikisource.org/wiki/Author%3AAlgernon_Charles_Swinburne) | 1837–1909 | Reino Unido de Gran Bretaña e Irlanda | inglés | 5 |
 | [Frances Ellen Watkins Harper](https://en.wikisource.org/wiki/Author%3AFrances_Ellen_Watkins_Harper) | 1825–1911 | Estados Unidos | inglés | 2 |
 | [Rupert Brooke](https://en.wikisource.org/wiki/Author%3ARupert_Chawner_Brooke) | 1887–1915 | Reino Unido de Gran Bretaña e Irlanda | inglés | 3 |
@@ -216,24 +216,24 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Baltasar del Alcázar](https://es.wikisource.org/wiki/Autor%3ABaltasar_del_Alc%C3%A1zar) | 1530–1606 | España | español | 6 |
 | [Luis de Góngora](https://es.wikisource.org/wiki/Autor%3ALuis_de_G%C3%B3ngora_y_Argote) | 1561–1627 | España | español | 6 |
 | [Lope de Vega](https://es.wikisource.org/wiki/Autor%3AF%C3%A9lix_Lope_de_Vega_y_Carpio) | 1562–1635 | España | español | 6 |
-| [Francisco de Quevedo](https://es.wikisource.org/wiki/Autor%3AFrancisco_de_Quevedo) | 1584–1645 | España | español | 6 |
+| [Francisco de Quevedo](https://es.wikisource.org/wiki/Autor%3AFrancisco_de_Quevedo) | 1580–1645 | España | español | 6 |
 | [Sor Juana Inés de la Cruz](https://es.wikisource.org/wiki/Autor%3ASor_Juana_In%C3%A9s_de_la_Cruz) | 1651–1695 | México | español | 27 |
 | [Tomás de Iriarte](https://es.wikisource.org/wiki/Autor%3ATom%C3%A1s_de_Iriarte) | 1750–1791 | España | español | 2 |
 | [Félix María de Samaniego](https://es.wikisource.org/wiki/Autor%3AF%C3%A9lix_Mar%C3%ADa_Samaniego) | 1745–1801 | España | español | 6 |
 | [Mariano Melgar](https://es.wikisource.org/wiki/Autor%3AMariano_Melgar) | 1790–1815 | Virreinato del Perú | español | 6 |
 | [Juan Meléndez Valdés](https://es.wikisource.org/wiki/Autor%3AJuan_Mel%C3%A9ndez_Vald%C3%A9s) | 1754–1817 | España | español | 6 |
-| [José María Heredia](https://es.wikisource.org/wiki/Autor%3AJos%C3%A9_Mar%C3%ADa_Heredia) | 1803–1839 | Reino de España (1700-1873), México | español | 4 |
+| [José María Heredia](https://es.wikisource.org/wiki/Autor%3AJos%C3%A9_Mar%C3%ADa_Heredia) | 1803–1839 | Cuba, México | español | 4 |
 | [José de Espronceda](https://es.wikisource.org/wiki/Autor%3AJos%C3%A9_de_Espronceda) | 1808–1842 | España | español | 6 |
 | [José Joaquín de Olmedo](https://es.wikisource.org/wiki/Autor%3AJos%C3%A9_Joaqu%C3%ADn_de_Olmedo) | 1780–1847 | Ecuador, Provincia Libre de Guayaquil | español | 5 |
 | [Esteban Echeverría](https://es.wikisource.org/wiki/Autor%3AEsteban_Echeverr%C3%ADa) | 1805–1851 | Argentina | español | 6 |
 | [Dolores Veintimilla](https://es.wikisource.org/wiki/Autor%3ADolores_Veintimilla) | 1829–1857 | Ecuador | español | 5 |
-| [Andrés Bello](https://es.wikisource.org/wiki/Autor%3AAndr%C3%A9s_Bello) | 1781–1865 | Chile, Venezuela | español | 6 |
+| [Andrés Bello](https://es.wikisource.org/wiki/Autor%3AAndr%C3%A9s_Bello) | 1781–1865 | Venezuela, Chile | español | 6 |
 | [Duque de Rivas](https://es.wikisource.org/wiki/Autor%3A%C3%81ngel_de_Saavedra) | 1791–1865 | España | español | 6 |
 | [Gustavo Adolfo Bécquer](https://es.wikisource.org/wiki/Autor%3AGustavo_Adolfo_B%C3%A9cquer) | 1836–1870 | España | español | 4 |
 | [Juan Clemente Zenea](https://es.wikisource.org/wiki/Autor%3AJuan_Clemente_Zenea) | 1832–1871 | Cuba | español | 6 |
 | [Manuel Ascencio Segura](https://es.wikisource.org/wiki/Autor%3AManuel_Ascencio_Segura) | 1805–1871 | Perú | español | 1 |
 | [Manuel Acuña](https://es.wikisource.org/wiki/Autor%3AManuel_Acu%C3%B1a) | 1849–1873 | México | español | 20 |
-| [Gertrudis Gómez de Avellaneda](https://es.wikisource.org/wiki/Autor%3AGertrudis_G%C3%B3mez_de_Avellaneda) | 1814–1873 | Imperio español, Virreinato de Nueva España | español | 6 |
+| [Gertrudis Gómez de Avellaneda](https://es.wikisource.org/wiki/Autor%3AGertrudis_G%C3%B3mez_de_Avellaneda) | 1814–1873 | Cuba, España | español | 6 |
 | [Olegario Víctor Andrade](https://es.wikisource.org/wiki/Autor%3AOlegario_V%C3%ADctor_Andrade) | 1839–1882 | Argentina | español | 6 |
 | [José Rosas Moreno](https://es.wikisource.org/wiki/Autor%3AJos%C3%A9_Rosas_Moreno) | 1838–1883 | México | español | 5 |
 | [Rosalía de Castro](https://es.wikisource.org/wiki/Autor%3ARosal%C3%ADa_de_Castro) | 1837–1885 | España | español | 6 |
@@ -249,12 +249,12 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Ricardo Gutiérrez](https://es.wikisource.org/wiki/Autor%3ARicardo_Guti%C3%A9rrez) | 1836–1896 | Argentina | español | 5 |
 | [Ramón de Campoamor](https://es.wikisource.org/wiki/Autor%3ARam%C3%B3n_de_Campoamor) | 1817–1901 | España | español | 5 |
 | [Gaspar Núñez de Arce](https://es.wikisource.org/wiki/Autor%3AGaspar_N%C3%BA%C3%B1ez_de_Arce) | 1832–1903 | España | español | 2 |
-| [Manuel Reina](https://es.wikisource.org/wiki/Autor%3AManuel_Reina) | 1857–1905 | España | español | 5 |
+| [Manuel Reina](https://es.wikisource.org/wiki/Autor%3AManuel_Reina) | 1856–1905 | España | español | 5 |
 | [Federico Balart](https://es.wikisource.org/wiki/Autor%3AFederico_Balart) | 1831–1905 | España | español | 5 |
 | [José María Gabriel y Galán](https://es.wikisource.org/wiki/Autor%3AJos%C3%A9_Mar%C3%ADa_Gabriel_y_Gal%C3%A1n) | 1870–1905 | España | español | 6 |
 | [Manuel del Palacio](https://es.wikisource.org/wiki/Autor%3AManuel_del_Palacio) | 1831–1906 | España | español | 5 |
 | [Numa Pompilio Llona](https://es.wikisource.org/wiki/Autor%3ANuma_Pompilio_Llona) | 1832–1907 | Ecuador, Perú | español | 5 |
-| [Juan Ramón Molina](https://es.wikisource.org/wiki/Autor%3AJuan_Ram%C3%B3n_Molina) | 1876–1908 | Honduras | español | 5 |
+| [Juan Ramón Molina](https://es.wikisource.org/wiki/Autor%3AJuan_Ram%C3%B3n_Molina) | 1875–1908 | Honduras | español | 5 |
 | [Julio Herrera y Reissig](https://es.wikisource.org/wiki/Autor%3AJulio_Herrera_y_Reissig) | 1875–1910 | Uruguay | español | 6 |
 | [Carolina Coronado](https://es.wikisource.org/wiki/Autor%3ACarolina_Coronado) | 1820–1911 | España | español | 5 |
 | [Rafael Pombo](https://es.wikisource.org/wiki/Autor%3ARafael_Pombo) | 1833–1912 | Colombia | español | 6 |
@@ -271,7 +271,7 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Julio Flórez](https://es.wikisource.org/wiki/Autor%3AJulio_Fl%C3%B3rez) | 1867–1923 | Colombia | español | 6 |
 | [François Villon](https://fr.wikisource.org/wiki/Auteur%3AFran%C3%A7ois_Villon) | 1431–1463 | Reino de Francia | francés | 6 |
 | [Charles d'Orléans](https://fr.wikisource.org/wiki/Auteur%3ACharles_d%E2%80%99Orl%C3%A9ans) | 1394–1465 | Reino de Francia | francés | 3 |
-| [Clément Marot](https://fr.wikisource.org/wiki/Auteur%3ACl%C3%A9ment_Marot) | 1495–1544 | Reino de Francia | francés | 1 |
+| [Clément Marot](https://fr.wikisource.org/wiki/Auteur%3ACl%C3%A9ment_Marot) | 1496–1544 | Reino de Francia | francés | 1 |
 | [Joachim du Bellay](https://fr.wikisource.org/wiki/Auteur%3AJoachim_du_Bellay) | 1522–1560 | Francia | francés | 6 |
 | [Louise Labé](https://fr.wikisource.org/wiki/Auteur%3ALouise_Lab%C3%A9) | 1524–1566 | Francia | francés | 12 |
 | [Pierre de Ronsard](https://fr.wikisource.org/wiki/Auteur%3APierre_de_Ronsard) | 1524–1585 | Francia | francés | 12 |
@@ -311,17 +311,17 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Germain Nouveau](https://fr.wikisource.org/wiki/Auteur%3AGermain_Nouveau) | 1851–1920 | Francia | francés | 10 |
 | [Paul-Jean Toulet](https://fr.wikisource.org/wiki/Auteur%3APaul-Jean_Toulet) | 1867–1920 | Francia | francés | 1 |
 | [Guido Cavalcanti](https://it.wikisource.org/wiki/Autore%3AGuido_Cavalcanti) | 1258–1300 | República de Florencia | italiano | 10 |
-| [Cecco Angiolieri](https://it.wikisource.org/wiki/Autore%3ACecco_Angiolieri) | 1260–1312 | sin dato | italiano | 10 |
+| [Cecco Angiolieri](https://it.wikisource.org/wiki/Autore%3ACecco_Angiolieri) | 1260–1312 | República de Siena | italiano | 10 |
 | [Dante Alighieri](https://it.wikisource.org/wiki/Autore%3ADante_Alighieri) | 1265–1321 | República de Florencia | italiano | 7 |
 | [Francesco Petrarca](https://it.wikisource.org/wiki/Autore%3AFrancesco_Petrarca) | 1304–1374 | República de Florencia | italiano | 11 |
 | [Lorenzo de' Medici](https://it.wikisource.org/wiki/Autore%3ALorenzo_de%27_Medici) | 1449–1492 | República de Florencia | italiano | 10 |
-| [Vittoria Colonna](https://it.wikisource.org/wiki/Autore%3AVittoria_Colonna) | 1490–1547 | sin dato | italiano | 10 |
+| [Vittoria Colonna](https://it.wikisource.org/wiki/Autore%3AVittoria_Colonna) | 1490–1547 | Italia | italiano | 10 |
 | [Gaspara Stampa](https://it.wikisource.org/wiki/Autore%3AGaspara_Stampa) | 1523–1554 | República de Venecia | italiano | 5 |
 | [Torquato Tasso](https://it.wikisource.org/wiki/Autore%3ATorquato_Tasso) | 1544–1595 | Reino de Italia | italiano | 1 |
-| [Giuseppe Parini](https://it.wikisource.org/wiki/Autore%3AGiuseppe_Parini) | 1729–1799 | sin dato | italiano | 7 |
+| [Giuseppe Parini](https://it.wikisource.org/wiki/Autore%3AGiuseppe_Parini) | 1729–1799 | Italia | italiano | 7 |
 | [Ugo Foscolo](https://it.wikisource.org/wiki/Autore%3AUgo_Foscolo) | 1778–1827 | República de Venecia | italiano | 10 |
 | [Giacomo Leopardi](https://it.wikisource.org/wiki/Autore%3AGiacomo_Leopardi) | 1798–1837 | Estados Pontificios | italiano | 10 |
-| [Giuseppe Giusti](https://it.wikisource.org/wiki/Autore%3AGiuseppe_Giusti) | 1809–1850 | sin dato | italiano | 8 |
+| [Giuseppe Giusti](https://it.wikisource.org/wiki/Autore%3AGiuseppe_Giusti) | 1809–1850 | Italia | italiano | 8 |
 | [Alessandro Manzoni](https://it.wikisource.org/wiki/Autore%3AAlessandro_Manzoni) | 1785–1873 | Sacro Imperio Romano Germánico, Imperio austríaco | italiano | 8 |
 | [Emilio Praga](https://it.wikisource.org/wiki/Autore%3AEmilio_Praga) | 1839–1875 | Reino de Italia | italiano | 2 |
 | [Giosuè Carducci](https://it.wikisource.org/wiki/Autore%3AGiosu%C3%A8_Carducci) | 1835–1907 | Reino de Italia | italiano | 10 |
@@ -369,11 +369,11 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Nikolái Gumiliov](https://ru.wikisource.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D1%80%3A%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%93%D1%83%D0%BC%D0%B8%D0%BB%D1%91%D0%B2) | 1886–1921 | Imperio ruso, República Socialista Federativa Soviética de Rusia | ruso | 7 |
 | [Velimir Jlébnikov](https://ru.wikisource.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D1%80%3A%D0%92%D0%B5%D0%BB%D0%B8%D0%BC%D0%B8%D1%80_%D0%A5%D0%BB%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2) | 1885–1922 | Imperio ruso, Rusia Soviética | ruso | 8 |
 | [Serguéi Yesenin](https://ru.wikisource.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D1%80%3A%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87_%D0%95%D1%81%D0%B5%D0%BD%D0%B8%D0%BD) | 1895–1925 | Imperio ruso, República Rusa | ruso | 12 |
-| [Tao Yuanming](https://zh.wikisource.org/wiki/Author%3A%E9%99%B6%E6%B7%B5%E6%98%8E) | 365–427 | Q306928 | chino clásico | 4 |
+| [Tao Yuanming](https://zh.wikisource.org/wiki/Author%3A%E9%99%B6%E6%B7%B5%E6%98%8E) | 365–427 | dinastía Jin del Este | chino clásico | 4 |
 | [Meng Haoran](https://zh.wikisource.org/wiki/Author%3A%E5%AD%9F%E6%B5%A9%E7%84%B6) | 690–740 | dinastía Tang | chino clásico | 12 |
 | [Wang Zhihuan](https://zh.wikisource.org/wiki/Author%3A%E7%8E%8B%E4%B9%8B%E6%B8%99) | 688–742 | dinastía Tang | chino clásico | 4 |
 | [He Zhizhang](https://zh.wikisource.org/wiki/Author%3A%E8%B3%80%E7%9F%A5%E7%AB%A0) | 659–744 | dinastía Tang | chino clásico | 1 |
-| [Wang Changlin](https://zh.wikisource.org/wiki/Author%3A%E7%8E%8B%E6%98%8C%E9%BD%A1) | 698–756 | dinastía Tang | chino clásico | 10 |
+| [Wang Changling](https://zh.wikisource.org/wiki/Author%3A%E7%8E%8B%E6%98%8C%E9%BD%A1) | 698–756 | dinastía Tang | chino clásico | 10 |
 | [Wang Wei](https://zh.wikisource.org/wiki/Author%3A%E7%8E%8B%E7%B6%AD) | 699–759 | dinastía Tang | chino clásico | 4 |
 | [Li Bai](https://zh.wikisource.org/wiki/Author%3A%E6%9D%8E%E7%99%BD) | 701–762 | dinastía Tang | chino clásico | 19 |
 | [Du Fu](https://zh.wikisource.org/wiki/Author%3A%E6%9D%9C%E7%94%AB) | 712–770 | dinastía Tang | chino clásico | 19 |
@@ -382,7 +382,7 @@ Cada parte (canto, libro) es una ciudad del planeta. No cuentan para las metas p
 | [Liu Yuxi](https://zh.wikisource.org/wiki/Author%3A%E5%8A%89%E7%A6%B9%E9%8C%AB) | 772–842 | dinastía Tang | chino clásico | 1 |
 | [Du Mu](https://zh.wikisource.org/wiki/Author%3A%E6%9D%9C%E7%89%A7) | 803–852 | dinastía Tang | chino clásico | 8 |
 | [Yu Xuanji](https://zh.wikisource.org/wiki/Author%3A%E9%AD%9A%E7%8E%84%E6%A9%9F) | 844–869 | dinastía Tang | chino clásico | 8 |
-| [Su Shi](https://zh.wikisource.org/wiki/Author%3A%E8%98%87%E8%BB%BE) | 1037–1101 | Q319460 | chino clásico | 8 |
+| [Su Shi](https://zh.wikisource.org/wiki/Author%3A%E8%98%87%E8%BB%BE) | 1037–1101 | dinastía Song del Norte | chino clásico | 8 |
 | [Li Qingzhao](https://zh.wikisource.org/wiki/Author%3A%E6%9D%8E%E6%B8%85%E7%85%A7) | 1084–1155 | dinastía Song | chino clásico | 9 |
 | [Xin Qiji](https://zh.wikisource.org/wiki/Author%3A%E8%BE%9B%E6%A3%84%E7%96%BE) | 1140–1207 | dinastía Song | chino clásico | 8 |
 | [Lu You](https://zh.wikisource.org/wiki/Author%3A%E9%99%B8%E6%B8%B8) | 1125–1210 | dinastía Song meridional | chino clásico | 7 |

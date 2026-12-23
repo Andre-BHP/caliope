@@ -206,6 +206,14 @@ interface Punto { xyz: ArrayLike<number>; c: THREE.Color | [number, number, numb
 export type Blanco = { tipo: 'poema'; poema: Poema } | { tipo: 'autor'; autor: Autor } | { tipo: 'ciudad'; indice: number };
 
 /** Etiqueta sobre la escena. `radio`: tamano en el mundo de lo que nombra (el texto queda fuera de su disco). */
+/** Nombres y letreros en la lengua que se lee (los da src/app/lengua.ts). */
+export interface Rotulos {
+  letrero(a: Autor): string;
+  titulo(p: Poema): string;
+  langTitulo(p: Poema): string;
+  tr(es: string, en: string): string;
+}
+
 export interface DatoEtiqueta {
   texto: string;
   clase: string;
@@ -322,7 +330,7 @@ export class Escena {
   alAcercar: (b: Blanco) => void = () => {};
   alAlejar: (de: 'ciudad' | 'planeta' | 'sector') => void = () => {};
 
-  constructor(private host: HTMLElement, private capaEtiquetas: HTMLElement, private datos: Galaxia, opciones: { quieto?: boolean }) {
+  constructor(private host: HTMLElement, private capaEtiquetas: HTMLElement, private datos: Galaxia, private rotulos: Rotulos, opciones: { quieto?: boolean }) {
     this.quieto = !!opciones.quieto;
     this.porId = new Map(datos.poemas.map((p) => [p.id, p]));
     this.visIdioma = new Float32Array(datos.poemas.length).fill(1);
@@ -344,7 +352,7 @@ export class Escena {
     let t0 = performance.now();
     for (const _ of e.construir()) if (performance.now() - t0 > 10) { await respiro(); t0 = performance.now(); }
     for (const a of e.datos.autores) {
-      e.medirTexto(a.nombre, 'etiqueta de-autor' + (a.n >= 25 ? ' grande' : ''));
+      e.medirTexto(e.rotulos.letrero(a), 'etiqueta de-autor' + (a.n >= 25 ? ' grande' : ''));
       if (performance.now() - t0 > 10) { await respiro(); t0 = performance.now(); }
     }
     await respiro();
@@ -609,7 +617,7 @@ export class Escena {
   private rehacerEtiquetas() {
     const usadas = new Set<string>();
     this.etiquetas = [...this.etiquetasApp, ...this.etiquetasCerca].map((l) => {
-      const k = `${l.clase}|${l.texto}|${l.xyz.join(',')}`;
+      const k = `${l.clase}|${l.lang ?? ''}|${l.texto}|${l.xyz.join(',')}`;
       usadas.add(k);
       let e = this.reserva.get(k);
       if (!e) {
@@ -628,7 +636,10 @@ export class Escena {
   private crearNombre(e: Etiqueta): HTMLElement {
     const el = document.createElement('span');
     el.className = e.clases;
-    el.textContent = e.texto;
+    // el nombre original va en su propia caja: junto con el otro era el texto mas grande de la pagina, y pintarlo tarde contaba como carga lenta
+    const [legible, original] = e.clase === 'de-autor' ? e.texto.split(' · ') : [e.texto];
+    el.textContent = legible;
+    if (original) { const o = el.appendChild(document.createElement('span')); o.style.cssText = 'display: inline-block; white-space: pre'; o.textContent = ` · ${original}`; }
     if (e.lang) el.lang = e.lang;
     el.setAttribute('aria-hidden', 'true');
     this.capaEtiquetas.appendChild(el);
@@ -676,7 +687,7 @@ export class Escena {
 
   /** Mide todos los titulos en ratos libres: la primera vez que se mide ruso o chino el sistema busca la letra y tarda. */
   private medirDeAntemano() {
-    const lista = [...this.datos.autores.map((a) => [a.nombre, 'etiqueta de-autor']), ...this.datos.poemas.map((p) => [recortar(p.t), 'etiqueta de-planeta'])];
+    const lista = [...this.datos.autores.map((a) => [this.rotulos.letrero(a), 'etiqueta de-autor']), ...this.datos.poemas.map((p) => [recortar(this.rotulos.titulo(p)), 'etiqueta de-planeta'])];
     let i = 0;
     const seguir = () => {
       if (this.muerta) return;
@@ -803,7 +814,7 @@ export class Escena {
     // nombres de los planetas de esos sectores (y de las ciudades del planeta abierto)
     this.etiquetasCerca = [
       // con un sector abierto solo se nombran sus planetas: los de otro autor se confundian con ellos
-      ...poemas.filter((p) => p.id !== this.planetaAbierto?.id && (!this.sectorFijo || p.a === this.sectorFijo)).map((p) => ({ texto: recortar(p.t), clase: p.p?.length ? 'de-planeta con-anillos' : 'de-planeta', xyz: p.xyz, radio: radioPlaneta(p.n), peso: 300 + Math.min(p.n, 400) / 10 + (p.a === this.sectorFijo ? 60 : 0), lang: p.l })),
+      ...poemas.filter((p) => p.id !== this.planetaAbierto?.id && (!this.sectorFijo || p.a === this.sectorFijo)).map((p) => ({ texto: recortar(this.rotulos.titulo(p)), clase: p.p?.length ? 'de-planeta con-anillos' : 'de-planeta', xyz: p.xyz, radio: radioPlaneta(p.n), peso: 300 + Math.min(p.n, 400) / 10 + (p.a === this.sectorFijo ? 60 : 0), lang: this.rotulos.langTitulo(p) })),
       ...(this.planetasListos ? this.etiquetasCiudad() : []), // sin planeta a la vista, sus ciudades flotarian
     ];
     this.rehacerEtiquetas();
@@ -824,7 +835,7 @@ export class Escena {
     return this.planetas.ciudades.map((c, k) => ({
       texto: recortar(c.nombre, 24), clase: k === this.ciudadSenalada ? 'de-ciudad actual' : 'de-ciudad',
       xyz: C.clone().addScaledVector(c.direccion, R * 1.04).toArray() as [number, number, number],
-      radio: R * c.extension * 0.55, peso: 900 - k + (k === this.ciudadSenalada ? 200 : 0), normal: c.direccion.clone(), lang: p.l,
+      radio: R * c.extension * 0.55, peso: 900 - k + (k === this.ciudadSenalada ? 200 : 0), normal: c.direccion.clone(), lang: c.lang ?? p.l,
     }));
   }
 
@@ -844,13 +855,20 @@ export class Escena {
   }
 
   /** Abre un planeta: aparecen sus ciudades (una por parte, o por estrofa en los poemas cortos). */
-  abrirPlaneta(p: Poema | null, partes: { nombre: string; versos: number; tipo: TipoCiudad }[] = []): Ciudad[] {
+  abrirPlaneta(p: Poema | null, partes: { nombre: string; lang?: string; versos: number; tipo: TipoCiudad }[] = []): Ciudad[] {
     if (p !== this.planetaAbierto) this.vaiven = 0;
     this.planetaAbierto = p;
     if (p) this.planetas.abrir(p, partes, this.sinMovimiento ? -10 : this.ahora());
     else this.planetas.cerrar();
     this.rearmar();
     return this.planetas.ciudades;
+  }
+
+  /** Cambio la lengua: los planetas, sus ciudades y el lienzo se nombran otra vez, sin mover nada. */
+  cambiarLengua(ciudades: { nombre: string; lang?: string }[]) {
+    this.planetas.ciudades.forEach((c, k) => { if (ciudades[k]) { c.nombre = ciudades[k].nombre; c.lang = ciudades[k].lang; } });
+    this.renderer.domElement.setAttribute('aria-label', this.dentro ? this.etiquetaCiudad : this.etiquetaGalaxia);
+    this.rearmar();
   }
 
   /** Pasa a los puntos cuando se encendio o apago su planeta, y el filtro de idiomas. */
@@ -909,7 +927,7 @@ export class Escena {
       if (this.paso.k === 0) c.vaciar();
       c.medir(this.ancho, this.alto, this.desplazarMeta);
       this.ocultarEtiquetas();
-      this.renderer.domElement.setAttribute('aria-label', 'Ciudad que forma el verso con edificios y gente. El verso está escrito debajo.');
+      this.renderer.domElement.setAttribute('aria-label', this.etiquetaCiudad);
       const p = this.planetaAbierto, ciu = this.planetas.ciudades[indice];
       if (this.sinMovimiento) this.paso.k = 1;
       else if (p && ciu) {
@@ -1256,7 +1274,14 @@ export class Escena {
     });
   }
 
-  private readonly etiquetaGalaxia = 'Cien años luz, galaxia de poemas: cada autor es un sector y cada poema un planeta. Flechas para girar, más y menos para acercar y alejar, Entrar para abrir lo que está al centro, cero para ver toda la galaxia. También puedes usar la búsqueda.';
+  private get etiquetaGalaxia() {
+    return this.rotulos.tr(
+      'Cien años luz, galaxia de poemas: cada autor es un sector y cada poema un planeta. Flechas para girar, más y menos para acercar y alejar, Entrar para abrir lo que está al centro, cero para ver toda la galaxia. También puedes usar la búsqueda.',
+      'Cien años luz, a galaxy of poems: each author is a sector and each poem a planet. Arrows to turn, plus and minus to zoom, Enter to open what is at the centre, zero to see the whole galaxy. You can also use the search box.');
+  }
+  private get etiquetaCiudad() {
+    return this.rotulos.tr('Ciudad que forma el verso con edificios y gente. El verso está escrito debajo.', 'City that spells the line with buildings and people. The line is written below.');
+  }
 
   /** Deja el viaje a medias donde va, sin brinco. */
   private soltarViaje() {

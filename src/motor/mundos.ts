@@ -5,6 +5,8 @@ import { Poema } from './tipos';
 export type TipoCiudad = 'caserío' | 'pueblo' | 'ciudad' | 'metrópoli';
 export const tipoCiudad = (versos: number): TipoCiudad => (versos < 60 ? 'caserío' : versos < 150 ? 'pueblo' : versos < 600 ? 'ciudad' : 'metrópoli');
 
+export const TIPO_EN: Record<TipoCiudad, string> = { caserío: 'hamlet', pueblo: 'town', ciudad: 'city', metrópoli: 'metropolis' };
+
 /** Hash deterministico de un texto (para que cada planeta tenga siempre las mismas bandas). */
 export function semilla(texto: string): number {
   let h = 2166136261;
@@ -14,6 +16,7 @@ export function semilla(texto: string): number {
 
 /** Que mundo es cada poema. Sale de sus datos: partes, numero de versos y, en lo demas, su semilla. */
 export const MUNDOS = ['gigante de gas', 'mundo de cristal', 'mundo de mar', 'mundo de brasa', 'desierto', 'mármol con auroras'] as const;
+export const MUNDOS_EN = ['gas giant', 'crystal world', 'ocean world', 'ember world', 'desert', 'marble with auroras'] as const;
 export function familiaDe(p: Poema): number {
   if (p.p?.length) return 0;
   if (p.n === 14) return 1; // catorce versos, la medida del soneto

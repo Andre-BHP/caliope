@@ -340,6 +340,7 @@ const ALTURA: Record<TipoCiudad, number> = { caserío: 0.02, pueblo: 0.034, ciud
 
 export interface Ciudad {
   nombre: string;
+  lang?: string;
   versos: number;
   tipo: TipoCiudad;
   direccion: THREE.Vector3; // desde el centro del planeta
@@ -537,7 +538,7 @@ export class Planetas {
    * Ciudades en la superficie del planeta abierto. Cada parte (canto, libro) es una ciudad;
    * en los poemas cortos cada estrofa es un caserio. Se reparten con la espiral de Fibonacci.
    */
-  abrir(p: Poema, partes: { nombre: string; versos: number; tipo: TipoCiudad }[], ahora = -10) {
+  abrir(p: Poema, partes: { nombre: string; lang?: string; versos: number; tipo: TipoCiudad }[], ahora = -10) {
     this.cerrar();
     this.abierto = ahora;
     const R = radioPlaneta(p.n), C = new THREE.Vector3(...p.xyz), m = partes.length, sp = semilla(p.id), L = this.luz(p);
@@ -552,7 +553,7 @@ export class Planetas {
       dirs.forEach((d) => d.applyQuaternion(q));
     }
     const maxAng = m > 1 ? Math.min(0.5, Math.sqrt((4 * Math.PI) / m) * 0.42) : 0.6;
-    this.ciudades = partes.map((x, i) => ({ nombre: x.nombre, versos: x.versos, tipo: x.tipo, direccion: dirs[i], extension: Math.min(EXTENSION[x.tipo], maxAng) * 0.78 * (0.8 + 0.4 * semilla(p.id + i)) }));
+    this.ciudades = partes.map((x, i) => ({ nombre: x.nombre, lang: x.lang, versos: x.versos, tipo: x.tipo, direccion: dirs[i], extension: Math.min(EXTENSION[x.tipo], maxAng) * 0.78 * (0.8 + 0.4 * semilla(p.id + i)) }));
     const total = this.ciudades.reduce((s, c) => s + EDIFICIOS[c.tipo], 0), escala = total > 5000 ? 5000 / total : 1;
     const pos: number[] = [], arriba: number[] = [], tam: number[] = [], vent: number[] = [];
     let n0 = Math.floor(sp * 1e6) + 7;

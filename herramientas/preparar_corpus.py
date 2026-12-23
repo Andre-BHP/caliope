@@ -87,9 +87,19 @@ NO_SON_POEMAS = {
 # Nombre con el que se conoce al autor cuando la etiqueta de Wikidata trae error o el segundo apellido.
 # El identificador no cambia, para no romper enlaces.
 NOMBRES = {"José Marti": "José Martí", "Manuel Acuña Narro": "Manuel Acuña", "Manuel Reina Montilla": "Manuel Reina",
-           "Juana Inés de la Cruz": "Sor Juana Inés de la Cruz"}
+           "Juana Inés de la Cruz": "Sor Juana Inés de la Cruz", "Wang Changlin": "Wang Changling"}
 # Wikidata pone primero la nacionalidad colonial; nacio en La Habana.
-PAISES = {"José Martí": ["Cuba"], "Sor Juana Inés de la Cruz": ["México"]}
+PAISES = {"José Martí": ["Cuba"], "Sor Juana Inés de la Cruz": ["México"], "Gertrudis Gómez de Avellaneda": ["Cuba", "España"], "Oscar Wilde": ["Irlanda"],
+          "José María Heredia": ["Cuba", "México"], "Andrés Bello": ["Venezuela", "Chile"],
+          # sin nacionalidad en Wikidata, o con un estado que ahi no tiene nombre
+          "Tao Yuanming": ["dinastía Jin del Este"], "Su Shi": ["dinastía Song del Norte"], "Cecco Angiolieri": ["República de Siena"],
+          "Vittoria Colonna": ["Italia"], "Giuseppe Parini": ["Italia"], "Giuseppe Giusti": ["Italia"], "Annette von Droste-Hülshoff": ["Alemania"],
+          "Henry Louis Vivian Derozio": ["India"],
+          # hicieron su obra en Australia
+          "James Brunton Stephens": ["Australia"], "Victor Daley": ["Australia"], "Barcroft Boake": ["Australia"], "Adam Lindsay Gordon": ["Australia"]}
+# Anios que en Wikidata no coinciden con la entrada de Wikipedia (revisado el 2026-12-23): (nacimiento, muerte)
+VIDAS = {"Francisco de Quevedo": (1580, 1645), "Juan Ramón Molina": (1875, 1908), "Manuel Reina": (1856, 1905), "Clément Marot": (1496, 1544),
+         "Isabella Valancy Crawford": (1846, 1887), "Alonso de Ercilla": (1533, 1594)}
 NO_SON_POEMAS_EN = {
     "Gramática de la lengua castellana": "capítulo de una gramática",
     "The Fair Maid of Perth/": "epígrafe de novela, varios de otros autores",
@@ -144,6 +154,7 @@ def sin_copias(texto: str) -> str:
 # La pagina trae dos transcripciones del mismo poema: se queda la primera, hasta esta linea.
 # Erratas del título en Wikisource que el propio poema desmiente (el identificador no cambia).
 TITULOS = {"Un lacónito grito": "Un lacónico grito"}  # verso: «un lacónico grito»
+# «ДО» (ortografia anterior a 1918) no es un titulo: es la subpagina de la edicion vieja; se usa el de su pagina madre.
 # Paginas con varios poemas del mismo titulo: se queda el primero, desde donde empieza (INICIOS) hasta donde sigue otro (CORTES).
 INICIOS = {"南鄉子 (辛棄疾)": "何處望神州"}
 CORTES = {"南鄉子 (辛棄疾)": "南鄉子\n（舟中記夢）", "And his legs carried it like a long fork": "after 1809"}
@@ -170,6 +181,8 @@ def limpiar_texto(texto: str, titulo: str = "") -> str | None:
         if re.fullmatch(r"center|left|right|(?:right|left|thumb)?\|?\.?\d*(?:\.\d+)?(?:em|px)", s):  # medidas de plantillas
             s = ""
         s = re.sub(r"^[xvil]+\.(?=[A-ZÀ-Þ])", "", s)  # numero de canto pegado al primer verso
+        if s == "文本來源":  # el rotulo de la fuente, no un verso (Du Fu, «Suspiro de una noche de verano»)
+            break
         if s.startswith(("{|", "|}", "|-", "|+")):
             continue
         if s.startswith(("|", "!")):
@@ -247,6 +260,7 @@ def main():
         a["nombre"] = NOMBRES.get(a["nombre"], a["nombre"])
         if a["nombre"] in PAISES:
             a["paises"] = PAISES[a["nombre"]]
+        a["nacimiento"], a["muerte"] = VIDAS.get(a["nombre"], (a["nacimiento"], a["muerte"]))
         a.setdefault("paises", a.get("paises_qid", []))
 
     # Equilibrio: si un idioma pasa su meta, se recorta a los autores con mas poemas.
@@ -304,7 +318,7 @@ def main():
         url = f"https://{p['idioma']}.wikisource.org/w/index.php?title={urllib.parse.quote(p['pagina'].replace(' ', '_'))}&oldid={p['revid']}"
         poemas.append({
             "id": pid,
-            "titulo": TITULOS.get(p["titulo"], p["titulo"]),
+            "titulo": TITULOS.get(p["titulo"], p["titulo"]) if p["titulo"] != "ДО" else re.sub(r"\s*\([^)]*\)", "", p["pagina"].split("/")[0]),
             "autor": a["id"],
             "idioma": p["idioma"],
             "anio": p["anio"],
