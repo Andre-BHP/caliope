@@ -2,7 +2,7 @@
 # (tiene rutas de la computadora). La historia local no se sube ni se toca. La primera vez crea el repositorio PUBLICO.
 # Uso:    powershell -ExecutionPolicy Bypass -File herramientas/publicar.ps1
 # Ensayo: agregar -Ensayo (prepara y revisa la copia, sin tocar GitHub)
-param([string]$Repo = 'cien-anos-luz', [string]$Mensaje = 'Cien anos luz', [switch]$Ensayo)
+param([string]$Repo = 'caliope', [string]$Mensaje = 'Cien anos luz', [switch]$Ensayo)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 function Assert-Ok([string]$que) { if ($LASTEXITCODE -ne 0) { throw "Fallo: $que" } }

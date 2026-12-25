@@ -2,7 +2,7 @@
 
 1,845 poemas de dominio público de 252 autores, escritos en español, inglés, francés, portugués, italiano, alemán, ruso y chino clásico, como una galaxia que se explora con zoom.
 
-**Página: https://andre-bhp.github.io/cien-anos-luz/**
+**Página: https://andre-bhp.github.io/caliope/**
 
 «Cien años luz» es nombre de trabajo (ver `revision/NOMBRES.md`). Cómo está hecha:
 

@@ -52,4 +52,4 @@ André pidió publicar el 2026-12-22. Se sube una copia limpia, no la historia l
 powershell -ExecutionPolicy Bypass -File herramientas/publicar.ps1 -Mensaje "Que cambio"
 ```
 
-Con `-Ensayo` prepara y revisa la copia sin tocar GitHub. Nombre provisional: `cien-anos-luz`; cambiarlo cambia la dirección.
+Con `-Ensayo` prepara y revisa la copia sin tocar GitHub. Repositorio y dirección: `caliope` (antes `cien-anos-luz`, cambiado el 2026-12-24).
