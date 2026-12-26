@@ -1,0 +1,64 @@
+/* A. Observatorio antiguo, 1601 a 1850: laton, vidrio pulido y carta celeste grabada. */
+/* las variables van en las piezas que se visten, no en html: ahi obligaban a recalcular la pagina entera (nombres, filtros, dibujos) a medio viaje */
+html[data-estilo='observatorio'] :is(.marca, .panel, .lector-ciudad, .aparato, .camino, app-autores, .de-poema, .actual) {
+  --acento: #e6bf73; --borde: rgba(214, 174, 98, 0.32); --hoja: rgba(12, 30, 32, 0.92); --hoja-solida: #0f2426; --resalte: rgba(230, 191, 115, 0.1); --tenue: #9db3ad; --suave: #cdd9d2;
+  --laton: linear-gradient(180deg, #f6e3ad 0, #d9b364 18%, #b98a3c 48%, #a1742b 54%, #cda558 82%, #8a6224 100%);
+}
+html[data-estilo='observatorio'] :is(.panel, .lector-ciudad) {
+  border: 9px solid; border-radius: 0; border-image: linear-gradient(135deg, #f7e6b4, #8a6226 14%, #dcb768 30%, #7a551f 46%, #efd593 58%, #85602a 74%, #dab263 88%, #6f4c1c) 1;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.07), transparent 26% 62%, rgba(255, 255, 255, 0.035) 78%, transparent),
+    radial-gradient(120% 70% at 80% 0, #1b3a3b, #0d2022 60%, #091718);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 0 1px #2c1d08, inset 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+/* las cantoneras van sobre el texto que se desliza, no debajo */
+html[data-estilo='observatorio'] .panel-barra { padding: 14px 58px 10px; background: url('cantonera-si.svg') 0 0 / 62px no-repeat, url('cantonera-sd.svg') 100% 0 / 62px no-repeat, linear-gradient(#17312f var(--tapa, 74%), transparent); }
+html[data-estilo='observatorio'] .panel::after { height: 66px; background: url('cantonera-ii.svg') 0 100% / 62px no-repeat, url('cantonera-id.svg') 100% 100% / 62px no-repeat, linear-gradient(transparent, #0a1819 60%); }
+html[data-estilo='observatorio'] .panel { padding-bottom: 32px; }
+
+html[data-estilo='observatorio'] :is(.rotulo, .sobre, .panel h3, .antetitulo) { font: 600 0.9375rem/1.2 var(--letra-titulo); letter-spacing: 0.09em; font-variant-caps: all-small-caps; text-transform: none; font-size: 1.125rem; color: var(--acento); }
+/* titulo entre filetes de grabador */
+html[data-estilo='observatorio'] .ficha h2 { padding: 10px 0 12px; border-block: 3px double rgba(230, 191, 115, 0.6); text-align: center; color: #f7ead0; }
+html[data-estilo='observatorio'] .ficha > :is(.sobre, .original) { text-align: center; }
+html[data-estilo='observatorio'] .bio { font: 500 1.1562rem/1.46 var(--letra-texto); }
+
+/* el retrato, en el limbo graduado de un instrumento */
+html[data-estilo='observatorio'] .cuerpo { grid-template-columns: 148px minmax(0, 1fr); }
+html[data-estilo='observatorio'] .marco { width: 148px; height: 148px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: repeating-conic-gradient(#3a270c 0 0.7deg, transparent 0.7deg 5deg) content-box, var(--laton); -webkit-mask: none; box-shadow: 0 0 0 1px #2c1d08, 0 5px 14px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 244, 205, 0.5); }
+html[data-estilo='observatorio'] .marco img { width: 116px; height: 116px; border-radius: 50%; border: 3px solid #6f4c1c; box-shadow: 0 0 0 1px #f3dc9d, inset 0 0 12px #000; filter: sepia(0.35) contrast(1.04); }
+html[data-estilo='observatorio'] .marco::after { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: linear-gradient(140deg, rgba(255, 255, 255, 0.34), transparent 38%, transparent 70%, rgba(255, 255, 255, 0.1)); pointer-events: none; }
+html[data-estilo='observatorio'] .emblema span { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; border: 3px solid #6f4c1c; background: #0d2022; color: var(--acento); font-size: 58px; }
+html[data-estilo='observatorio'] figcaption { text-align: center; }
+
+/* placas y perillas de laton */
+html[data-estilo='observatorio'] .boton { background: var(--laton); border-color: #3a270c; color: #1a1002; font-weight: 700; text-shadow: 0 1px 0 rgba(255, 244, 205, 0.45); box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.8), inset 0 -1px 0 rgba(58, 39, 12, 0.5), 0 3px 8px rgba(0, 0, 0, 0.5); }
+html[data-estilo='observatorio'] .boton:hover { color: #000; border-color: #1d1203; filter: brightness(1.07); }
+html[data-estilo='observatorio'] .boton:active { box-shadow: inset 0 2px 5px rgba(40, 24, 4, 0.7); }
+html[data-estilo='observatorio'] .boton .ic, html[data-estilo='observatorio'] .viajar.viajar.viajar .ic { color: #1a1002; }
+html[data-estilo='observatorio'] .boton:not(.principal, .viajar, .azar, .siguiente, .anterior) { background: none; box-shadow: none; text-shadow: none; color: var(--suave); }
+html[data-estilo='observatorio'] .boton:not(.principal, .viajar, .azar, .siguiente, .anterior) .ic { color: var(--acento); }
+html[data-estilo='observatorio'] :is(.creditos, .sorpresa).boton { border-color: transparent; }
+html[data-estilo='observatorio'] .trazar { border-color: var(--acento); }
+html[data-estilo='observatorio'] .cerrar { border: 0; color: #2a1a05; background: radial-gradient(circle, #e9cc85 0 38%, #8a6224 40% 44%, transparent 45%), repeating-conic-gradient(#6f4c1c 0 5deg, #e4c27a 5deg 10deg); box-shadow: 0 0 0 1px #2c1d08, 0 3px 7px rgba(0, 0, 0, 0.55); }
+html[data-estilo='observatorio'] .empezar { border: 1px solid rgba(230, 191, 115, 0.55); border-radius: 0; outline: 1px solid rgba(230, 191, 115, 0.25); outline-offset: 3px; }
+html[data-estilo='observatorio'] .muestra button { border-left: 0; padding: 0 var(--e-4); text-align: center; justify-items: center; font-size: 1.1875rem; }
+html[data-estilo='observatorio'] .obras button::before { font: 500 0.9375rem/1 var(--letra-titulo); color: var(--acento); }
+
+html[data-estilo='observatorio'] .aparato::before { content: ''; position: absolute; left: var(--sol-x, 50%); top: var(--sol-y, 50%); width: min(1080px, 122vh); aspect-ratio: 1; translate: -50% -50%; background: url('limbo.svg') 50% / contain no-repeat; opacity: 0.2; animation: limbo-llega 1.8s var(--curva) both; }
+@keyframes limbo-llega { from { opacity: 0; transform: rotate(-9deg); } }
+
+/* la cenefa de su cultura (herramientas/ornamentos.py) */
+html[data-estilo='observatorio'] .ficha::before { content: ''; display: block; height: 14px; margin-bottom: var(--e-3); background: #e6bf73; opacity: 0.85; -webkit-mask: var(--cenefa) 50% 0 / auto 14px repeat-x; mask: var(--cenefa) 50% 0 / auto 14px repeat-x; }
+@media (max-width: 760px) {
+  html[data-estilo='observatorio'] :is(.panel, .lector-ciudad) { border-width: 7px 0 0; border-image: linear-gradient(90deg, #8a6226, #f3dc9d 20%, #a87b34 45%, #efd593 70%, #7a551f) 1; box-shadow: none; background-color: #0d2022; }
+  html[data-estilo='observatorio'] .panel-barra { padding: 10px 12px 6px 44px; background-size: 44px, 44px, auto; }
+  html[data-estilo='observatorio'] .panel::after { height: 22px; background: linear-gradient(transparent, #0a1819 90%); }
+  html[data-estilo='observatorio'] .panel .ficha h2 { font-size: 1.625rem; line-height: 1.1; padding-block: 7px; margin-block: 4px; letter-spacing: -0.01em; }
+  html[data-estilo='observatorio'] .ficha::before { margin-bottom: 6px; }
+  html[data-estilo='observatorio'] .cuerpo { grid-template-columns: 88px minmax(0, 1fr); }
+  html[data-estilo='observatorio'] .marco { width: 88px; height: 88px; }
+  html[data-estilo='observatorio'] .marco img, html[data-estilo='observatorio'] .emblema span { width: 68px; height: 68px; }
+  html[data-estilo='observatorio'] .marco::after { inset: 10px; }
+  html[data-estilo='observatorio'] .emblema span { font-size: 2.5rem; }
+  html[data-estilo='observatorio'] .aparato::before { width: 150vw; }
+}

@@ -24,6 +24,32 @@ NO_SIRVEN: set[str] = {  # vistos uno por uno: no se ve su cara, o no es su retr
     "charles-d-orleans",  # una letra miniada con muchas personas
     "victor-daley",  # dos hombres, sin decir cual es
     "he-zhizhang",  # un paisaje con una figura minima
+    "abu-said-abuljair",  # una estatua vista de lejos
+    "abu-talib",  # una escena con muchas personas, sin decir cual es
+    "farroji-sistani",  # una escena con muchas personas, sin decir cual es
+    "mahsati-ganyavi",  # una escena con muchas personas, sin decir cual es
+    "naghash-hovnatan",  # una escena con muchas personas, sin decir cual es
+    "naser-josrow",  # un timbre postal de 2003
+    "siamanto",  # no se distingue la cara
+    "al-jansa",  # dibujo de Kahlil Gibran, muerto en 1931: en Mexico aun no es libre
+    "al-mutanabbi",  # dibujo de Kahlil Gibran, muerto en 1931: en Mexico aun no es libre
+    "qays-ibn-al-mulawwah-majnun",  # dibujo de Kahlil Gibran, muerto en 1931: en Mexico aun no es libre
+    "rumi",  # pintura de Hossein Behzad, muerto en 1968
+    "rudaki",  # pintura de Hossein Behzad, muerto en 1968
+    "farid-ud-din-attar",  # pintura de Hossein Behzad, muerto en 1968
+    "fajruddin-iraqui",  # dibujo de Abbas Rassam Arjangi, muerto en 1975
+    "hatef-isfahani",  # dibujo de Abbas Rassam Arjangi, muerto en 1975
+    "naziri-nishapuri",  # dibujo de Abbas Rassam Arjangi, muerto en 1975
+    "al-buhturi",  # dibujo moderno, imaginado y sin autor conocido
+    "bashar-ibn-burd",  # dibujo moderno, imaginado y sin autor conocido
+    "tarafa",  # dibujo moderno, imaginado y sin autor conocido
+    "imru-al-qays",  # dibujo moderno, imaginado y sin autor conocido
+    "vahshi-bafqui",  # dibujo moderno, imaginado y sin autor conocido
+    "agabeyim-aga-yavanshir",  # dibujo moderno, imaginado y sin autor conocido
+    "abu-al-atahiya",  # dibujo moderno, imaginado y sin autor conocido
+    "ibn-al-rumi",  # dibujo moderno, imaginado y sin autor conocido
+    "besiki",  # dibujo moderno, imaginado y sin autor conocido
+    "aisha-taymur",  # la foto parece de otra epoca
 }
 # hojas de caligrafia con el poeta abajo: se guarda solo la figura (izquierda, arriba, derecha, abajo; en partes de la imagen)
 RECORTE = {"cen-can": (.27, .56, .73, 1), "wang-changlin": (.27, .56, .73, 1)}

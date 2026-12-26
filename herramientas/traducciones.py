@@ -5,7 +5,7 @@ datos/idiomas/
                       `## id#k` traduce solo la parte k (0 es la primera) de una obra larga.
   resumenes/<id>.txt  un renglon por parte de una obra larga: `espanol ¦ ingles`
   titulos.tsv, nombres.tsv, lugares.tsv, paises.tsv, retratos.json, fichas/*.txt
-public/datos/         nombres-<l>.json (con la galaxia), y a pedido fichas/, traducciones/, pinyin/ y busqueda-<l>.json
+public/datos/         nombres-<l>.json (con la galaxia), titulos-<l>.json (en cuanto se ve), y a pedido fichas/, traducciones/, pinyin/ y busqueda-<l>.json
 """
 import collections
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fichas as F  # noqa: E402
+from encabezados import clave, separar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 IDIOMAS = RAIZ / "datos" / "idiomas"
@@ -70,6 +71,15 @@ def tramo(p: dict, k: int | None) -> str:
         return p["texto"].rstrip("\n")
     L, ps = p["texto"].split("\n"), p["partes"]
     return "\n".join(L[ps[k]["verso"]:ps[k + 1]["verso"] if k + 1 < len(ps) else None]).rstrip("\n")
+
+
+def sin_cabeza(p: dict, tr: list[str]) -> tuple[str, list[str]]:
+    """La pagina recibe los versos sin titulo repetido, dedicatoria ni epigrafe: a la traduccion se le quita lo mismo."""
+    lineas, resto = p["texto"].rstrip("\n").split("\n"), separar(p)[1].rstrip("\n").split("\n")
+    k = len(lineas) - len(resto)
+    if lineas[k:] != resto:
+        raise ValueError(f"{p['id']}: el encabezado no esta al principio")
+    return " ".join(t for o, t in zip(lineas[:k], tr[:k]) if o.strip() and clave(o) != clave(p["titulo"])), tr[k:]
 
 
 def desalineados(texto: str, tr: list[str]) -> str | None:
@@ -157,11 +167,12 @@ def main() -> int:
     for n, l in enumerate(LENGUAS):
         suyos = {i: t for i, t in fuente.items() if l in t}
         con_texto = sorted({poemas[parte(i)[0]]["autor"] for i in [*suyos, *resumenes]})
-        # con la galaxia solo viaja lo que se lee en ella: nombres y titulos que cambian en este idioma
+        # con la galaxia solo viaja lo que se lee en ella, los nombres; los titulos llegan despues o al abrir un enlace
         dato = {"a": {a: x[n] for a, x in nombres.items() if x[n] != autores[a]["nombre"]}, "c": {a: x[2] for a, x in nombres.items() if len(x) > 2 and x[2]},
-                "t": {i: titulos[i][n] for i, p in poemas.items() if titulos[i][n] != p["titulo"]}, "p": PARTES_ES if l == "es" else PARTES_EN, "k": {k: x[n] for k, x in paises.items() if k in usados and x[n] != k},
+                "k": {k: x[n] for k, x in paises.items() if k in usados and x[n] != k},
                 "tr": con_texto, "n": {"enteros": sum("#" not in i for i in suyos), "empezados": len({parte(i)[0] for i in suyos if "#" in i})}}
         peso = escribir(PUB / f"nombres-{l}.json", dato)
+        escribir(PUB / f"titulos-{l}.json", {"t": {i: titulos[i][n] for i, p in poemas.items() if titulos[i][n] != p["titulo"]}, "p": PARTES_ES if l == "es" else PARTES_EN})
         for a, x in fichas.items():
             lu, f = lugares[a], fuentes[a]
             inicial = F.poema_inicial(a, x["empezar"], por_autor[a], titulos)
@@ -172,13 +183,20 @@ def main() -> int:
         tr: dict = collections.defaultdict(dict)
         for i, t in suyos.items():
             pid, k = parte(i)
-            texto = "\n".join(t[l])
+            epigrafe, renglones_tr = sin_cabeza(poemas[pid], t[l]) if k is None else ("", t[l])
+            texto = "\n".join(renglones_tr)
             uno = tr[poemas[pid]["autor"]].setdefault(pid, {})
+            if epigrafe:
+                uno["e"] = epigrafe
             if k is None:
                 uno["texto"] = texto
             else:
                 uno.setdefault("partes", {})[str(k)] = texto
-            busca[pid] = (busca.get(pid, "") + " " + plano(texto)).strip()
+            # un renglon por verso, en su mismo lugar que en el original: asi se sabe a que verso llevar
+            antes = 0 if not k else sum(bool(x.strip()) for x in poemas[pid]["texto"].split("\n")[: poemas[pid]["partes"][k]["verso"]])
+            renglones = busca.setdefault(pid, [])
+            renglones += [""] * (antes - len(renglones)) + [plano(x) for x in renglones_tr if x.strip()]
+        busca = {i: "\n".join(r) for i, r in busca.items()}
         for i, r in resumenes.items():
             tr[poemas[i]["autor"]].setdefault(i, {})["resumen"] = [x[n] for x in r]
         for a, x in tr.items():
@@ -186,7 +204,7 @@ def main() -> int:
         print(l, "nombres", peso // 1024, "KB; versos", escribir(PUB / f"busqueda-{l}.json", busca) // 1024, "KB")
     for a, ps in por_autor.items():
         if autores[a]["idioma"] == "zh":
-            escribir(PUB / "pinyin" / f"{a}.json", {p["id"]: pinyin(p["texto"].rstrip("\n")) for p in ps})
+            escribir(PUB / "pinyin" / f"{a}.json", {p["id"]: pinyin(separar(p)[1].rstrip("\n")) for p in ps})
     hechos = {parte(i)[0] for i, t in fuente.items()}
     print(len(hechos), "poemas traducidos; faltan", dict(collections.Counter(p["idioma"] for i, p in poemas.items() if i not in hechos)))
     return 0

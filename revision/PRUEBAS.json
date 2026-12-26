@@ -1,6 +1,16 @@
 {
- "fecha": "2026-12-23T20:34:17.190Z",
+ "fecha": "2026-12-26T20:39:59.959Z",
  "resultados": [
+  {
+   "prueba": "Zoom continuo con la rueda, ida y vuelta",
+   "ok": true,
+   "dato": "sector > planeta > ciudad > planeta > sector > galaxia"
+  },
+  {
+   "prueba": "Ningun nombre ni titulo solo en chino o ruso (es)",
+   "ok": true,
+   "dato": "636 textos"
+  },
   {
    "prueba": "Biografia antes de la lista, con sus fuentes",
    "ok": true,
@@ -52,14 +62,9 @@
    "dato": "Chino clásicoQueja en la escalera de jade玉階怨Li Bai"
   },
   {
-   "prueba": "Zoom continuo con la rueda, ida y vuelta",
-   "ok": true,
-   "dato": "sector > planeta > ciudad > planeta > sector > galaxia"
-  },
-  {
    "prueba": "Busca por verso traducido",
    "ok": true,
-   "dato": "En el textoQueja en la escalera de jade玉階怨Li Bai"
+   "dato": "En el textoQueja en la escalera de jade玉階怨verso 1 · Li Bai"
   },
   {
    "prueba": "Busca por nombre en ingles",
@@ -74,17 +79,12 @@
   {
    "prueba": "Ningun nombre ni titulo solo en chino o ruso (en)",
    "ok": true,
-   "dato": "431 textos"
+   "dato": "640 textos"
   },
   {
    "prueba": "Original: titulo como se escribio, autor legible",
    "ok": true,
    "dato": ""
-  },
-  {
-   "prueba": "Ningun nombre ni titulo solo en chino o ruso (es)",
-   "ok": true,
-   "dato": "431 textos"
   },
   {
    "prueba": "AA (axe) en galaxia",
@@ -102,11 +102,6 @@
    "dato": "#poema=it-dante-alighier-purgatorio"
   },
   {
-   "prueba": "El planeta llega a dibujarse",
-   "ok": true,
-   "dato": ""
-  },
-  {
    "prueba": "Escape sube de nivel: planeta, sector, galaxia",
    "ok": true,
    "dato": "#autor=dante-alighieri -> \"\""
@@ -122,19 +117,24 @@
    "dato": "PortuguésNel mezzo del cammin...Nel Mezzo Del Camin...Olavo Bilac"
   },
   {
+   "prueba": "Un verso dice en que parte esta",
+   "ok": true,
+   "dato": "En el textoRimasRima LIII, verso 1 · Gustavo Adolfo Bécquer"
+  },
+  {
+   "prueba": "El planeta llega a dibujarse",
+   "ok": true,
+   "dato": ""
+  },
+  {
    "prueba": "AA (axe) en planeta",
    "ok": true,
    "dato": "sin faltas"
   },
   {
-   "prueba": "Busca en chino",
+   "prueba": "Buscar un verso abre su poema en ese verso",
    "ok": true,
-   "dato": "7 resultados"
-  },
-  {
-   "prueba": "AA (axe) en creditos",
-   "ok": true,
-   "dato": "sin faltas"
+   "dato": "{\"parte\":\"Rima LIII\",\"verso\":\"1Volverán las oscuras golondrinas\",\"vista\":true} #poema=es-gustavo-adolfo-rimas&linea=877"
   },
   {
    "prueba": "Camino de luz entre dos idiomas",
@@ -144,12 +144,37 @@
   {
    "prueba": "Compartir copia un enlace con #",
    "ok": true,
-   "dato": "http://127.0.0.1:4310/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
+   "dato": "http://127.0.0.1:4315/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
   },
   {
    "prueba": "AA (axe) en camino de luz",
    "ok": true,
    "dato": "sin faltas"
+  },
+  {
+   "prueba": "El enlace vuelve a abrir el mismo camino",
+   "ok": true,
+   "dato": "5 poemas"
+  },
+  {
+   "prueba": "El enlace al verso vuelve a abrirlo",
+   "ok": true,
+   "dato": "1Volverán las oscuras golondrinas"
+  },
+  {
+   "prueba": "Entrar llega a la calle de ese verso",
+   "ok": true,
+   "dato": "#poema=es-gustavo-adolfo-rimas&ciudad=53&verso=1"
+  },
+  {
+   "prueba": "Al volver, la hoja sigue en la poblacion que se dejo",
+   "ok": true,
+   "dato": "Entrar: Rima LIII"
+  },
+  {
+   "prueba": "Busca en chino",
+   "ok": true,
+   "dato": "7 resultados"
   },
   {
    "prueba": "AA (axe) en ciudad",
@@ -162,19 +187,14 @@
    "dato": "«Mi tío, hombre de reglas honradísimas, -> cuando enfermó, y no en broma, [es]"
   },
   {
-   "prueba": "El enlace vuelve a abrir el mismo camino",
-   "ok": true,
-   "dato": "5 poemas"
-  },
-  {
    "prueba": "En la ciudad, «Ver original» cambia el verso",
    "ok": true,
    "dato": "Когда не в шутку занемог,"
   },
   {
-   "prueba": "Teclado: + acerca y Enter abre",
+   "prueba": "Llegan las estrellas por explorar",
    "ok": true,
-   "dato": "#poema=es-ramon-lopez-ve-huerfano"
+   "dato": "28884"
   },
   {
    "prueba": "Escape sale de la ciudad",
@@ -182,14 +202,29 @@
    "dato": "#poema=ru-aleksandr-push-evgenii-onegin"
   },
   {
-   "prueba": "Tab recorre los controles con foco visible",
+   "prueba": "La búsqueda las encuentra y las distingue",
    "ok": true,
-   "dato": "BUTTON BUTTON BUTTON INPUT BUTTON BUTTON BUTTON BUTTON BUTTON"
+   "dato": "0"
   },
   {
-   "prueba": "Movimiento reducido: la galaxia no se mueve sola",
+   "prueba": "Su tarjeta dice quién es y que faltan sus poemas",
    "ok": true,
-   "dato": "capturas identicas"
+   "dato": "Estrella por explorarWallada bint al-Mustakfiولادة بنت المستكفيMuere: 1091Córdoba, España Lengua: árabe andalusí Todavía no tenemos sus poemas.Wikidata"
+  },
+  {
+   "prueba": "Su enlace queda en la dirección",
+   "ok": true,
+   "dato": "#estrella=3046947"
+  },
+  {
+   "prueba": "AA (axe) en una estrella por explorar",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Escape la cierra",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "AA (axe) en lectura simple, los dos textos",
@@ -202,9 +237,179 @@
    "dato": "es,ru"
   },
   {
-   "prueba": "Se adapta a 360 px, galaxia",
+   "prueba": "El enlace a una estrella la abre",
+   "ok": true,
+   "dato": "#estrella=3046947"
+  },
+  {
+   "prueba": "Abre la galaxia Pintada y solo baja esa",
+   "ok": true,
+   "dato": "pintada"
+  },
+  {
+   "prueba": "Las tres galaxias se ven con nombre y lamina",
+   "ok": true,
+   "dato": "true,true,true"
+  },
+  {
+   "prueba": "AA (axe) en el selector de galaxia",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Llegan las estrellas por explorar en celular",
+   "ok": true,
+   "dato": "28884"
+  },
+  {
+   "prueba": "La búsqueda las encuentra y las distingue en celular",
+   "ok": true,
+   "dato": "0"
+  },
+  {
+   "prueba": "Cambiar de galaxia no recarga la página",
+   "ok": true,
+   "dato": "{\"g\":\"joya\",\"sigo\":1,\"m\":\"Joya\"} joya"
+  },
+  {
+   "prueba": "Su tarjeta dice quién es y que faltan sus poemas en celular",
+   "ok": true,
+   "dato": "Estrella por explorarWallada bint al-Mustakfiولادة بنت المستكفيMuere: 1091Córdoba, España Lengua: árabe andalusí Todavía no tenemos sus poemas.Wikidata"
+  },
+  {
+   "prueba": "Su enlace queda en la dirección en celular",
+   "ok": true,
+   "dato": "#estrella=3046947"
+  },
+  {
+   "prueba": "AA (axe) en una estrella por explorar en celular",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Se recuerda la galaxia escogida",
    "ok": true,
    "dato": ""
+  },
+  {
+   "prueba": "Abre la galaxia Pintada y solo baja esa en celular",
+   "ok": true,
+   "dato": "pintada"
+  },
+  {
+   "prueba": "Las tres galaxias se ven con nombre y lamina en celular",
+   "ok": true,
+   "dato": "true,true,true"
+  },
+  {
+   "prueba": "AA (axe) en el selector de galaxia en celular",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
+   "ok": true,
+   "dato": "pueblo|mx|moderna"
+  },
+  {
+   "prueba": "Cambiar de galaxia no recarga la página en celular",
+   "ok": true,
+   "dato": "{\"g\":\"joya\",\"sigo\":1,\"m\":\"Joya\"} joya"
+  },
+  {
+   "prueba": "Se recuerda la galaxia escogida en celular",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
+   "ok": true,
+   "dato": "pueblo|mx|moderna"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: ru-aleksandr-push-evgenii-onegin",
+   "ok": true,
+   "dato": "metrópoli|ru|media"
+  },
+  {
+   "prueba": "AA (axe) en creditos",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: es-jose-hernandez-el-gaucho-martin-fierr",
+   "ok": true,
+   "dato": "pueblo|pampa|media"
+  },
+  {
+   "prueba": "AA (axe) en lista de autores",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Autores por lengua, lugar, epoca y poco conocidos",
+   "ok": true,
+   "dato": "137 poco conocidos; 382,14,382,48,382,8"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: en-john-milton-paradise-lost",
+   "ok": true,
+   "dato": "metrópoli|en|antigua"
+  },
+  {
+   "prueba": "De la lista se viaja al autor",
+   "ok": true,
+   "dato": "#autor=hafez"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: pt-luis-vaz-de-ca-os-lusiadas",
+   "ok": true,
+   "dato": "metrópoli|pt|antigua"
+  },
+  {
+   "prueba": "AA (axe) en lista de autores (celular)",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Autores por lengua, lugar, epoca y poco conocidos (celular)",
+   "ok": true,
+   "dato": "137 poco conocidos; 382,14,382,48,382,8"
+  },
+  {
+   "prueba": "De la lista se viaja al autor (celular)",
+   "ok": true,
+   "dato": "#autor=hafez"
+  },
+  {
+   "prueba": "Se lee en su lado y con su letra: ar-al-jansa-el-recuerdo-me-desvela",
+   "ok": true,
+   "dato": "rtl"
+  },
+  {
+   "prueba": "Teclado: + acerca y Enter abre",
+   "ok": true,
+   "dato": "#poema=es-juana-ines-de--envia-una-rosa-a-la-vi"
+  },
+  {
+   "prueba": "Tab recorre los controles con foco visible",
+   "ok": true,
+   "dato": "BUTTON BUTTON BUTTON INPUT BUTTON BUTTON BUTTON BUTTON BUTTON"
+  },
+  {
+   "prueba": "Se lee en su lado y con su letra: fa-hafez-cuando-mi-amor-toma-la",
+   "ok": true,
+   "dato": "rtl"
+  },
+  {
+   "prueba": "Movimiento reducido: la galaxia no se mueve sola",
+   "ok": true,
+   "dato": "capturas identicas"
+  },
+  {
+   "prueba": "Se lee en su lado y con su letra: hy-vahan-terian-manantial",
+   "ok": true,
+   "dato": "ltr"
   },
   {
    "prueba": "AA (axe) en celular, planeta",
@@ -222,84 +427,359 @@
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 360 px, planeta",
+   "prueba": "Se lee en su lado y con su letra: ka-ilia-chavchava-primavera",
+   "ok": true,
+   "dato": "ltr"
+  },
+  {
+   "prueba": "Se adapta a 320x568, galaxia",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 360 px, ciudad",
+   "prueba": "Se adapta a 320x568, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 390 px, galaxia",
+   "prueba": "Se adapta a 320x568, ciudad",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 390 px, planeta",
+   "prueba": "Se adapta a 360x640, galaxia",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 390 px, ciudad",
+   "prueba": "Se adapta a 360x640, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 768 px, galaxia",
+   "prueba": "Se adapta a 360x640, ciudad",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 768 px, planeta",
+   "prueba": "Se adapta a 390x844, galaxia",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 768 px, ciudad",
+   "prueba": "Se adapta a 390x844, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1024 px, galaxia",
+   "prueba": "Se adapta a 390x844, ciudad",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1024 px, planeta",
+   "prueba": "Se adapta a 412x915, galaxia",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1024 px, ciudad",
+   "prueba": "Se adapta a 412x915, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1440 px, galaxia",
+   "prueba": "Se adapta a 412x915, ciudad",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1440 px, planeta",
+   "prueba": "Se adapta a 600x960, galaxia",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1440 px, ciudad",
+   "prueba": "Se adapta a 600x960, planeta",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1920 px, galaxia",
+   "prueba": "Se adapta a 600x960, ciudad",
    "ok": true,
    "dato": ""
   },
   {
-   "prueba": "Se adapta a 1920 px, planeta",
+   "prueba": "Se adapta a 768x1024, galaxia",
    "ok": true,
    "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 768x1024, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 768x1024, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 820x1180, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 820x1180, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 820x1180, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 568x320, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 568x320, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 568x320, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 640x360, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 640x360, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 640x360, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 740x360, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 740x360, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 740x360, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 844x390, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 844x390, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 844x390, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 932x430, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 932x430, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 932x430, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1024x768, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1024x768, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1024x768, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1280x800, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1280x800, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1280x800, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1440x900, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1440x900, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1440x900, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1920x1080, galaxia",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1920x1080, planeta",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Se adapta a 1920x1080, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Letra al 200 % en 390x844, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Sin gráfica se ve la lista de autores",
+   "ok": true,
+   "dato": "{\"n\":137,\"t\":\"382 autores\",\"vacio\":false}"
+  },
+  {
+   "prueba": "AA (axe) en la página sin gráfica",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Sin gráfica abre un autor con sus poemas",
+   "ok": true,
+   "dato": "#autor=baltasar-del-alcazar"
+  },
+  {
+   "prueba": "Letra al 200 % en 390x844, autor",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Letra al 200 % en 390x844, ciudad",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Sin gráfica se lee un poema",
+   "ok": true,
+   "dato": "1153 letras, #poema=es-baltasar-del-a-preso-de-amores"
+  },
+  {
+   "prueba": "Letra al 200 % en 844x390, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Sin gráfica se ve la lista de autores en celular",
+   "ok": true,
+   "dato": "{\"n\":137,\"t\":\"382 autores\",\"vacio\":false}"
+  },
+  {
+   "prueba": "AA (axe) en la página sin gráfica en celular",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Sin gráfica abre un autor con sus poemas en celular",
+   "ok": true,
+   "dato": "#autor=baltasar-del-alcazar"
+  },
+  {
+   "prueba": "Letra al 200 % en 844x390, autor",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Letra al 200 % en 844x390, ciudad",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Sin gráfica se lee un poema en celular",
+   "ok": true,
+   "dato": "1153 letras, #poema=es-baltasar-del-a-preso-de-amores"
+  },
+  {
+   "prueba": "Letra al 200 % en 1440x900, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Sin gráfica se ve la lista de autores acostado",
+   "ok": true,
+   "dato": "{\"n\":137,\"t\":\"382 autores\",\"vacio\":false}"
+  },
+  {
+   "prueba": "AA (axe) en la página sin gráfica acostado",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Sin gráfica abre un autor con sus poemas acostado",
+   "ok": true,
+   "dato": "#autor=baltasar-del-alcazar"
+  },
+  {
+   "prueba": "Letra al 200 % en 1440x900, autor",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Letra al 200 % en 1440x900, ciudad",
+   "ok": true,
+   "dato": "crece 2.0"
+  },
+  {
+   "prueba": "Sin gráfica se lee un poema acostado",
+   "ok": true,
+   "dato": "1153 letras, #poema=es-baltasar-del-a-preso-de-amores"
+  },
+  {
+   "prueba": "En un aparato lento la calidad baja sola, galaxia pintada",
+   "ok": true,
+   "dato": "pintada, nivel 4"
   },
   {
    "prueba": "Zoom 200 % sin desborde y con lectura a la vista",
@@ -307,14 +787,19 @@
    "dato": "true true"
   },
   {
-   "prueba": "Se adapta a 1920 px, ciudad",
-   "ok": true,
-   "dato": ""
-  },
-  {
    "prueba": "AA (axe) en zoom 200 %",
    "ok": true,
    "dato": "sin faltas"
+  },
+  {
+   "prueba": "En un aparato lento la calidad baja sola, galaxia real",
+   "ok": true,
+   "dato": "real, nivel 4"
+  },
+  {
+   "prueba": "En un aparato lento la calidad baja sola, galaxia joya",
+   "ok": true,
+   "dato": "joya, nivel 4"
   },
   {
    "prueba": "Sin peticiones fuera del sitio",

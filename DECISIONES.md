@@ -4,16 +4,16 @@ Cada una se puede revertir. Fecha: 22 de diciembre de 2026.
 
 | Decisión | Por qué | Cómo revertirla |
 |---|---|---|
-| Nombre provisional: **Cien años luz** | Todos los autores murieron en 1925 o antes: su luz tardó al menos cien años en llegar a ser de todos. Es la primera propuesta de `revision/NOMBRES.md` | Cambiar el `h1` de `src/app/app.html`, el `title` de `src/index.html`, la etiqueta del lienzo en `src/motor/escena.ts` y el título del `README.md` |
+| Nombre: **Calíope**, «Una galaxia de poemas» | André pidió nombres nuevos y dejó la elección a Arthemis (2026-12-24). Calíope es la musa griega de la poesía y también el asteroide 22. Antes: «Cien años luz». Repositorio y dirección: `caliope`. Las claves guardadas (`galaxia-…`) no cambian. |
 | Texto neutral para los poemas cercanos («Poemas cercanos») | Las 50 parejas de `revision/PAREJAS_50.md` siguen sin marcar: no se promete que el parecido sea bueno | Cambiar el título de la sección en `src/app/app.html` |
 | El motor 3D baja aparte y la página se ve antes | En celular lento la página se detenía hasta un segundo al abrir | `git revert` del commit «motor aparte, arranque por pasos» |
 | Lighthouse como herramienta de desarrollo (Apache-2.0) | Para medir la nota A | `npm uninstall lighthouse` y borrar `herramientas/lighthouse.mjs` |
 | Publicación preparada, sin ejecutar | Crear páginas públicas espera a André | Borrar `herramientas/publicar.ps1` y `.github/workflows/pages.yml` |
 | Nombres de la portada rotan en cada visita, con autores mexicanos primero | Que no salgan siempre los mismos ni solo europeos | Quitar `turno()` en `src/app/app.ts` y usar el número de poemas |
 | Ciudad, tercera versión: nueve siluetas de edificio, calles con banqueta, plaza con kiosco o pozo, iglesia, árboles, faroles y campo. Caserío, pueblo, ciudad y metrópoli tienen traza, altura y suelo propios | Se repetía la misma casa en hileras y las calles parecían cuadrícula | `git revert` de «Ciudad nueva: urbe con calles…». Tamaños y trazas en `src/motor/urbe.ts` (`TRAZAS`) |
-| Arquitectura según el autor: mexicana (muros de color, parroquia con cúpula, papel picado, jacarandas y magueyes), china (pagoda) y europea para el resto | André pidió pueblos mexicanos con carácter. Es ambientación: no reproduce un lugar real | En `entrarCiudad` de `src/motor/escena.ts`, pasar siempre `'eu'` |
+| Catorce arquitecturas, según el país del autor, en tres épocas según su muerte. Es ambientación: no reproduce un lugar real. Un poema sobre otro país lleva la arquitectura de su autor | Pushkin y Ercilla compartían metrópoli. Referencias en `revision/ARQUITECTURA.md` | `culturaDe()` y `epocaDe()` en `src/motor/culturas.ts` |
 | Las letras del verso se forman con Alegreya Sans, no con Cormorant | Sus trazos parejos dejan lugar a casas enteras y se leen en 390 px | `src/motor/plano.ts` y la lista de fuentes de `obrero()` en `src/motor/ciudad.ts` |
-| En un poema de 60 versos o más sin partes, la primera estrofa es un pueblo y las demás caseríos | Casi todos los poemas mexicanos van por estrofas cortas: nunca salía un pueblo | `cabecera` en `ciudadesDe()`, `src/app/app.ts` |
+| Clase de población solo por sus versos: caserío hasta 17, pueblo hasta 149, ciudad hasta 599, metrópoli de ahí en adelante. En poemas sin partes de 40 versos o más, las estrofas se juntan en grupos de unos 28 | Una estrofa de 5 versos salía pueblo y un acto de 56, caserío | `tipoCiudad` en `src/motor/mundos.ts` y `ciudadesDe()` en `src/app/app.ts` |
 | Poblaciones en los planetas por barrios, cada uno con su rumbo, unidos por caminos con luces | La mancha cuadriculada parecía textura pegada | `git revert` de «Planetas: poblaciones por barrios…» |
 | Países contados como hoy (30), no como entidades históricas (52) | «República de Florencia» y «Reino de Italia» inflaban la cuenta. La ficha del autor conserva el nombre histórico | Quitar `paisDeHoy()` en `src/motor/tipos.ts` |
 | Los autores mexicanos no se recortan al repartir cupos (tope de 40 por autor, como todos) | Faltaban poemas centrales para el público de aquí | `herramientas/preparar_corpus.py`, donde se excluye a México del recorte |
@@ -31,18 +31,84 @@ Cada una se puede revertir. Fecha: 22 de diciembre de 2026.
 | El verso se levanta sobre el suelo de su población; al cambiar, primero se abre el lote y luego cruzan las casas | Parecía escrito en una losa negra y las casas atravesaban a sus vecinas | `git revert` de «Ciudad y planetas: el verso sobre suelo del lugar…» |
 | Los mundos de mar son azules, sin importar el idioma del poema | En español salían de color olivo | `segundoColor()` en `src/motor/planetas.ts` |
 | Copias dentro de un mismo canto recortadas; el argumento en prosa de La Araucana va como nota y no como verso | La fuente traía cantos duplicados y triplicados | `sin_copias()` y `separar_argumento()` en `herramientas/preparar_corpus.py` |
+| El mundo de cada planeta sale de contar palabras de nueve temas en el texto, no del modelo | Se puede explicar: la hoja dice qué palabras fueron. Cuenta palabras, no entiende metáforas | `herramientas/climas.py` |
+| *Leaves of Grass* es mundo de campo aunque la cuenta daba otro tema | Lo dice su título | La excepción está en `herramientas/climas.py` |
+| Inferno, Purgatorio, Paradiso y La Araucana tienen relieve propio | Su geografía está en el poema: abismo, montaña, esferas, sierra | `OBRAS` en `src/motor/mundos.ts` |
+| En celular, los planetas de un sector entran cuatro cuadros después que la hoja | Juntos detenían el viaje; la cámara apenas arranca y no se nota | `espera` en `src/motor/escena.ts` |
 | El nombre legible del autor va siempre primero, también leyendo en «Original» | André: «me meto a un artista chino solo viene todo en chino hasta el nombre del autor y no entiendo nada» | `letrero` y `autor` en `src/app/lengua.ts` |
 | Con «Original» los botones y las biografías quedan en español | Es la lengua de la página; solo los poemas cambian | `ui` en `src/app/lengua.ts` |
 | Las traducciones se muestran primero solas; «Los dos» se recuerda para el siguiente poema | Quien entra a un poema chino quiere entenderlo; el original queda a un toque | `vista` en `src/app/app.ts` |
 | Seis fechas de Wikidata corregidas con Wikipedia: Quevedo, Molina, Reina, Marot, Crawford y Ercilla | No coincidían; Quevedo aparecía nacido en 1584 | `VIDAS` en `herramientas/preparar_corpus.py` |
 | José María Heredia y Gómez de Avellaneda cuentan como de Cuba; Wilde, de Irlanda; Bello, de Venezuela | Wikidata daba el Estado de su época. Se puede cambiar | `PAISES` en `herramientas/preparar_corpus.py` |
-| 329 poemas traducidos enteros; quedan unos 1,500 | Se empezó por lo que nadie podía leer (chino y ruso) y por el poema con que abre cada autor. Los demás dicen «Todavía sin traducción» | Agregar bloques en `datos/idiomas/fuente/` y correr `herramientas/traducciones.py` |
+| 383 poemas traducidos enteros; quedan unos 1,500 | Se empezó por lo que nadie podía leer (chino y ruso) y por el poema con que abre cada autor. Los demás dicen «Todavía sin traducción» | Agregar bloques en `datos/idiomas/fuente/` y correr `herramientas/traducciones.py` |
 | Las traducciones se revisaron contra el original solo en parte | Un revisor de solo lectura cotejó 20 poemas chinos: 11 sin error, 9 con alguno (6 claros). Se corrigieron y se releyeron los otros 118, con 12 arreglos más. El ruso y las otras lenguas solo los releyó quien los tradujo. Hace falta un especialista | No aplica |
 | De 40 biografías cotejadas al azar, 25 salieron limpias y 15 con algún error, casi todos leves | Se corrigieron las 15. En las otras 212 solo se cotejaron por programa las edades y las fechas | Corregir en `datos/idiomas/fichas/` |
 | Cinco retratos se quitaron a mano: Mera, Lu You, Carlos de Orleans, Daley y He Zhizhang | No eran su retrato o no se le veía la cara | `NO_SIRVEN` en `herramientas/retratos.py` |
 | «Non sum qualis eram…» de Dowson lleva título en español y en inglés | Es un verso de Horacio en latín: nadie sabría qué dice | `datos/idiomas/titulos.tsv` |
 | Rimbaud y Laforgue no tienen poema de entrada traducido | De Rimbaud solo hay «Poison perdu», de autoría discutida; de Laforgue, una dedicatoria. Se cambian en la entrega de más poetas | `datos/poemas.json` |
 | Nueve poemas rusos se llamaban «ДО» y ahora llevan el título de su poema | «ДО» es la marca de Wikisource para la ortografía anterior a 1918, no un título | Donde dice «ДО» en `herramientas/preparar_corpus.py` |
+| Una sola luz por sector: la estrella del autor alumbra sus planetas, sus lunas, sus anillos y sus nubes | Antes cada planeta estaba iluminado de frente, como una calcomanía; ahora tiene día, crepúsculo rojizo, noche con luces de poblados y sombra del anillo | `luz()` y `CIELO` en `src/motor/planetas.ts` |
+| El disco de la galaxia se dibuja con `herramientas/disco.py`, no es una foto | Las fotos de galaxias no coinciden con los tres brazos de esta; la forma sale de la misma cuenta que coloca a los autores | Volver a correr `herramientas/disco.py` |
+| 29,014 estrellas por explorar, de 30,114 leídas en Wikidata | Fuera: 723 sin nombre en letra latina, 248 que ya tienen poemas, 58 con edad imposible, 49 con alguna fecha posterior a 1925, 20 con muerte imprecisa y 2 más. Se leyeron 200 al azar: los datos cuadran; se corrigieron países que venían en inglés. Del centro a la orilla van por año de muerte | `herramientas/explorar.py` |
+| Método de la carta dis-110: capturar, anotar las cinco cosas más falsas, corregir y repetir | Ronda 1, planetas: mosaico de flores, veta de madera en la piedra, doble costa, mundo de luz lavado, centro quemado. Ronda 2, ciudades: campo de tablero, caminos rectos, tejas rojas chillonas, lava pareja como jirafa, nieve lisa | Commits de la rama `aspecto` del 2026-12-23 |
+| En la ciudad la luz del sol y la del cielo son de distinto color, y la sombra sigue al sol | Con una sola luz gris todo parecía maqueta | `sol` y `cielo` en `src/motor/ambiente.ts` |
+| El verso no recibe esa luz | Tiene que leerse igual en los nueve climas | `letra` en `EDIFICIO_F`, `src/motor/ciudad.glsl.ts` |
+
+## Tres estilos y sus adornos
+
+Cada autor abre con el estilo de su época: Atlas iluminado hasta 1600, Observatorio antiguo de 1601 a 1850, Cabina de viaje de 1851 a 1925. La regla y los cambios a mano están en `herramientas/epocas.py`. La estructura de la página es la misma en los tres.
+
+Todo adorno está dibujado aquí con curvas (`herramientas/ornamentos.py`); nada se calcó. Cada uno sigue una forma que existe:
+
+| Adorno | Dónde sale | De dónde viene |
+|---|---|---|
+| Vid con hojas azules y rojas y bezantes de oro | Atlas: Francia, Inglaterra, Portugal | Orlas de los libros de horas de los siglos XIV y XV |
+| Tallo blanco sobre azul, rojo y verde | Atlas: Italia | [*Bianchi girari*](https://en.wikipedia.org/wiki/White_vine-stem) de los códices humanistas florentinos del siglo XV |
+| Lazo de ocho | Atlas y cenefa: España | Lacería mudéjar de techos, zócalos y encuadernaciones |
+| Nubes de bermellón, papel amarillo con pauta, nombre como sello | Atlas: China | Rollos de la dinastía Tang |
+| Estrellas como círculos unidos por líneas | Fondo del Atlas chino | [Carta celeste de Dunhuang](https://arxiv.org/abs/0906.3034), del siglo VII; las posiciones son las reales de Beidou y de Orión |
+| Nueve esferas | Fondo del Atlas europeo | Diagramas de *De sphaera*, de Sacrobosco |
+| Limbo graduado, almucantarates y eclíptica | Fondo del Observatorio | Láminas de los astrolabios |
+| Greca escalonada | Cenefa: México | [Muros de Mitla](https://exhibits.tulane.edu/exhibit/fretwork-and-friezes/fantastic-friezes/), Oaxaca |
+| Escalonado | Cenefa: Perú, Ecuador, Colombia, Venezuela, Chile | Frisos de Tiahuanaco |
+| Guarda de rombos | Cenefa: Argentina, Uruguay | [Ponchos pampas y mapuches](https://surdoc.cl/registro/76-431/pdf) |
+| Losa de cuatro pétalos | Cenefa: Caribe y Centroamérica | [Pisos de mosaico hidráulico de La Habana](https://oncubanews.com/cuba/sociedad-cuba/historia/la-cubana-de-pequena-empresa-a-gran-industria-del-mosaico), desde 1886 |
+| Olas | Cenefa: Portugal y Brasil | [Empedrado «Mar Largo»](https://getlisbon.com/discovering/origins-of-the-portuguese-pavement/) del Rossio de Lisboa (1848-1849), llevado a Copacabana en 1906 |
+| Postas | Cenefa: Francia | Molduras y muebles estilo Luis XVI |
+| Meandro | Cenefa: Italia | Pisos y muros de Pompeya |
+| Ovos y dardos | Cenefa: Inglaterra, Escocia, Irlanda | Molduras de las casas georgianas |
+| Triángulos en fila | Cenefa: Estados Unidos, Canadá, Australia, Nueva Zelanda | [Colchas de retazos «gansos en vuelo»](https://www.metmuseum.org/art/collection/search/13881), desde los años 1840 |
+| Perlas y carretes | Cenefa: Alemania, Austria | Molduras del neoclásico alemán |
+| Almenas escalonadas | Cenefa: poetas árabes | Remate de mezquitas y muros del mundo árabe |
+| Boteh | Cenefa: poetas persas | La gota curva de chales y alfombras de Persia |
+| Tulipanes | Cenefa: poetas turcos | Azulejos otomanos de Iznik |
+| Trenza | Cenefa: Azerbaiyán, Armenia, Georgia | Entrelazos de piedra de iglesias y lápidas del Cáucaso |
+| Rombos con punto | Cenefa: Rusia | El rombo con punto, «campo sembrado», de los [bordados campesinos](https://en.gallerix.ru/lib/russkaya-narodnaya-vyshivka-simvolika-i-texnika) |
+
+La cenefa es ambientación, como la arquitectura: dice de qué región es el autor, no que él la usara. Las formas con enlace se confirmaron el 2026-12-23; las demás son repertorio común de los manuales de ornamento y quedan sin fuente enlazada. Ninguna lámina se descargó ni se copió.
+
+El cometa sigue una parábola alrededor de la estrella del autor (ecuación de Barker) y su cola de gas apunta al lado contrario de la estrella. Pasa uno cada minuto, por detrás de los planetas. Con movimiento reducido no sale.
+
+## Catálogo mundial, ola 1 (2026-12-24)
+
+Lenguas: árabe, persa, turco, azerí, armenio y georgiano. Las reglas valen para las olas que siguen.
+
+- Entra solo quien tiene en Wikisource un poema con texto limpio. Los demás quedan en `datos/investigacion/ola1.tsv` con el motivo.
+- Las traducciones son de IA y así se rotulan. Otra IA, sin ver el trabajo de la primera, leyó los 343 poemas contra el original y 40 biografías. Se corrigieron unos cien versos; siguen sin revisión de un especialista.
+- Siete poemas salieron en esa lectura: por firma o atribución de otro poeta, o por texto roto en la página. Con ellos salieron dos autores (Kalender Çelebi y Majnún). A un poema de Bashar se le quitó un verso que es de al-Mutanabbi.
+- Las cuartetas de Mahsatí, Baba Taher y Abu Said, y los hairenes de Kuchak, son de atribución tradicional.
+- Las letras cambiadas a la vista (cirílicas dentro de palabras azeríes) y siete erratas de lectura se corrigieron; la lista está en la ola.
+- «Poco conocido» quiere decir página en menos de 15 Wikipedias, contadas en Wikidata el 2026-12-24.
+- Retratos: solo de dominio público y donde se vea la cara. No entran pinturas de autores muertos después de 1925 ni escenas.
+
+## Tres galaxias (2026-12-24)
+
+André no se decidía entre tres aspectos y pidió conservarlos y que abriera la más linda y original. Abre **Pintada**; **Real** y **Joya** se eligen en el selector, con lámina y nombre.
+
+- Por qué Pintada: es la única que no se parece a una foto de telescopio ni a un fondo de pantalla. El color va por radio (ámbar, coral, violeta, azul), y deja ver los tres brazos de lejos.
+- La pintura de cada disco es propia: la genera `herramientas/disco_versiones.py` sin fotos ajenas. Solo se baja la que se mira.
+- Cambiar no recarga ni mueve la cámara. Se recuerda en el equipo; `?galaxia=real|pintada|joya` manda sobre lo recordado.
+- De lejos cada autor es una estrella con brillo según sus poemas; los poemas son chispas y crecen al acercarse.
 
 ## Publicar
 
@@ -52,4 +118,4 @@ André pidió publicar el 2026-12-22. Se sube una copia limpia, no la historia l
 powershell -ExecutionPolicy Bypass -File herramientas/publicar.ps1 -Mensaje "Que cambio"
 ```
 
-Con `-Ensayo` prepara y revisa la copia sin tocar GitHub. Repositorio y dirección: `caliope` (antes `cien-anos-luz`, cambiado el 2026-12-24).
+Con `-Ensayo` prepara y revisa la copia sin tocar GitHub. Repositorio y dirección: `caliope` (antes `cien-anos-luz`); cambiarlo cambia la dirección.

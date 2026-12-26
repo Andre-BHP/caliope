@@ -1,8 +1,12 @@
+import { Calidad, ESCALA_PX, QUIETO } from './calidad';
 import * as THREE from 'three';
 import { bvDeAutor, colorEstrella, NEBULOSA } from './estilos';
+import { type NombreVersion, versionPedida, VERSIONES, type VersionGalaxia } from './versiones';
 import { CiudadVerso } from './ciudad';
-import { familiaDe, semilla, sorteo, TipoCiudad } from './mundos';
-import { Ciudad, crudo, NUNCA, Planetas, segundoColor, TRANSICION } from './planetas';
+import { culturaDe, epocaDe } from './culturas';
+import { climaDe, OBRAS, semilla, sorteo, TipoCiudad } from './mundos';
+import { Ciudad, coloresDe, crudo, NUNCA, Planetas, TRANSICION } from './planetas';
+import { Vida } from './vida';
 import { Autor, Galaxia, Poema, radioPlaneta } from './tipos';
 
 /*
@@ -25,7 +29,7 @@ const reduceMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-red
 
 const VERT = /* glsl */ `
 attribute vec3 aColor; attribute float aSize; attribute float aPhase; attribute float aVis; attribute float aLoseta;
-uniform float uTime; uniform float uPx; uniform float uTw; uniform float uEscala; uniform float uMax; uniform float uCerca;
+uniform float uTime; uniform float uPx; uniform float uTw; uniform float uEscala; uniform float uMax; uniform float uCerca; uniform float uEntra;
 varying vec3 vColor; varying float vA; varying float vLoseta; varying vec2 vGiro;
 #ifdef CON_ESFERA
 attribute vec2 aVida; uniform float uReloj;
@@ -44,6 +48,9 @@ void main() {
 #endif
   // nubes y polvo se desvanecen al pasar junto a ellos (y no llenan la pantalla de cuadros enormes)
   if (uCerca > 0.0) vA *= smoothstep(uCerca * 0.25, uCerca, d);
+  // al entrar, la galaxia se prende del nucleo a las orillas
+  float orilla = min(length(position.xz), 13.0);
+  vA *= smoothstep(orilla - 2.5, orilla + 1.5, uEntra * 18.0 - 2.5);
   if (vA < 0.004 || mv.z > 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; return; }
   gl_PointSize = min(aSize * uPx * uEscala / pow(d, 0.62) * (0.55 + 0.45 * aVis), uMax * uPx);
   gl_Position = projectionMatrix * mv;
@@ -66,20 +73,53 @@ void main() {
   gl_FragColor = vec4(mix(vColor, vec3(1.0), t.r * uNucleo), a);
 }`;
 
+/**
+ * El disco de la galaxia, pintado de antemano (herramientas/disco.py): a la izquierda la luz de los brazos, a la derecha el polvo oscuro.
+ * Se dibuja dos veces: la luz detras de las estrellas y el polvo encima, un poco mas arriba, para que tape y de hondura.
+ */
+const DISCO_V = /* glsl */ `
+varying vec2 vUv; varying float vD; varying vec3 vP;
+void main() { vUv = vec2(uv.x, 1.0 - uv.y); vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`;
+const DISCO_F = /* glsl */ `
+uniform sampler2D uTex; uniform float uK; uniform float uPolvo; uniform vec4 uFuerza; uniform vec3 uGas; uniform vec3 uSombra;
+varying vec2 vUv; varying float vD; varying vec3 vP;
+vec4 hoja(vec2 q, float lado) { return texture2D(uTex, vec2(clamp(q.x, 0.001, 0.999) * 0.5 + lado, q.y)); }
+void main() {
+  // de cerca se deshace: la pintura no alcanza para verla desde adentro
+  float cerca = smoothstep(2.0, 15.0, vD), r = length(vUv - 0.5) * 26.0;
+  float k = cerca * smoothstep(r - 3.0, r + 3.0, uK * 19.0 - 3.0);
+  if (k < 0.004) discard;
+  // el disco tiene grueso: el gas flota arriba del plano y se corre con la mirada
+  vec3 v = normalize(cameraPosition - vP);
+  vec2 corre = v.xz / (abs(v.y) + 0.22) * sign(v.y) / 26.0;
+  float polvo = hoja(vUv, 0.5).r * k;
+  if (uPolvo > 0.5) {
+    float gas = hoja(vUv + corre * 0.42, 0.5).g * k;
+    gl_FragColor = vec4(uSombra * polvo * 0.6 + uGas * gas * uFuerza.z, polvo * uFuerza.y);
+  } else gl_FragColor = vec4(hoja(vUv - corre * 0.16, 0.0).rgb * k * uFuerza.x, polvo * 0.5);
+}`;
+
 /** Ultima pasada al entrar o salir de una ciudad: la ciudad se abre desde el centro, como al cruzar nubes. */
 const PASO_F = /* glsl */ `
-uniform sampler2D uTex; uniform float uK; uniform float uAspecto; uniform vec2 uCentro; uniform vec3 uNiebla;
+uniform sampler2D uTex; uniform float uK; uniform float uAspecto; uniform vec2 uCentro; uniform vec3 uNiebla; uniform float uNube; uniform float uViento;
 varying vec2 vUv;
 float azar(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float ruido(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(azar(i), azar(i + vec2(1, 0)), f.x), mix(azar(i + vec2(0, 1)), azar(i + vec2(1, 1)), f.x), f.y); }
 void main() {
   vec2 p = (vUv - uCentro) * vec2(uAspecto, 1.0);
   float r = length(p) / length(vec2(uAspecto, 1.0) * 0.62) + (ruido(p * 3.0 + 4.0) * 0.65 + ruido(p * 8.0) * 0.35 - 0.5) * 0.42;
-  float a = smoothstep(r - 0.34, r + 0.3, uK * 1.9 - 0.4);
+  float a = uK > 0.0 ? smoothstep(r - 0.34, r + 0.3, uK * 1.9 - 0.4) : 0.0;
   vec3 c = texture2D(uTex, vUv).rgb;
   // en el borde de la abertura queda la niebla violeta de la atmosfera
   c = mix(c, uNiebla, (1.0 - a) * 0.75);
-  gl_FragColor = vec4(c, a);
+  // mientras la ciudad se arma, la bajada cruza nubes que corren hacia afuera
+  float n = 0.0;
+  if (uNube > 0.0) for (int i = 0; i < 3; i++) {
+    float v = uViento * 0.42 + float(i) / 3.0, f = fract(v); vec2 q = p * mix(11.0, 2.4, f) + float(i) * 17.0 + floor(v) * 5.3;
+    n += (ruido(q) * 0.66 + ruido(q * 2.3 + 3.0) * 0.34) * (1.0 - abs(2.0 * f - 1.0)) * 0.667;
+  }
+  float m = uNube * smoothstep(0.62 - uNube * 0.92, 1.0 - uNube * 0.68, n);
+  gl_FragColor = vec4(mix(mix(uNiebla * 0.7, vec3(0.7, 0.68, 0.82), smoothstep(0.3, 0.85, n)), c, a), a + (1.0 - a) * m);
 }`;
 
 function lienzo(tam: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
@@ -149,8 +189,23 @@ function* texturaPlanetas(): Generator<void, THREE.Texture> {
   }, { g, x: 128, y: 128 });
   return textura(c);
 }
-/** Que silueta le toca a cada mundo (familiaDe). */
-const LOSETA = [1, 2, 3, 0, 0, 3];
+/** Galaxias del fondo: de tres cuartos, de canto y una nebulosa redonda. */
+function* texturaGalaxias(): Generator<void, THREE.Texture> {
+  const [c, g] = lienzo(256);
+  yield* pintar(128, (x, y) => {
+    const v = y * 2.3 + x * 0.5, r = Math.hypot(x, v), a = Math.atan2(v, x), brazo = 0.5 + 0.5 * Math.cos(2 * a - r * 9);
+    return [Math.exp(-r * 9), Math.exp(-r * 11) + Math.max(0, 1 - r) ** 1.4 * Math.exp(-r * 2.6) * (0.12 + 0.6 * brazo ** 2)];
+  }, { g, x: 0, y: 0 });
+  yield* pintar(128, (x, y) => {
+    const r = Math.hypot(x, y * 9), polvo = 1 - 0.7 * Math.exp(-((y * 34) ** 2)) * Math.exp(-((x * 2.2) ** 2));
+    return [Math.exp(-Math.hypot(x * 9, y * 13)), (Math.max(0, 1 - r) ** 1.6 * 0.7 + Math.exp(-Math.hypot(x * 7, y * 11)) * 0.7) * polvo];
+  }, { g, x: 128, y: 0 });
+  yield* pintar(128, (x, y) => { const r = Math.hypot(x * 1.2, y * 1.7); return [Math.exp(-r * 10), Math.exp(-r * 6) * Math.max(0, 1 - r)]; }, { g, x: 0, y: 128 });
+  return textura(c);
+}
+
+/** Que silueta le toca de lejos a cada tema (TEMAS); las obras por partes llevan anillo. */
+const LOSETA = [0, 0, 3, 0, 0, 0, 2, 0, 3];
 
 /** Destello de autor: paradas del degradado de Arriba, mas dos rayos finos. */
 function* texturaDestello(): Generator<void, THREE.Texture> {
@@ -160,10 +215,15 @@ function* texturaDestello(): Generator<void, THREE.Texture> {
       if (d <= paradas[k][0]) { const [d0, a0] = paradas[k - 1], [d1, a1] = paradas[k]; return a0 + ((a1 - a0) * (d - d0)) / (d1 - d0); }
     return 0;
   };
-  return textura((yield* pintar(256, (x, y, d) => {
-    const rayo = Math.max(0, 1 - Math.abs(x) * 60) * Math.max(0, 1 - Math.abs(y)) ** 1.6 + Math.max(0, 1 - Math.abs(y) * 60) * Math.max(0, 1 - Math.abs(x)) ** 1.6;
-    return [1 - d / 0.2, alfa(d) * 0.9 + rayo * 0.5];
-  }))!);
+  const [c, g] = lienzo(256);
+  // punto brillante con halo suave; la otra lleva ademas cuatro rayos muy finos
+  const punto = (d: number) => alfa(d * 1.5) * 0.95;
+  yield* pintar(128, (_x, _y, d) => [1 - d / 0.15, punto(d)], { g, x: 0, y: 0 });
+  yield* pintar(128, (x, y, d) => {
+    const rayo = Math.max(0, 1 - Math.abs(x) * 34) * Math.max(0, 1 - Math.abs(y)) ** 2.4 + Math.max(0, 1 - Math.abs(y) * 34) * Math.max(0, 1 - Math.abs(x)) ** 2.4;
+    return [1 - d / 0.17, punto(d) + rayo * 0.42];
+  }, { g, x: 128, y: 0 });
+  return textura(c);
 }
 
 /** Nube gaussiana, sin nucleo blanco; `grumo` le quita lo redondo. */
@@ -196,6 +256,7 @@ function arbolMinimo(pts: [number, number, number][]): [number, number][] {
 interface Capa {
   puntos: THREE.Points;
   opacidad: number;
+  max: number; // tamano maximo en pantalla, con toda la calidad
   difusa: boolean; // nubes y polvo: se aplacan de cerca, para que el disco visto de canto no se queme
   u: Record<string, THREE.IUniform>;
 }
@@ -203,7 +264,7 @@ interface Capa {
 interface Punto { xyz: ArrayLike<number>; c: THREE.Color | [number, number, number]; tam: number; fase: number; loseta?: number }
 
 /** Lo que se toco o se senalo en la pantalla. */
-export type Blanco = { tipo: 'poema'; poema: Poema } | { tipo: 'autor'; autor: Autor } | { tipo: 'ciudad'; indice: number };
+export type Blanco = { tipo: 'poema'; poema: Poema } | { tipo: 'autor'; autor: Autor } | { tipo: 'ciudad'; indice: number } | { tipo: 'estrella'; indice: number };
 
 /** Etiqueta sobre la escena. `radio`: tamano en el mundo de lo que nombra (el texto queda fuera de su disco). */
 /** Nombres y letreros en la lengua que se lee (los da src/app/lengua.ts). */
@@ -237,14 +298,18 @@ interface Etiqueta {
   clase: string;
   normal?: THREE.Vector3;
   ultimo: string;
+  x: number; // donde esta escrito en la pantalla
+  y: number;
+  dx: number; // del centro de lo que nombra a la esquina del nombre
+  dy: number;
   lado: number; // ultimo lugar que uso (0 derecha, 1 izquierda, 2 abajo, 3 arriba); -1 oculta
   propia: number; // de que sector o planeta es (para el nivel)
 }
 
 /** Distancias de camara con la galaxia entera a la vista. */
-const LEJOS = { escritorio: 20.5, movil: 30 };
+const LEJOS = { escritorio: 23, movil: 44 };
 // en el celular la galaxia se ve mas desde arriba: llena mejor una pantalla alta
-const PITCH_GALAXIA = typeof innerWidth === 'number' && innerWidth < 760 ? 1.02 : 0.8;
+const PITCH_GALAXIA = typeof innerWidth === 'number' && innerWidth < 760 ? 0.74 : 0.72;
 
 type Caja = [number, number, number, number];
 const chocan = (a: Caja, b: Caja) => a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
@@ -271,6 +336,11 @@ const CIRILICO = /[\u0400-\u052f]/, SOLO_HAN = /^[\u3000-\u303f\u3400-\u9fff\uff
 /** Cede el hilo: lo que la persona haga entra antes que el paso siguiente. */
 const respiro = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 
+type Contexto = { canvas?: HTMLCanvasElement; context?: WebGL2RenderingContext };
+const DE_CONTEXTO = { antialias: true, alpha: true, depth: true, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' as const };
+/** Las que Three pide al nacer. */
+const EXTENSIONES = ['EXT_color_buffer_float', 'WEBGL_clip_cull_distance', 'OES_texture_float_linear', 'EXT_color_buffer_half_float', 'WEBGL_multisampled_render_to_texture', 'WEBGL_render_shared_exponent', 'KHR_parallel_shader_compile', 'EXT_texture_filter_anisotropic'];
+
 /** Cuanto se mece la mirada (radianes, a cada lado) ante un planeta abierto. */
 const VAIVEN = 0.16;
 
@@ -282,7 +352,13 @@ export class Escena {
   private movil = typeof innerWidth === 'number' && innerWidth < 760;
   private yaw = 0.7;
   private pitch = PITCH_GALAXIA;
-  private dist = this.movil ? LEJOS.movil : LEJOS.escritorio;
+  /** Desde donde se ve la galaxia entera: en una ventana angosta o cuadrada hay que alejarse mas. */
+  private lejos() {
+    const a = typeof innerWidth === 'number' ? innerWidth / innerHeight : 1.6;
+    return this.movil && a < 1 ? LEJOS.movil : LEJOS.escritorio * Math.min(1.47, Math.max(innerHeight <= 500 ? 1.14 : 1, 1.3 / a));
+  }
+  private dist = this.lejos();
+  private lejosDe = this.dist;
   private centro = new THREE.Vector3();
   /** A donde va la camara cuando la mueve quien mira (rueda, pellizco, teclas): se alcanza suave. */
   private meta = { dist: this.dist, centro: new THREE.Vector3() };
@@ -310,6 +386,7 @@ export class Escena {
   private quietoHasta = 0;
   private limpieza: (() => void)[] = [];
   private planetas!: Planetas;
+  private vida: Vida | null = null;
   private ciudad: CiudadVerso | null = null; // se construye una vez, en un rato libre
   private dentro = false; // se esta en la ciudad
   private paso = { k: 0, meta: 0, t: 0 }; // apertura de la ciudad: 0 planeta, 1 ciudad
@@ -329,17 +406,27 @@ export class Escena {
   /** Navegar solo con el acercamiento: se llego a un planeta, a una ciudad, o se salio de ellos. */
   alAcercar: (b: Blanco) => void = () => {};
   alAlejar: (de: 'ciudad' | 'planeta' | 'sector') => void = () => {};
+  /** El aparato se quedo sin grafica y no la recupero. */
+  alPerderse: () => void = () => {};
 
-  constructor(private host: HTMLElement, private capaEtiquetas: HTMLElement, private datos: Galaxia, private rotulos: Rotulos, opciones: { quieto?: boolean }) {
+  constructor(private host: HTMLElement, private capaEtiquetas: HTMLElement, private datos: Galaxia, private rotulos: Rotulos, opciones: { quieto?: boolean }, contexto: Contexto = {}) {
     this.quieto = !!opciones.quieto;
+    document.documentElement.dataset['galaxia'] = this.version.nombre;
+    try { if (!this.sinMovimiento && !sessionStorage.getItem('entrada')) { this.entraEn = 0; this.uEntra.value = 0; sessionStorage.setItem('entrada', '1'); } } catch { /* sin memoria: entra encendida */ }
     this.porId = new Map(datos.poemas.map((p) => [p.id, p]));
     this.visIdioma = new Float32Array(datos.poemas.length).fill(1);
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ ...contexto, ...DE_CONTEXTO });
     // leer el registro de cada sombreador detiene la pagina (hasta segundos en un celular lento); para depurar: ?sombreadores
     this.renderer.debug.checkShaderErrors = location.search.includes('sombreadores');
     this.renderer.setClearColor(0x000000, 0);
+    // los sombreadores ya escriben sRGB; con la salida igual en pantalla y en textura, la ciudad se compila una vez y no dos
+    this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     this.renderer.autoClear = false;
     host.appendChild(this.renderer.domElement);
+    // un celular con poca memoria puede quitarle la grafica a la pagina: si no la devuelve pronto, se lee sin ella
+    let espera = 0;
+    this.renderer.domElement.addEventListener('webglcontextlost', () => { espera = window.setTimeout(() => { if (!this.muerta) this.alPerderse(); }, 4000); });
+    this.renderer.domElement.addEventListener('webglcontextrestored', () => clearTimeout(espera));
     for (const p of datos.poemas) this.posPoema.set(p.id, new THREE.Vector3(...p.xyz));
     for (const a of datos.autores) this.posAutor.set(a.id, new THREE.Vector3(...a.xyz));
   }
@@ -347,22 +434,34 @@ export class Escena {
   /** Crea la escena por pasos cortos, dejando respirar a la pagina entre uno y otro. */
   static async crear(...x: ConstructorParameters<typeof Escena>): Promise<Escena> {
     await respiro();
-    const e = new Escena(...x);
+    // pedir el contexto y sus extensiones es un viaje a la tarjeta por cada uno: se hacen aparte y Three los encuentra listos
+    const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', DE_CONTEXTO) as WebGL2RenderingContext | null;
+    if (!gl) throw new Error('sin webgl2');
+    for (const n of EXTENSIONES) { await respiro(); gl.getExtension(n); }
+    await respiro();
+    const e = new Escena(x[0], x[1], x[2], x[3], x[4], { canvas, context: gl });
     await respiro();
     let t0 = performance.now();
-    for (const _ of e.construir()) if (performance.now() - t0 > 10) { await respiro(); t0 = performance.now(); }
+    for (const parar of e.construir()) if (parar || performance.now() - t0 > 10) { await respiro(); t0 = performance.now(); }
     for (const a of e.datos.autores) {
       e.medirTexto(e.rotulos.letrero(a), 'etiqueta de-autor' + (a.n >= 25 ? ' grande' : ''));
       if (performance.now() - t0 > 10) { await respiro(); t0 = performance.now(); }
     }
     await respiro();
-    e.medir();
+    e.aplicarCalidad();
     await respiro();
     await e.compilar(e.scene, e.camara);
     // primera vuelta capa por capa: subir todo a la tarjeta en un solo cuadro detenia la pagina
-    const capas = e.scene.children.filter((c) => c.visible);
+    const capas = e.scene.children.filter((c) => c.visible), nubes = e.porAparecer.map((c) => c.puntos as THREE.Object3D);
     capas.forEach((c) => (c.visible = false));
-    for (const c of capas) { await respiro(); c.visible = true; e.renderer.render(e.scene, e.camara); e.renderer.clear(); c.visible = false; }
+    for (const c of e.porAparecer) { await respiro(); e.renderer.initTexture(c.u['uTex'].value); }
+    for (const c of [...capas, ...nubes]) {
+      await respiro();
+      // preguntarle al sombreador por sus variables espera a la tarjeta: en su propio paso
+      const m = (c as THREE.Mesh).material as THREE.Material | undefined;
+      if (m) { (e.renderer.properties.get(m) as { currentProgram?: { getUniforms(): void } }).currentProgram?.getUniforms(); await respiro(); }
+      c.visible = true; e.renderer.render(e.scene, e.camara); e.renderer.clear(); c.visible = false;
+    }
     capas.forEach((c) => (c.visible = true));
     await respiro();
     e.empezar();
@@ -396,7 +495,7 @@ export class Escena {
   }
 
   private get sinMovimiento() {
-    return !!reduceMotion?.matches || this.quieto;
+    return !!reduceMotion?.matches || this.quieto || this.calidad.nivel === QUIETO;
   }
 
   private ahora() {
@@ -409,12 +508,21 @@ export class Escena {
     this.precompilada = true;
     document.fonts.addEventListener('loadingdone', this.volverAMedir);
     this.limpieza.push(() => document.fonts.removeEventListener('loadingdone', this.volverAMedir));
+    this.traerDisco();
+    this.calentarLetras();
     this.medirDeAntemano();
-    // de uno en uno: planetas, ciudad y paso
     await this.calma();
-    await this.alistarPlanetas();
+    // la ciudad no espera a los planetas: cada sombreador se compila en su hilo
+    const planetas = this.alistarPlanetas();
     await this.calma();
+    await respiro();
     await this.alistarCiudad();
+    await planetas;
+    // los demas mundos; al final, las obras que tienen un rasgo propio
+    for (const g of [[0, 1, 2, 3, 4, 5, 6, 7, 8], [...new Set(this.datos.poemas.filter((p) => OBRAS[p.id]).map((p) => this.planetas.clave(p)))]]) {
+      await this.calma();
+      await this.alistarMundos(g);
+    }
   }
 
   /** Espera a que nadie este tecleando ni tocando: compilar sombreadores retrasa la respuesta. Si hacen falta ya, se piden por su lado. */
@@ -427,28 +535,91 @@ export class Escena {
    * Compila sin detener la pagina. Nada se dibuja con un sombreador a medio compilar: pedirle sus
    * uniformes antes de tiempo congela el hilo hasta que termine (2 a 4 s en un celular lento).
    */
-  private compilar(s: THREE.Scene, c: THREE.Camera) {
-    return this.renderer.compileAsync(s, c).then(() => undefined, () => undefined);
+  private compilar(s: THREE.Scene, c: THREE.Camera, enTandas = false, rt: THREE.WebGLRenderTarget | null = null) {
+    return this.pedirSombreadores(s, c, enTandas, rt).then(async () => {
+      // three pregunta por los uniformes y atributos la primera vez que dibuja: mejor ahora, uno por uno, que todos en el primer cuadro del viaje
+      const vistos = new Set<unknown>(), mallas: THREE.Mesh[] = [];
+      s.traverse((x) => { if ((x as THREE.Mesh).material) mallas.push(x as THREE.Mesh); });
+      for (const x of mallas) {
+        const q = (this.renderer.properties.get(x.material as THREE.Material) as { currentProgram?: { getUniforms(): unknown; getAttributes(): unknown } }).currentProgram;
+        if (!q || vistos.has(q) || this.muerta) continue;
+        vistos.add(q);
+        await this.graficaLibre();
+        if (this.muerta) return;
+        q.getUniforms(); q.getAttributes();
+        await respiro();
+      }
+    }, () => undefined);
+  }
+
+  /** Uno por uno: todos juntos ocupan la tarjeta mas de 100 ms seguidos y la pagina espera por ella para pintar. */
+  private async pedirSombreadores(s: THREE.Scene, c: THREE.Camera, enTandas: boolean, rt: THREE.WebGLRenderTarget | null) {
+    if (!enTandas) return void (await this.renderer.compileAsync(s, c));
+    const listos: Promise<unknown>[] = [];
+    for (const x of [...s.children]) {
+      const antes = this.renderer.info.programs?.length;
+      this.renderer.setRenderTarget(rt);
+      listos.push(this.renderer.compileAsync(x, c, s));
+      this.renderer.setRenderTarget(null);
+      if (this.renderer.info.programs?.length !== antes) await this.graficaLibre();
+      if (this.muerta) return;
+    }
+    await Promise.all(listos);
+  }
+
+  /** Espera, sin detener la pagina, a que la tarjeta termine lo que tiene en cola: preguntarle algo mientras traduce otro sombreador congela el hilo. */
+  private async graficaLibre() {
+    const gl = this.renderer.getContext() as WebGL2RenderingContext, marca = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!marca) return;
+    gl.flush();
+    for (let i = 0; i < 60 && !this.muerta; i++) {
+      await new Promise((r) => setTimeout(r, 16));
+      if (gl.getSyncParameter(marca, gl.SYNC_STATUS) === gl.SIGNALED) break;
+    }
+    gl.deleteSync(marca);
   }
 
   private planetasListos = false;
   private preparandoPlanetas: Promise<void> | null = null;
-  /** Mientras no estan listos, los poemas siguen siendo puntos de luz. */
+  /** Lunas, aire, anillos, poblaciones y los mundos entre bruma. Mientras no estan listos, los poemas siguen siendo puntos de luz. */
   private alistarPlanetas(): Promise<void> {
     return (this.preparandoPlanetas ??= (async () => {
       const s = new THREE.Scene();
-      s.add(...this.planetas.muestras());
-      await this.compilar(s, this.camara);
+      this.vida ??= new Vida(this.scene, this.movil);
+      s.add(...this.planetas.muestras(), ...this.vida.muestras());
+      const mundos = this.alistarMundos(this.planetas.faltan);
+      await this.compilar(s, this.camara, true);
       if (this.muerta) return;
       this.planetasListos = true;
-      this.planetas.nacer(this.sinMovimiento ? -10 : this.ahora());
+      // si ya se viene bajando entre nubes, el planeta esta entero cuando se abren
+      this.planetas.nacer(this.sinMovimiento || this.nube > 0.6 ? -10 : this.ahora());
       this.sincronizarPuntos();
       this.host.dataset['planetas'] = 'listos';
       this.rearmar();
+      await mundos;
     })());
   }
 
+  private mundosPedidos = new Map<number, Promise<void>>();
+  /** Un programa por mundo, cada uno en su hilo; mientras, el planeta se ve entre bruma. */
+  private async alistarMundos(claves: number[]) {
+    for (const k of claves) {
+      if (this.mundosPedidos.has(k)) continue;
+      const s = new THREE.Scene();
+      s.add(this.planetas.muestraMundo(k));
+      this.mundosPedidos.set(k, this.compilar(s, this.camara).then(() => {
+        if (this.muerta) return;
+        this.planetas.estrenar(k);
+        this.pedirCuadro();
+      }));
+      await this.graficaLibre();
+    }
+    await Promise.all(claves.map((k) => this.mundosPedidos.get(k)));
+  }
+
   private ciudadLista = false;
+  private nubesListas = false;
+  private nube = 0; // cuanto cubren las nubes de la bajada
   private preparandoCiudad: Promise<void> | null = null;
   /** Mientras no esta lista, el paso a la ciudad espera sobre el planeta. */
   private alistarCiudad(): Promise<void> {
@@ -458,12 +629,10 @@ export class Escena {
       const { rt, e } = this.prepararPaso();
       await respiro();
       if (this.muerta) return;
-      this.renderer.setRenderTarget(rt);
-      const uno = this.compilar(c.scene, c.camara);
-      this.renderer.setRenderTarget(null);
-      await uno;
-      await this.compilar(c.scene, c.camara);
-      await this.compilar(e.scene, e.camara);
+      await this.compilar(e.scene, e.camara); // las nubes del camino, primero: si la ciudad tarda, se cruzan ellas
+      this.nubesListas = true;
+      await this.compilar(c.scene, c.camara, true, rt);
+      await this.compilar(c.scene, c.camara, true);
       if (this.muerta) return;
       this.ciudadLista = true;
       this.correr();
@@ -488,13 +657,13 @@ export class Escena {
     if (op.esfera) g.setAttribute('aVida', new THREE.BufferAttribute(new Float32Array(n * 2).fill(NUNCA), 2));
     const u: Record<string, THREE.IUniform> = {
       uTex: { value: tex }, uTime: { value: 0 }, uPx: { value: 1 }, uTw: { value: op.titilar ?? 1 }, uEscala: { value: 1 }, uMax: { value: op.max ?? 64 }, uCerca: { value: op.cerca ?? 0 },
-      uLosetas: { value: op.losetas ?? 1 }, uNucleo: { value: op.nucleo ?? 1 }, uOpacidad: { value: op.opacidad ?? 1 }, uReloj: { value: 0 },
+      uLosetas: { value: op.losetas ?? 1 }, uNucleo: { value: op.nucleo ?? 1 }, uOpacidad: { value: op.opacidad ?? 1 }, uReloj: { value: 0 }, uEntra: this.uEntra,
     };
     const m = new THREE.ShaderMaterial({
       uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
       defines: op.esfera ? { CON_ESFERA: '' } : {},
     });
-    const c = { puntos: new THREE.Points(g, m), u, opacidad: op.opacidad ?? 1, difusa: !!op.cerca };
+    const c = { puntos: new THREE.Points(g, m), u, opacidad: op.opacidad ?? 1, difusa: !!op.cerca, max: op.max ?? 64 };
     c.puntos.frustumCulled = false;
     this.scene.add(c.puntos);
     // al arrancar aparece una por cuadro (dibujar): subir todas de golpe detiene la pagina
@@ -504,12 +673,99 @@ export class Escena {
     return c;
   }
 
-  private *construir(): Generator<void> {
+  /** Las dos hojas del disco; aparecen poco a poco cuando llega la pintura. */
+  private discos: THREE.Mesh[] = [];
+  private discoEn = 0;
+  private version = versionPedida();
+  get vestida() { return this.version.nombre; }
+  /** Lo que cambia de color con cada version de la galaxia. */
+  private tintes: ((v: VersionGalaxia) => void)[] = [];
+  private cambio = 0; // cuando empezo a recogerse la luz; 0, quieta
+  private porVestir: { v: VersionGalaxia; pintura: THREE.Texture | null; estrellas: Float32Array | null } | null = null;
+  /** 0 apagada, 1 toda encendida. La entrada se ve una vez por visita. */
+  private uEntra = { value: 1 };
+  private entraEn = -1;
+  private disco(polvo: boolean) {
+    const m = new THREE.ShaderMaterial({
+      vertexShader: DISCO_V, fragmentShader: DISCO_F, uniforms: { uTex: { value: null }, uK: { value: 0 }, uPolvo: { value: polvo ? 1 : 0 }, uFuerza: { value: new THREE.Vector4(this.version.luz, this.version.polvo, this.version.gas, 0) }, uGas: { value: crudo(this.version.colorGas) }, uSombra: { value: crudo(this.version.colorPolvo) } }, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide,
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+    });
+    const g = new THREE.PlaneGeometry(26, 26, 12, 12).rotateX(-Math.PI / 2);
+    if (polvo) g.translate(0, 0.1, 0);
+    const x = new THREE.Mesh(g, m);
+    x.frustumCulled = false;
+    x.visible = false;
+    this.discos.push(x);
+    this.scene.add(x);
+    this.tintes.push((v) => { const u = m.uniforms; u['uFuerza'].value.set(v.luz, v.polvo, v.gas, 0); u['uGas'].value = crudo(v.colorGas); u['uSombra'].value = crudo(v.colorPolvo); });
+  }
+
+  /** La pintura se baja cuando la galaxia ya se ve, sin apuro: no pesa en el arranque. */
+  private traerDisco() {
+    this.ocio(async () => {
+      const v = this.version, t = await this.pintura(v);
+      if (!t || this.muerta || v !== this.version || this.porVestir) return;
+      this.colgar(t);
+      this.pedirCuadro();
+    }, 1500);
+  }
+  private async pintura(v: VersionGalaxia): Promise<THREE.Texture | null> {
+    // en celular va ya reducida desde el archivo: reducirla aqui detiene la pagina
+    const r = await fetch(`estilos/disco-${v.nombre}${this.movil ? '-chico' : ''}.webp`).catch(() => null);
+    if (!r?.ok || this.muerta) return null;
+    const t = new THREE.Texture(await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' }));
+    t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+    if (!this.muerta) this.renderer.initTexture(t);
+    return t;
+  }
+  private colgar(t: THREE.Texture | null) {
+    this.discoEn = t ? this.ahora() : 0;
+    for (const x of this.discos) {
+      const u = (x.material as THREE.ShaderMaterial).uniforms, vieja = u['uTex'].value as THREE.Texture | null;
+      if (vieja !== t) vieja?.dispose();
+      u['uTex'].value = t; x.visible = !!t;
+    }
+  }
+
+  /** Otra manera de ver la misma galaxia: la luz se recoge al centro y vuelve a salir ya con los colores nuevos. La camara no se mueve. */
+  async vestir(n: NombreVersion, estrellas: Promise<Float32Array | null>): Promise<void> {
+    const v = VERSIONES[n];
+    if (v === (this.porVestir?.v ?? this.version)) return;
+    const mia = { v, pintura: null as THREE.Texture | null, estrellas: null as Float32Array | null };
+    this.porVestir = mia;
+    [mia.pintura, mia.estrellas] = await Promise.all([this.pintura(v), estrellas]);
+    if (this.muerta || this.porVestir !== mia) return mia.pintura?.dispose();
+    this.cambio = this.ahora();
+    this.correr();
+    this.pedirCuadro();
+  }
+  private pasoVestir(ahora: number, mov: boolean) {
+    const p = this.porVestir;
+    if (!p || !this.cambio) return;
+    const k = mov ? Math.min(1, (ahora - this.cambio) / 0.55) : 1;
+    this.uEntra.value = 1 - suave(k);
+    for (const x of this.discos) (x.material as THREE.ShaderMaterial).uniforms['uK'].value = 1 - suave(k);
+    if (k < 1) return this.pedirCuadro();
+    this.cambio = 0; this.porVestir = null; this.version = p.v;
+    document.documentElement.dataset['galaxia'] = p.v.nombre;
+    for (const t of this.tintes) t(p.v);
+    this.colgar(p.pintura);
+    if (p.estrellas) this.tenirExplorar(p.estrellas);
+    this.entraEn = 0;
+    if (!mov) this.uEntra.value = 1;
+    this.pedirCuadro();
+  }
+
+  private *construir(): Generator<void | 1> {
     this.planetas = new Planetas(new Map(this.datos.autores.map((a) => [a.id, a])), new Map(this.datos.poemas.map((p) => [p.id, p.l])), this.movil);
     this.scene.add(this.planetas.grupo);
-    yield;
-    const e = NEBULOSA, azar = sorteo(11), gauss = () => (azar() + azar() + azar() - 1.5) / 1.5;
-    const color = (h: string) => crudo(h), brazos = e.brazos.map(color), nucleo = color(e.nucleo), violeta = color(e.nube);
+    yield 1;
+    const e = NEBULOSA, V = this.version, rampa = V.rampa.map((h) => crudo(h)), azar = sorteo(11), gauss = () => (azar() + azar() + azar() - 1.5) / 1.5;
+    const color = (h: string) => crudo(h), nucleo = color(e.nucleo), enTonos = (V: VersionGalaxia) => V.nube.flatMap(([h, n]) => Array.from({ length: n }, () => color(h)));
+    // del centro a la orilla: oro, crema, y frio al final
+    const enRampa = (rampa: THREE.Color[], t: number) => { const x = Math.max(0, Math.min(0.999, t)) * (rampa.length - 1), i = Math.floor(x); return rampa[i].clone().lerp(rampa[i + 1], x - i); };
+    const repintar = (c: Capa, n: number, color: (i: number) => THREE.Color) => { const a = c.puntos.geometry.getAttribute('aColor') as THREE.BufferAttribute; for (let i = 0; i < n; i++) { const q = color(i); a.setXYZ(i, q.r, q.g, q.b); } a.needsUpdate = true; };
+    const opaca = (c: Capa, o: number) => { c.opacidad = o; c.u['uOpacidad'].value = o; };
     const enBrazo = (b: number, t: number, ancho: number): [number, number, number] => {
       const r = 10.6 * (0.1 + 0.9 * t ** 0.85), a = (b * 2 * Math.PI) / 3 + 2.4 * t * Math.PI;
       return [Math.cos(a) * r + gauss() * ancho, gauss() * 0.3 * (1.2 - t), Math.sin(a) * r + gauss() * ancho];
@@ -523,43 +779,62 @@ export class Escena {
         pts.push({ xyz: [Math.cos(a) * r * R, y * R, Math.sin(a) * r * R], c: [(cr / 255) * k, (cg / 255) * k, (cb / 255) * k], tam: 9 + azar() ** 6 * 34, fase: azar() * 10 });
       }
       this.capa(pts, yield* texturaHalo(), { opacidad: 0.95, titilar: 0.8 });
+      // tres galaxias mas, lejisimos y tenues: se ven en las esquinas que la nuestra deja libres al abrir
+      const lejanas: [number, number, number, number, number, string][] = this.movil
+        ? [[-42.9, -55.6, -94.8, 30, 0, '#ffe0bd'], [-62.9, -98.9, -13.9, 22, 1, '#c9d6ff'], [-95.1, -64.4, -27, 17, 2, '#ffd9b8']]
+        : [[-29.3, -40.9, -106.7, 34, 0, '#ffe0bd'], [-97.4, -66.1, -8.6, 24, 1, '#c9d6ff'], [19.3, -82.6, -82, 19, 2, '#ffd9b8']];
+      this.capa(lejanas.map(([x, y, z, tam, loseta, c], i) => ({ xyz: [x, y, z] as [number, number, number], c: color(c).multiplyScalar(0.62), tam: tam * 11, fase: i * 1.31, loseta })), yield* texturaGalaxias(), { losetas: 4, max: this.movil ? 46 : 66, titilar: 0, nucleo: 0.6 });
     }
+    this.disco(false);
     yield;
     // 2. nubes grandes a lo largo de los brazos y resplandor del nucleo
     {
-      const pts: Punto[] = [];
-      const N = this.movil ? 70 : 170;
+      const pts: Punto[] = [], base: [number, number][] = [];
+      const N = this.movil ? 40 : 84;
+      const tono = (i: number, tonos: THREE.Color[], rampa: THREE.Color[]) => { const [t, k] = base[i]; return tonos[i % tonos.length].clone().lerp(enRampa(rampa, t), 0.35).lerp(nucleo, Math.max(0, 0.45 - t)).multiplyScalar(k); };
+      const tonos = enTonos(V);
       for (let i = 0; i < N; i++) {
         const b = i % 3, t = 0.06 + 0.94 * azar(), k = 0.5 + azar() * 0.7;
-        const c = brazos[b].clone().lerp(i % 7 === 0 ? color('#3f8fb8') : violeta, azar() * 0.6).lerp(nucleo, Math.max(0, 0.45 - t));
-        pts.push({ xyz: enBrazo(b, t, 0.7), c: c.multiplyScalar(k), tam: 230 + azar() * 260, fase: azar() * 10 });
+        base.push([t, k]);
+        pts.push({ xyz: enBrazo(b, t, 0.7), c: tono(i, tonos, rampa), tam: 230 + azar() * 260, fase: azar() * 10 });
       }
       yield;
-      this.capa(pts, yield* texturaNube(0.75), { opacidad: this.movil ? 0.21 : 0.17, max: this.movil ? 230 : 380, cerca: 6, titilar: 0.15, nucleo: 0 });
+      const nubes = this.capa(pts, yield* texturaNube(0.75), { opacidad: V.nubes * (this.movil ? 1.25 : 1), max: this.movil ? 230 : 380, cerca: 6, titilar: 0.15, nucleo: 0 });
       yield;
-      this.capa([{ xyz: [0, 0, 0], c: nucleo, tam: 900, fase: 0 }, { xyz: [0, 0, 0], c: color('#ffb27a'), tam: 420, fase: 0 }], yield* texturaNube(), { opacidad: 0.34, max: 640, cerca: 5, titilar: 0, nucleo: 0 });
+      const centro = this.capa([{ xyz: [0, 0, 0], c: nucleo, tam: 900, fase: 0 }, { xyz: [0, 0, 0], c: color('#ffb27a'), tam: 420, fase: 0 }], yield* texturaNube(), { opacidad: V.nucleo, max: 640, cerca: 5, titilar: 0, nucleo: 0 });
+      this.tintes.push((V) => {
+        const tonos = enTonos(V), rampa = V.rampa.map((h) => crudo(h));
+        repintar(nubes, N, (i) => tono(i, tonos, rampa));
+        opaca(nubes, V.nubes * (this.movil ? 1.25 : 1)); opaca(centro, V.nucleo);
+      });
     }
     yield;
     // 3. polvo de la galaxia (dis-013): tres brazos en espiral, los mismos que siguen los sectores
     {
-      const pts: Punto[] = [], N = this.movil ? 11000 : 26000;
+      const pts: Punto[] = [], N = this.movil ? 11000 : 26000, base = new Float32Array(N * 6);
+      const grano = (i: number, V: VersionGalaxia, rampa: THREE.Color[]) => { const j = i * 6; return enRampa(rampa, base[j]).lerp(this.tinta.setRGB(base[j + 2], base[j + 3], base[j + 4]), V.verdad * base[j + 5]).multiplyScalar(base[j + 1] * V.brillo); };
       for (let i = 0; i < N; i++) {
         if (i % 1500 === 0) yield;
-        let xyz: [number, number, number], c: THREE.Color, k: number;
+        let xyz: [number, number, number], u: number, k: number;
+        // muchas estrellas apenas visibles y muy pocas grandes, como en el cielo
+        const m = azar() ** -0.45 - 1, tam = Math.min(17, 3 + m * 2.1);
         if (i < N * 0.15) {
-          const r = Math.abs(gauss()) * 1.7, th = azar() * Math.PI * 2;
-          xyz = [Math.cos(th) * r, gauss() * 0.5 * (1 - r / 2.4), Math.sin(th) * r];
-          c = nucleo.clone(); k = 0.4 + azar() * 0.6;
+          const r = Math.abs(gauss()) * 1.9, th = azar() * Math.PI * 2;
+          xyz = [Math.cos(th) * r, gauss() * 0.55 * (1 - r / 2.6), Math.sin(th) * r];
+          u = azar() * 0.3; k = 0.1 + azar() * 0.2;
         } else {
-          const b = i % 3, t = azar() ** 0.78, fino = i % 5 < 3;
-          xyz = enBrazo(b, t, fino ? 0.26 + 0.3 * t : 0.8 + 1.1 * t);
-          c = brazos[b].clone().lerp(nucleo, Math.max(0, 0.55 - t)); k = (fino ? 0.72 : 0.24) + azar() * 0.6;
-          if (azar() < 0.05) { c.lerp(new THREE.Color(1, 1, 1), 0.6); k = 1; }
+          const b = i % 3, t = azar() ** 0.72 * 1.06, fino = i % 5 < 3;
+          xyz = enBrazo(b, t, fino ? (0.2 + 0.34 * t) * (0.6 + 0.8 * Math.abs(Math.sin(t * 9 + b * 2))) : 0.8 + 1.3 * t);
+          u = t; k = (fino ? 0.85 : 0.4) + azar() * 0.5;
         }
-        pts.push({ xyz, c: c.multiplyScalar(k), tam: (3.2 + azar() ** 2 * 8.5) * (this.movil ? 1.7 : 1), fase: azar() * 10 });
+        const [cr, cg, cb] = colorEstrella(tam > 7 ? (azar() < 0.4 ? 1.3 : -0.2) : 0.1 + azar() * 1.1);
+        base.set([u, k, cr / 255, cg / 255, cb / 255, 0.5 + azar() * 0.5], i * 6);
+        pts.push({ xyz, c: grano(i, V, rampa), tam: tam * (this.movil ? 1.7 : 1), fase: azar() * 10 });
       }
       yield;
-      this.capa(pts, yield* texturaHalo(), { cerca: 1.4, max: this.movil ? 13 : 10 });
+      this.relleno = this.capa(pts, yield* texturaHalo(), { cerca: 1.4, max: this.movil ? 15 : 13 });
+      this.disco(true);
+      this.tintes.push((V) => { const rampa = V.rampa.map((h) => crudo(h)), g = this.relleno.puntos.geometry.drawRange.count; repintar(this.relleno, Math.min(N, g), (i) => grano(i, V, rampa)); });
     }
     yield;
     // 4. constelaciones: arbol de expansion minima entre los poemas de cada autor
@@ -570,22 +845,28 @@ export class Escena {
       for (const lista of porAutor.values()) for (const [i, j] of arbolMinimo(lista.map((p) => p.xyz))) lp.push(...lista[i].xyz, ...lista[j].xyz);
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
-      this.scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: new THREE.Color(e.constelacion), transparent: true, opacity: 0.11, depthWrite: false, blending: THREE.AdditiveBlending })));
+      const m = new THREE.LineBasicMaterial({ color: crudo(e.constelacion), transparent: true, opacity: V.constelacion, depthWrite: false, blending: THREE.AdditiveBlending });
+      this.scene.add(new THREE.LineSegments(g, m));
+      this.tintes.push((V) => { m.opacity = V.constelacion; });
     }
     yield;
     // 5. nebulosa: una nube tenue por sector, del color de su idioma
     {
-      const pts: Punto[] = [], idioma: string[] = [];
+      const pts: Punto[] = [], idioma: string[] = [], base: [number, string][] = [];
+      const nube = (i: number, rampa: THREE.Color[]) => color(base[i][1]).lerp(enRampa(rampa, 0.9), base[i][0]);
       for (const a of this.datos.autores)
         for (let k = 0; k < (this.movil ? 1 : 2); k++) {
           idioma.push(a.idioma);
+          const xyz: [number, number, number] = [a.xyz[0] + (azar() - 0.5) * a.r, a.xyz[1] + (azar() - 0.5) * a.r * 0.4, a.xyz[2] + (azar() - 0.5) * a.r];
+          base.push([0.15 + azar() * 0.25, e.idioma[a.idioma]]);
           pts.push({
-            xyz: [a.xyz[0] + (azar() - 0.5) * a.r, a.xyz[1] + (azar() - 0.5) * a.r * 0.4, a.xyz[2] + (azar() - 0.5) * a.r],
-            c: color(e.idioma[a.idioma]).lerp(violeta, 0.25 + azar() * 0.4), tam: 90 + a.r * 260 + azar() * 60, fase: azar() * 10,
+            xyz, c: nube(base.length - 1, rampa), tam: 90 + a.r * 260 + azar() * 60, fase: azar() * 10,
           });
         }
       yield;
-      this.capaNube = { capa: this.capa(pts, yield* texturaNube(0.5), { opacidad: this.movil ? 0.2 : 0.14, max: 420, cerca: 2.2, titilar: 0.3, nucleo: 0 }), idioma };
+      this.capaNube = { capa: this.capa(pts, yield* texturaNube(0.5), { opacidad: V.idioma * (this.movil ? 1.4 : 1), max: 420, cerca: 2.2, titilar: 0.3, nucleo: 0 }), idioma };
+      const { capa } = this.capaNube;
+      this.tintes.push((V) => { const rampa = V.rampa.map((h) => crudo(h)); repintar(capa, base.length, (i) => nube(i, rampa)); opaca(capa, V.idioma * (this.movil ? 1.4 : 1)); });
     }
     yield;
     // 6. poemas: de lejos ya se distinguen por silueta, tamano y tono
@@ -593,7 +874,7 @@ export class Escena {
     yield;
     const puntos: Parameters<typeof this.capa>[0] = [];
     for (const p of this.datos.poemas) {
-      puntos.push({ xyz: p.xyz, c: color(e.idioma[p.l]).lerp(segundoColor(p), 0.28), tam: 11 + radioPlaneta(p.n) * 330, fase: semilla(p.id) * 10, loseta: LOSETA[familiaDe(p)] });
+      puntos.push({ xyz: p.xyz, c: color(e.idioma[p.l]).lerp(coloresDe(p)[0], 0.3), tam: 11 + radioPlaneta(p.n) * 330, fase: semilla(p.id) * 10, loseta: p.p?.length ? 1 : LOSETA[climaDe(p)[0]] });
       if (puntos.length % 60 === 0) yield;
     }
     this.capaPoemas = this.capa(puntos, siluetas, { losetas: 4, esfera: true, titilar: 0.55 });
@@ -601,8 +882,10 @@ export class Escena {
     // 7. autores: la estrella de cada sector
     this.capaAutores = this.capa(this.datos.autores.map((a) => {
       const [r, g, b] = colorEstrella(bvDeAutor(a.muerte));
-      return { xyz: a.xyz, c: [r / 255, g / 255, b / 255] as [number, number, number], tam: 40 * (0.7 + Math.sqrt(a.n / 30) * 0.45), fase: azar() * 10 };
-    }), yield* texturaDestello(), { max: 150, titilar: 0.5 });
+      // brilla segun cuantos poemas tiene; solo las mayores llevan destello. La fase los deja a todos con el mismo angulo
+      const n = Math.min(1, a.n / 30), claro = 0.72 + 0.28 * n;
+      return { xyz: a.xyz, c: [(r / 255) * claro, (g / 255) * claro, (b / 255) * claro] as [number, number, number], tam: (this.movil ? 60 : 53) + 76 * n ** 0.75, fase: (Math.floor(azar() * 17) + 0.5) / 1.7, loseta: a.n >= 20 ? 1 : 0 };
+    }), yield* texturaDestello(), { losetas: 4, max: 150, titilar: 0.5 });
   }
 
   // ------------------------------------------------------------ etiquetas
@@ -622,7 +905,7 @@ export class Escena {
       let e = this.reserva.get(k);
       if (!e) {
         const clases = `etiqueta ${l.clase}`, [ancho, alto] = this.medirTexto(l.texto, clases);
-        e = { el: null, texto: l.texto, clases, lang: l.lang, pos: new THREE.Vector3(...l.xyz), peso: l.peso, ancho, alto, radio: l.radio ?? 0, clase: l.clase.split(' ')[0], normal: l.normal, ultimo: '0', lado: -1, propia: 0 };
+        e = { el: null, texto: l.texto, clases, lang: l.lang, pos: new THREE.Vector3(...l.xyz), peso: l.peso, ancho, alto, radio: l.radio ?? 0, clase: l.clase.split(' ')[0], normal: l.normal, ultimo: '0', x: 0, y: 0, dx: 0, dy: 0, lado: -1, propia: 0 };
         this.reserva.set(k, e);
       }
       e.peso = l.peso;
@@ -685,6 +968,25 @@ export class Escena {
     this.pedirCuadro();
   };
 
+  /** Cada letra y grosor de las hojas, en ratos libres: la primera vez que se usa una, acomodar el texto tarda el doble y el nombre brinca. */
+  private calentarLetras() {
+    const c = getComputedStyle(this.capaEtiquetas), [t, u, m] = ['--letra-texto', '--letra-ui', '--letra-mono'].map((v) => c.getPropertyValue(v));
+    const cola = [`500 38px ${t}`, `400 17px ${t}`, `italic 400 17px ${t}`, `italic 500 20px ${t}`, `400 15px ${u}`, `500 13px ${u}`, `italic 400 13px ${u}`, `500 11px ${m}`, `400 11px ${m}`], cirilicas = [`400 17px ${t}`, `400 13px ${u}`];
+    // por trozos: el abecedario de un golpe detiene la pagina el doble que sus partes
+    const trozos = ['abcdefghijklm', 'nopqrstuvwxyz', 'ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789 .,;:¿?¡!', 'ñáéíóúüçãõàèêöäß', '·–«»’'];
+    const calentar = (f: string, k = 0) => this.ocio(() => {
+      if (this.muerta) return;
+      this.regla.font = f; this.regla.measureText(trozos[k]);
+      if (k + 1 < trozos.length) calentar(f, k + 1); else this.ocio(seguir, 600);
+    }, 600);
+    const seguir = () => {
+      const ruso = !cola.length, f = cola.shift() ?? cirilicas.shift();
+      if (!f || this.muerta) return;
+      document.fonts.load(f, ruso ? 'Я' : 'a').then(() => calentar(f), () => undefined);
+    };
+    this.ocio(seguir, 600);
+  }
+
   /** Mide todos los titulos en ratos libres: la primera vez que se mide ruso o chino el sistema busca la letra y tarda. */
   private medirDeAntemano() {
     const lista = [...this.datos.autores.map((a) => [this.rotulos.letrero(a), 'etiqueta de-autor']), ...this.datos.poemas.map((p) => [recortar(this.rotulos.titulo(p)), 'etiqueta de-planeta'])];
@@ -704,10 +1006,13 @@ export class Escena {
    * vista tiene ventaja y conserva su lado, asi no parpadean con la deriva.
    */
   private moverEtiquetas() {
+    // decidir quien cabe cuesta (cientos de nombres contra cientos de estrellas): uno de cada tres cuadros; en los otros dos, los que ya estan siguen a su estrella
+    if (!this.sinMovimiento && this.colocadas === this.etiquetas && this.vueltasNombres++ % 3) return this.seguirEtiquetas();
+    this.colocadas = this.etiquetas; this.vueltasNombres = 1;
     const galaxia = this.dist > 8, planeta = !!this.planetaAbierto;
-    const max = this.ancho < 700 ? (galaxia ? 8 : 10) : galaxia ? 15 : 12;
+    const sector = !!this.sectorFijo && !planeta && !galaxia, max = sector ? 24 : this.ancho < 700 ? (galaxia ? 8 : 10) : galaxia ? 15 : 12;
     // con la galaxia entera los nombres se reparten; de cerca basta que no se toquen
-    const [ax, ay] = galaxia ? (this.ancho < 700 ? [14, 26] : [44, 34]) : [10, 8];
+    const [ax, ay] = galaxia ? (this.ancho < 700 ? [14, 26] : [44, 34]) : sector ? [4, 3] : [10, 8];
     const ojo = this.camara.position, foco = this.alto / 2 / Math.tan(THREE.MathUtils.degToRad(this.camara.fov / 2));
     // despues del cuadro la pagina ya esta acomodada y leer medidas no cuesta
     if (this.vueltasZonas++ % 30 === 0) { if (this.zonas.length) setTimeout(() => this.medirZonas()); else this.medirZonas(); }
@@ -739,25 +1044,30 @@ export class Escena {
     const astros = galaxia ? vistas.filter((v) => v.e.clase.startsWith('de-autor') && v.z < 1) : [], borde = this.ancho < 700 ? 12 : 16;
     let n = 0, deCiudad = 0;
     for (const v of vistas) {
-      const e = v.e, detras = !!e.normal && v3.copy(ojo).sub(e.pos).dot(e.normal) < 0.45 * v3.length();
+      const e = v.e, detras = !!e.normal && v3.copy(ojo).sub(e.pos).dot(e.normal) < 0.55 * v3.length();
       let sirve = !detras && v.z < 1 && v.x > 4 && v.y > 4 && v.x < this.ancho - 4 && v.y < this.alto - 4 && (n < max || e.peso >= 1000);
       // un planeta que apenas mide unos pixeles aun no lleva nombre; en un planeta abierto, los vecinos se callan
-      if (sirve && e.clase.startsWith('de-planeta') && (v.r < 3.2 || (planeta && v.r < 14))) sirve = false;
+      if (sirve && e.clase.startsWith('de-planeta') && (v.r < (sector ? 1.5 : 3.2) || (planeta && v.r < 14))) sirve = false;
       if (sirve && e.clase === 'de-autor' && planeta && e.peso < 400) sirve = false;
       if (sirve && e.clase.startsWith('de-ciudad') && deCiudad >= (this.ancho < 700 ? 3 : 5)) sirve = false;
       let caja: Caja | null = null, lado = -1;
       if (sirve) {
         const w = e.ancho, h = e.alto, g = v.r + (e.clase.startsWith('de-ciudad') ? 3 : e.radio ? 7 : 11);
         const lugares: Caja[] = [[v.x + g, v.y - h / 2, w, h], [v.x - g - w, v.y - h / 2, w, h], [v.x - w / 2, v.y + g, w, h], [v.x - w / 2, v.y - g - h, w, h]];
+        // en el sector abierto cada poema lleva su nombre: si no cabe al lado, va en diagonal
+        if (sector && e.radio) for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const q = g * 0.7; lugares.push([dx > 0 ? v.x + q : v.x - q - w, dy > 0 ? v.y + q : v.y - q - h, w, h]); }
+        // o recorrido a lo largo, siempre tocando su planeta
+        if (sector && e.radio) for (const [f, dy] of [[0.2, 1], [0.8, 1], [0.2, -1], [0.8, -1]]) lugares.push([v.x - w * f, dy > 0 ? v.y + g : v.y - g - h, w, h]);
         // el planeta abierto lleva su nombre arriba, como titulo
         const orden = e.clase === 'de-poema' && e.radio ? [3, 2, 0, 1] : e.clase.endsWith('con-anillos') ? [2, 3, 0, 1] : [0, 1, 2, 3];
-        if (e.lado > 0) orden.unshift(e.lado);
+        for (let k = 4; k < lugares.length; k++) orden.push(k);
+        if (e.lado > 0 && e.lado < lugares.length) orden.unshift(e.lado);
         for (const k of orden) {
           const c = lugares[k], holgada: Caja = [c[0] - ax, c[1] - ay, c[2] + ax * 2, c[3] + ay * 2];
           if (c[0] < borde || c[1] < borde || c[0] + w > this.ancho - borde || c[1] + h > this.alto - borde || ocupado.some((o) => chocan(holgada, o))) continue;
           // no se escribe encima de otro planeta (las ciudades si van sobre el suyo)
           if (!e.clase.startsWith('de-ciudad') && discos.some((q) => { if (Math.abs(q.x - v.x) + Math.abs(q.y - v.y) < 1.5) return false; // su propio mundo
-            const dx = Math.max(c[0] - q.x, 0, q.x - c[0] - w), dy = Math.max(c[1] - q.y, 0, q.y - c[1] - h); return dx * dx + dy * dy < (q.r * 0.96 + (e.clase.startsWith('de-planeta') ? 13 : 0)) ** 2; })) continue; // y un titulo no queda a la misma distancia de dos
+            const dx = Math.max(c[0] - q.x, 0, q.x - c[0] - w), dy = Math.max(c[1] - q.y, 0, q.y - c[1] - h); return dx * dx + dy * dy < (q.r * 0.96 + (e.clase.startsWith('de-planeta') ? 13 : 7)) ** 2; })) continue; // y un titulo no queda a la misma distancia de dos
           if (e.peso < 100 && astros.some((q) => q !== v && q.x > c[0] - 5 && q.x < c[0] + w + 5 && q.y > c[1] - 4 && q.y < c[1] + h + 4)) continue;
           caja = c; lado = k;
           break;
@@ -770,9 +1080,12 @@ export class Escena {
         ocupado.push(caja);
         // lo lejano se atenua un poco: profundidad sin perder contraste
         const op = e.peso >= 1000 || e.clase !== 'de-autor' ? 1 : galaxia ? 0.95 : Math.max(0.72, Math.min(1, 1.25 - v.d * 0.07));
-        estilo = `translate(${caja[0].toFixed(1)}px, ${caja[1].toFixed(1)}px)|${op.toFixed(2)}`;
+        // en la deriva un nombre avanza decimas de pixel: escribirlas en cada cuadro obliga a recalcular la pagina y no se notan
+        if (e.ultimo === '0' || Math.abs(caja[0] - e.x) + Math.abs(caja[1] - e.y) >= 0.5) { e.x = caja[0]; e.y = caja[1]; }
+        estilo = `translate(${e.x.toFixed(1)}px, ${e.y.toFixed(1)}px)|${op.toFixed(2)}`;
       }
       e.lado = lado;
+      if (caja) { e.dx = caja[0] - v.x; e.dy = caja[1] - v.y; }
       // solo se toca el DOM si cambio algo
       if (estilo !== e.ultimo) {
         const entraba = e.ultimo === '0';
@@ -780,6 +1093,27 @@ export class Escena {
         const [tr, op] = estilo.split('|');
         if (op) { const el = e.el ?? this.crearNombre(e); if (entraba) el.classList.remove('sale'); el.style.transform = tr; el.style.opacity = op; } else if (e.el) { e.el.classList.add('sale'); e.el.style.opacity = '0'; }
       }
+    }
+  }
+
+  private colocadas: unknown = null;
+  private vueltasNombres = 0;
+  private seguirEtiquetas() {
+    const van: [Etiqueta, number, number][] = [];
+    let salto = 0;
+    for (const e of this.etiquetas) {
+      if (e.ultimo === '0' || !e.el) continue;
+      this.tmp.copy(e.pos).project(this.camara);
+      const x = (this.tmp.x * 0.5 + 0.5) * this.ancho + e.dx, y = (-this.tmp.y * 0.5 + 0.5) * this.alto + e.dy;
+      salto = Math.max(salto, Math.abs(x - e.x) + Math.abs(y - e.y));
+      van.push([e, x, y]);
+    }
+    if (salto < 0.5) return;
+    // todos en el mismo cuadro: recalcular uno cuesta casi lo que recalcularlos
+    for (const [e, x, y] of van) {
+      e.x = x; e.y = y;
+      const tr = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      e.ultimo = `${tr}|${e.ultimo.split('|')[1]}`; e.el!.style.transform = tr;
     }
   }
 
@@ -810,11 +1144,18 @@ export class Escena {
     this.sectoresActivos = clave;
     const poemas = this.datos.poemas.filter((p) => ids.has(p.a));
     this.planetas.mostrar(poemas, this.ahora(), this.sinMovimiento);
-    this.sincronizarPuntos();
+    // en los cuadros siguientes: los puntos y los nombres
+    this.porSeguir = [() => this.sincronizarPuntos(), () => this.nombrarCerca(poemas)];
+    if (this.sinMovimiento) while (this.porSeguir.length) this.porSeguir.shift()!();
+  }
+
+  private porSeguir: (() => void)[] = [];
+  private nombrarCerca(poemas: Poema[]) {
     // nombres de los planetas de esos sectores (y de las ciudades del planeta abierto)
     this.etiquetasCerca = [
       // con un sector abierto solo se nombran sus planetas: los de otro autor se confundian con ellos
-      ...poemas.filter((p) => p.id !== this.planetaAbierto?.id && (!this.sectorFijo || p.a === this.sectorFijo)).map((p) => ({ texto: recortar(this.rotulos.titulo(p)), clase: p.p?.length ? 'de-planeta con-anillos' : 'de-planeta', xyz: p.xyz, radio: radioPlaneta(p.n), peso: 300 + Math.min(p.n, 400) / 10 + (p.a === this.sectorFijo ? 60 : 0), lang: this.rotulos.langTitulo(p) })),
+      // y mientras los planetas no se puedan dibujar, nadie los nombra: los letreros flotarian sobre orbitas vacias
+      ...poemas.filter((p) => this.planetasListos && p.id !== this.planetaAbierto?.id && (!this.sectorFijo || p.a === this.sectorFijo)).map((p) => ({ texto: recortar(this.rotulos.titulo(p), this.ancho < 700 ? 20 : undefined), clase: p.p?.length ? 'de-planeta con-anillos' : 'de-planeta', xyz: p.xyz, radio: radioPlaneta(p.n) * (p.p?.length ? 1 : 1.35), peso: 300 + Math.min(p.n, 400) / 10 + (p.a === this.sectorFijo ? 60 : 0) + (p.id === this.recomendado ? 800 : 0), lang: this.rotulos.langTitulo(p) })),
       ...(this.planetasListos ? this.etiquetasCiudad() : []), // sin planeta a la vista, sus ciudades flotarian
     ];
     this.rehacerEtiquetas();
@@ -840,11 +1181,22 @@ export class Escena {
   }
 
   private porRearmar = false;
+  private espera = 0;
   /** Pide cambiar los planetas a la vista: se hace una sola vez, en el cuadro siguiente, aunque se pida varias. */
   private rearmar() {
     this.sectoresActivos = '?';
+    // en un celular los planetas esperan unos cuadros a que la hoja termine de armarse: la camara apenas arranca
+    if (!this.porRearmar) this.espera = this.movil && this.raf && !this.sinMovimiento ? 4 : 0;
     this.porRearmar = true;
     this.pedirCuadro();
+  }
+
+  /** El poema con que conviene empezar a leer a este autor: su nombre es el primero en tomar lugar. */
+  private recomendado: string | null = null;
+  recomendar(id: string | null) {
+    if (id === this.recomendado) return;
+    this.recomendado = id;
+    if (id) this.rearmar();
   }
 
   /** Sector elegido (autor abierto): se queda con sus planetas aunque la camara se aleje. */
@@ -855,10 +1207,10 @@ export class Escena {
   }
 
   /** Abre un planeta: aparecen sus ciudades (una por parte, o por estrofa en los poemas cortos). */
-  abrirPlaneta(p: Poema | null, partes: { nombre: string; lang?: string; versos: number; tipo: TipoCiudad }[] = []): Ciudad[] {
+  abrirPlaneta(p: Poema | null, partes: { nombre: string; lang?: string; versos: number; tipo: TipoCiudad }[] = [], frente = 0): Ciudad[] {
     if (p !== this.planetaAbierto) this.vaiven = 0;
     this.planetaAbierto = p;
-    if (p) this.planetas.abrir(p, partes, this.sinMovimiento ? -10 : this.ahora());
+    if (p) this.planetas.abrir(p, partes, this.sinMovimiento ? -10 : this.ahora(), frente);
     else this.planetas.cerrar();
     this.rearmar();
     return this.planetas.ciudades;
@@ -895,7 +1247,7 @@ export class Escena {
     if (!this.escenaPaso) {
       const mat = new THREE.ShaderMaterial({
         vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: PASO_F, transparent: true, depthTest: false, depthWrite: false,
-        uniforms: { uTex: { value: null }, uK: { value: 0 }, uAspecto: { value: 1 }, uCentro: { value: new THREE.Vector2(0.5, 0.5) }, uNiebla: { value: crudo('#2a2150') } },
+        uniforms: { uTex: { value: null }, uK: { value: 0 }, uAspecto: { value: 1 }, uCentro: { value: new THREE.Vector2(0.5, 0.5) }, uNiebla: { value: crudo('#2a2150') }, uNube: { value: 0 }, uViento: { value: 0 } },
       });
       const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), scene = new THREE.Scene();
       q.frustumCulled = false;
@@ -922,6 +1274,7 @@ export class Escena {
     this.alistarCiudad();
     if (!this.dentro) {
       this.dentro = true;
+      this.uEntra.value = 1; // con un enlace directo a la ciudad no hay entrada que ver
       this.paso.meta = 1;
       this.entradaCiudad = performance.now();
       if (this.paso.k === 0) c.vaciar();
@@ -937,7 +1290,11 @@ export class Escena {
       }
     }
     const p = this.planetaAbierto;
-    if (p) c.situar(NEBULOSA.idioma[p.l], segundoColor(p), this.planetas.ciudades[indice]?.tipo ?? 'caserío', p.l === 'zh' ? 'zh' : this.datos.autores.find((a) => a.id === p.a)?.pais === 'México' ? 'mx' : 'eu');
+    if (p) {
+      const a = this.datos.autores.find((x) => x.id === p.a)!, ciu = this.planetas.ciudades[indice];
+      c.situar({ color: NEBULOSA.idioma[p.l], segundo: coloresDe(p)[1], tipo: ciu?.tipo ?? 'caserío', versos: ciu?.versos ?? 8, cultura: culturaDe(p, a), epoca: epocaDe(a), clima: climaDe(p)[0], toma: Math.floor(semilla(p.id) * 5) + indice });
+    }
+    this.host.dataset['lugar'] = c.donde;
     c.mostrar(verso, idioma);
     this.correr();
   }
@@ -984,7 +1341,7 @@ export class Escena {
     const curva = new THREE.CatmullRomCurve3(via, false, 'centripetal');
     const linea = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(curva.getSpacedPoints(360)),
-      new THREE.LineBasicMaterial({ color: new THREE.Color(NEBULOSA.camino), transparent: true, opacity: 0.42, depthWrite: false, depthTest: false }),
+      new THREE.LineBasicMaterial({ color: crudo(NEBULOSA.camino), transparent: true, opacity: 0.42, depthWrite: false, depthTest: false }),
     );
     linea.frustumCulled = false;
     this.scene.add(linea);
@@ -1002,7 +1359,7 @@ export class Escena {
     const pts = ids.map((id) => this.posPoema.get(id)!).filter(Boolean);
     if (pts.length < 2) return;
     const e = new THREE.Sphere().setFromPoints(pts);
-    this.viajar(e.center, Math.min(this.movil ? LEJOS.movil : LEJOS.escritorio, Math.max(2.2, e.radius * (this.movil ? 4.4 : 3))), 0.85, this.yaw);
+    this.viajar(e.center, Math.min(this.lejos(), Math.max(2.2, e.radius * (this.movil ? 4.4 : 3))), 0.85, this.yaw);
   }
 
   private moverCamino(t: number) {
@@ -1083,9 +1440,9 @@ export class Escena {
   /** Mirada mas cercana a la pedida desde la que ningun otro planeta tapa al que se abre. */
   private despejar(p: Poema, d: number, v: { yaw: number; pitch: number }): { yaw: number; pitch: number } {
     const c = this.posPoema.get(p.id)!, R = radioPlaneta(p.n), ojo = new THREE.Vector3(), hacia = new THREE.Vector3(), otro = new THREE.Vector3();
-    const cerca = this.datos.poemas.filter((q) => q.id !== p.id && this.posPoema.get(q.id)!.distanceTo(c) < d * 1.2);
+    const cerca = this.datos.poemas.filter((q) => q.id !== p.id && this.posPoema.get(q.id)!.distanceTo(c) < d * 3);
     let mejor = v, menos = Infinity;
-    for (const [giro, sube] of [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.3], [0, -0.3], [0.5, 0], [-0.5, 0], [0.4, 0.3], [-0.4, 0.3], [0.8, 0], [-0.8, 0], [0, 0.6], [0.8, 0.4], [-0.8, 0.4], [1.2, 0], [-1.2, 0]]) {
+    for (const [giro, sube] of [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.3], [0, -0.3], [0.5, 0], [-0.5, 0], [0.4, 0.3], [-0.4, 0.3], [0.8, 0], [-0.8, 0], [0, 0.6], [0.8, 0.4], [-0.8, 0.4], [1.2, 0], [-1.2, 0], [1.2, 0.5], [-1.2, 0.5], [0, 0.85], [0.4, -0.6], [-0.4, -0.6]]) {
       const yaw = v.yaw + giro, pitch = Math.max(-1.2, Math.min(1.2, v.pitch + sube));
       let tapa = 0;
       for (const mece of [0, VAIVEN, -VAIVEN]) {
@@ -1093,10 +1450,10 @@ export class Escena {
         hacia.copy(c).sub(ojo).normalize();
         for (const q of cerca) {
           otro.copy(this.posPoema.get(q.id)!).sub(ojo);
-          if (otro.dot(hacia) > d) continue; // detras no estorba
+          const peso = otro.dot(hacia) > d ? 0.3 : 1; // el de atras no tapa, pero encimado se confunde
           const r = radioPlaneta(q.n) * (q.p?.length ? 1.6 : 1.1);
-          const falta = Math.asin(Math.min(1, R / d)) + Math.asin(Math.min(1, r / otro.length())) - otro.angleTo(hacia);
-          if (falta > 0) tapa += falta;
+          const falta = Math.asin(Math.min(1, R / d)) + 0.03 + Math.asin(Math.min(1, r / otro.length())) - otro.angleTo(hacia);
+          if (falta > 0) tapa += falta * peso;
         }
       }
       if (tapa < menos - 0.01) { menos = tapa; mejor = { yaw, pitch }; }
@@ -1106,7 +1463,7 @@ export class Escena {
   }
 
   enfocar(xyz: [number, number, number] | null, dist?: number) {
-    if (!xyz) return this.viajar(new THREE.Vector3(), this.movil ? LEJOS.movil : LEJOS.escritorio, PITCH_GALAXIA, this.yaw);
+    if (!xyz) return this.viajar(new THREE.Vector3(), this.lejos(), PITCH_GALAXIA, this.yaw);
     const v = this.vistaSector(xyz);
     this.viajar(new THREE.Vector3(...xyz), dist ?? Math.min(this.dist, this.movil ? 3.1 : 2.25), v.pitch, v.yaw);
   }
@@ -1136,6 +1493,7 @@ export class Escena {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     for (const f of this.limpieza) f();
+    clearTimeout(this.reposo);
     this.ciudad?.destruir();
     this.planetas.destruir();
     this.lienzoCiudad?.dispose();
@@ -1192,7 +1550,7 @@ export class Escena {
         }
         return;
       }
-      const dx = e.clientX - antes[0], dy = e.clientY - antes[1];
+      const gx = e.clientX - antes[0], gy = e.clientY - antes[1], la = this.ladeo(), dx = gx * Math.cos(la) - gy * Math.sin(la), dy = gx * Math.sin(la) + gy * Math.cos(la);
       recorrido += Math.abs(dx) + Math.abs(dy);
       this.quietoHasta = performance.now() + 4000;
       toques.set(e.pointerId, [e.clientX, e.clientY]);
@@ -1276,8 +1634,8 @@ export class Escena {
 
   private get etiquetaGalaxia() {
     return this.rotulos.tr(
-      'Cien años luz, galaxia de poemas: cada autor es un sector y cada poema un planeta. Flechas para girar, más y menos para acercar y alejar, Entrar para abrir lo que está al centro, cero para ver toda la galaxia. También puedes usar la búsqueda.',
-      'Cien años luz, a galaxy of poems: each author is a sector and each poem a planet. Arrows to turn, plus and minus to zoom, Enter to open what is at the centre, zero to see the whole galaxy. You can also use the search box.');
+      'Calíope, galaxia de poemas: cada autor es un sector y cada poema un planeta. Flechas para girar, más y menos para acercar y alejar, Entrar para abrir lo que está al centro, cero para ver toda la galaxia. También puedes usar la búsqueda.',
+      'Calíope, a galaxy of poems: each author is a sector and each poem a planet. Arrows to turn, plus and minus to zoom, Enter to open what is at the centre, zero to see the whole galaxy. You can also use the search box.');
   }
   private get etiquetaCiudad() {
     return this.rotulos.tr('Ciudad que forma el verso con edificios y gente. El verso está escrito debajo.', 'City that spells the line with buildings and people. The line is written below.');
@@ -1367,22 +1725,56 @@ export class Escena {
   }
 
   // ------------------------------------------------------------ bucle (iro-002)
+  /** En una pantalla angosta la galaxia entera se ve ladeada: asi cabe a lo alto. Al acercarse se endereza. */
+  private ladeo() {
+    return this.ancho / this.alto < 0.8 ? -1.32 * THREE.MathUtils.smoothstep(this.dist, 8, 28) : 0;
+  }
+
+  private escala = 3.4;
   private escalar(c: Capa) {
     c.u['uPx'].value = this.px;
-    c.u['uEscala'].value = Math.max(0.94, Math.min(this.alto, this.ancho * 1.1) / 900) * 3.4;
+    c.u['uEscala'].value = this.escala = Math.max(this.alto <= 500 ? 0.5 : 0.94, // en un celular acostado la galaxia es chica: con luces del tamano de siempre se quemaba
+      Math.min(this.alto, this.ancho * 1.1) / 900) * 3.4;
+  }
+
+  // ------------------------------------------------------------ calidad
+  /** Sube o baja sola segun lo que tarda cada cuadro en este aparato (calidad.ts). */
+  private readonly calidad = new Calidad();
+  private vueltaNombres = 0;
+  private aplicarCalidad() {
+    const n = this.calidad.nivel;
+    this.host.dataset['calidad'] = String(n);
+    // lo primero que se quita es lo que mas pinta y menos dice: nubes difusas, polvo que flota, estrellas de relleno
+    for (const c of this.capas) { c.u['uMax'].value = c.max * (c.difusa && n > 0 ? 0.75 : 1); c.puntos.layers.set(n >= 2 && c.max >= 200 ? 2 : 0); }
+    const r = this.relleno?.puntos.geometry;
+    r?.setDrawRange(0, n >= 3 ? Math.floor(r.getAttribute('position').count * 0.45) : Infinity);
+    this.medir();
+  }
+
+  /** En el aparato mas lento cada cuadro se pinta chico; cuando ya nada se mueve, se repite una vez con toda la nitidez. */
+  private reposo = 0;
+  private reposar(nitido: boolean) {
+    const px = Math.min(devicePixelRatio || 1, 1.5) * (nitido ? 1 : ESCALA_PX[QUIETO]);
+    if (px !== this.px) { this.px = px; this.renderer.setPixelRatio(px); for (const c of this.capas) this.escalar(c); }
+    clearTimeout(this.reposo);
+    if (!nitido) this.reposo = window.setTimeout(() => { if (!this.muerta && !this.raf && !this.pendiente && !this.enMovimiento) this.dibujar(performance.now(), 16, true); }, 450);
   }
 
   private medir() {
     const r = this.host.getBoundingClientRect();
+    const antes = this.lejosDe;
     this.ancho = Math.max(1, Math.round(r.width));
     this.alto = Math.max(1, Math.round(r.height));
-    this.px = Math.min(devicePixelRatio || 1, 1.5);
+    this.px = Math.min(devicePixelRatio || 1, 1.5) * ESCALA_PX[this.calidad.nivel];
     if (this.renderer.getPixelRatio() !== this.px) this.renderer.setPixelRatio(this.px);
     this.renderer.setSize(this.ancho, this.alto, false);
     this.vista();
     for (const c of this.capas) this.escalar(c);
     this.ciudad?.medir(this.ancho, this.alto, this.desplazarMeta);
     this.vueltasZonas = 0;
+    // al girar el celular, quien veia la galaxia entera la sigue viendo entera
+    this.lejosDe = this.lejos();
+    if (this.empezada && !this.viaje && Math.abs(this.meta.dist / antes - 1) < 0.03) this.meta.dist = this.lejosDe;
     this.pedirCuadro();
   }
 
@@ -1413,7 +1805,7 @@ export class Escena {
 
   private pendiente = false;
   pedirCuadro() {
-    if (this.raf || this.pendiente) return;
+    if (this.raf || this.pendiente || !this.empezada) return; // un cuadro a medio crear esperaria a todos los sombreadores
     this.pendiente = true;
     requestAnimationFrame((t) => { this.pendiente = false; if (!this.raf) this.dibujar(t, 16); });
   }
@@ -1421,6 +1813,7 @@ export class Escena {
   private ultimo = 0;
   private cuadro(t: number) {
     this.raf = 0;
+    if (this.ultimo && this.calidad.cuadro(t, t - this.ultimo)) this.aplicarCalidad();
     const dt = this.ultimo ? Math.min(64, t - this.ultimo) : 16, quieto = this.sinMovimiento;
     this.ultimo = t;
     if (!quieto && t > this.quietoHasta && !this.dentro) {
@@ -1428,6 +1821,8 @@ export class Escena {
       if (this.planetaAbierto) { this.vaiven += dt * 0.00024; this.yaw += dt * 0.00024 * VAIVEN * Math.cos(this.vaiven); } else this.yaw += dt * 0.000035;
     }
     if (this.viaje) {
+      // si la ciudad aun no esta lista, la bajada se hace lenta a media altura en vez de esperar pegada al suelo
+      if (this.dentro && this.paso.k === 0 && !this.ciudadLista) this.viaje.t0 += dt * Math.max(0, Math.min(0.985, ((performance.now() - this.viaje.t0) / this.viaje.dur - 0.28) / 0.22));
       const v = this.viaje, k = Math.min(1, (performance.now() - v.t0) / v.dur), s = suave(k), [u, d] = v.ruta.en(s);
       this.centro.lerpVectors(v.c0, v.c1, u);
       this.dist = d;
@@ -1448,7 +1843,8 @@ export class Escena {
     }
     const [x, y] = this.desplazarMeta, k = quieto ? 1 : 1 - Math.exp(-dt / 170);
     if (Math.abs(x - this.desplazar[0]) + Math.abs(y - this.desplazar[1]) > 0.0005) { this.desplazar = [this.desplazar[0] + (x - this.desplazar[0]) * k, this.desplazar[1] + (y - this.desplazar[1]) * k]; this.vista(); }
-    const ps = this.paso;
+    const ps = this.paso, cubre = this.dentro && !this.ciudadLista && !quieto && performance.now() - this.entradaCiudad > 450;
+    this.nube = Math.max(0, Math.min(1, this.nube + (cubre ? dt / 1300 : -dt / (this.dentro ? 1000 : 500))));
     if (ps.k !== ps.meta) {
       // se abre cuando la camara ya va bajando; al salir se cierra enseguida
       const espera = ps.meta ? Math.max(0, 420 - (performance.now() - this.entradaCiudad)) : 0;
@@ -1467,8 +1863,9 @@ export class Escena {
   private vistasRevisadas = 0;
   private empezada = false;
   private porAparecer: Capa[] = [];
-  private dibujar(t: number, dt: number) {
+  private dibujar(t: number, dt: number, nitido = false) {
     this.primera = false;
+    if (this.calidad.nivel === QUIETO) this.reposar(nitido);
     const nueva = this.porAparecer.shift();
     if (nueva) { nueva.puntos.visible = true; requestAnimationFrame(() => this.pedirCuadro()); }
     const r = this.renderer, mov = !this.sinMovimiento, k = this.paso.k;
@@ -1480,14 +1877,34 @@ export class Escena {
     const ahora = this.ahora(), tiempo = mov ? ahora : 2.0;
     const calma = 0.3 + 0.7 * THREE.MathUtils.smoothstep(this.dist, 1.5, 13);
     for (const c of this.capas) { if (c.difusa) c.u['uOpacidad'].value = c.opacidad * calma; c.u['uTime'].value = tiempo; c.u['uReloj'].value = ahora; if (!mov) c.u['uTw'].value = 0; }
+    // de lejos cada autor es una estrella y sus poemas apenas chispas; al acercarse crecen hasta ser mundos
+    const chispa = THREE.MathUtils.smoothstep(this.dist, 5, 14);
+    this.capaPoemas.u['uEscala'].value = this.escala * (1 - (this.movil ? 0.66 : 0.56) * chispa);
+    this.capaPoemas.u['uOpacidad'].value = 1 - (this.movil ? 0.45 : 0.35) * chispa;
+    if (this.entraEn >= 0 && this.uEntra.value < 1) {
+      if (!this.entraEn) this.entraEn = ahora;
+      this.uEntra.value = mov ? Math.min(1, (ahora - this.entraEn) / 2.1) : 1;
+      this.pedirCuadro();
+    }
+    this.pasoVestir(ahora, mov);
+    this.pasoExplorar(ahora, mov);
+    if (this.discoEn && !this.cambio) {
+      const k = mov ? Math.min(1, (ahora - this.discoEn) / 1.8) : 1;
+      for (const x of this.discos) (x.material as THREE.ShaderMaterial).uniforms['uK'].value = k;
+      if (k < 1) this.pedirCuadro();
+    }
     this.planetas.paso(ahora, !mov, tiempo);
     this.moverCamino(mov ? ahora * 1000 : 6000);
     this.camara.position.set(Math.cos(this.pitch) * Math.sin(this.yaw) * this.dist, Math.sin(this.pitch) * this.dist, Math.cos(this.pitch) * Math.cos(this.yaw) * this.dist).add(this.centro);
     this.camara.lookAt(this.centro);
+    this.camara.rotateZ(this.ladeo());
     this.camara.updateMatrixWorld();
     const vista = `${this.centro.x.toFixed(2)},${this.centro.y.toFixed(2)},${this.centro.z.toFixed(2)},${this.dist.toFixed(2)},${this.yaw.toFixed(1)}`;
     // durante un viaje basta revisar cada seis cuadros que sectores estan cerca
-    if (this.porRearmar) { this.porRearmar = false; this.revisarSectores(); }
+    const sigue = this.porSeguir.shift();
+    if (sigue) { sigue(); this.pedirCuadro(); }
+    if (this.porRearmar && this.espera-- > 0) this.pedirCuadro();
+    else if (this.porRearmar) { this.porRearmar = false; this.revisarSectores(); }
     else if (vista !== this.ultimaVista && (!this.viaje || this.vistasRevisadas++ % 6 === 0)) { this.ultimaVista = vista; if (!this.dentro) this.revisarSectores(); }
     // pasada 1: lo lejano (puntos, polvo, lineas); pasada 2: planetas y ciudades con su propio recorte
     r.clear();
@@ -1495,8 +1912,11 @@ export class Escena {
     this.camara.far = 260;
     this.camara.updateProjectionMatrix();
     this.camara.layers.set(0);
+    // se crea cuando ya hay planetas: en el arranque no hace falta
+    if (this.planetasListos && this.calidad.nivel < 3) this.vida?.paso(ahora, !mov, this.camara, this.dist, this.px, this.solAbierto());
     r.render(this.scene, this.camara);
     if (this.planetas.hay && !this.planetasListos) this.alistarPlanetas();
+    else if (this.planetas.faltan.length) this.alistarMundos(this.planetas.faltan);
     if (this.planetas.hay && this.planetasListos) {
       r.clearDepth();
       this.camara.near = Math.max(0.0004, this.dist * 0.01);
@@ -1514,12 +1934,120 @@ export class Escena {
       this.ciudad.dibujar(r, t, dt, 1 - s);
       r.setRenderTarget(null);
       e.mat.uniforms['uTex'].value = rt.texture;
-      e.mat.uniforms['uK'].value = k;
-      e.mat.uniforms['uAspecto'].value = this.ancho / this.alto;
-      (e.mat.uniforms['uCentro'].value as THREE.Vector2).set(0.5 + this.desplazar[0], 0.5 - this.desplazar[1]);
-      r.render(e.scene, e.camara);
+      this.pasar(e, k, t);
     }
-    if (this.dentro) this.ocultarEtiquetas(); else this.moverEtiquetas();
+    else if (this.nube > 0 && this.nubesListas) this.pasar(this.prepararPaso().e, 0, t);
+    if (this.dentro || this.uEntra.value < 0.72) this.ocultarEtiquetas(); else if (this.calidad.nivel < 2 || !this.viaje || this.vueltaNombres++ % 2) this.moverEtiquetas(); // al entrar, primero las luces y luego los nombres
+  }
+
+  /** Encima del planeta: las nubes de la bajada y, por el hueco que se abre, la ciudad. */
+  private pasar(e: { scene: THREE.Scene; mat: THREE.ShaderMaterial; camara: THREE.Camera }, k: number, t: number) {
+    const u = e.mat.uniforms;
+    u['uK'].value = k;
+    u['uNube'].value = suave(this.nube) * 0.97;
+    u['uViento'].value = Math.min(9, Math.max(0, t - this.entradaCiudad) / 1000);
+    u['uAspecto'].value = this.ancho / this.alto;
+    (u['uCentro'].value as THREE.Vector2).set(0.5 + this.desplazar[0], 0.5 - this.desplazar[1]);
+    this.renderer.render(e.scene, e.camara);
+  }
+
+  /** Como pintar las estrellas por explorar en esta version, y donde no caben. */
+  dibujoExplorar(n: NombreVersion = this.version.nombre) {
+    const v = VERSIONES[n];
+    return { rampa: v.rampa.map((h) => crudo(h).toArray()), verdad: v.verdad, brillo: v.brillo, sectores: this.datos.autores.map((a) => [a.xyz[0], a.xyz[2], a.r + 0.06]) };
+  }
+
+  /** Entran las estrellas de verdad (un poeta cada una) y se retiran las de relleno. */
+  private explorar: { capa: Capa; pos: Float32Array; en: number } | null = null;
+  private relleno!: Capa;
+  private tinta = new THREE.Color();
+  /** El color de cada estrella por explorar en otra version; lo calcula su obrero. */
+  tenirExplorar(col: Float32Array) {
+    const a = this.explorar?.capa.puntos.geometry.getAttribute('aColor') as THREE.BufferAttribute | undefined, x = this.encendida;
+    if (!a || a.array.length !== col.length) return;
+    if (x) { x.c = [col[x.i * 3], col[x.i * 3 + 1], col[x.i * 3 + 2]]; col.set([1, 0.86, 0.6], x.i * 3); }
+    a.set(col); a.needsUpdate = true;
+    this.pedirCuadro();
+  }
+  ponerExplorar(e: { total: number; pos: Float32Array; col: Float32Array; tam: Float32Array; fase: Float32Array }) {
+    if (this.muerta) return;
+    const g = new THREE.BufferGeometry(), k = this.movil ? 1.7 : 1;
+    if (this.movil) for (let i = 0; i < e.total; i++) e.tam[i] *= k;
+    g.setAttribute('position', new THREE.BufferAttribute(e.pos, 3));
+    g.setAttribute('aColor', new THREE.BufferAttribute(e.col, 3));
+    g.setAttribute('aSize', new THREE.BufferAttribute(e.tam, 1));
+    g.setAttribute('aPhase', new THREE.BufferAttribute(e.fase, 1));
+    g.setAttribute('aLoseta', new THREE.BufferAttribute(new Float32Array(e.total), 1));
+    g.setAttribute('aVis', new THREE.BufferAttribute(new Float32Array(e.total).fill(1), 1));
+    const de = this.relleno, m = (de.puntos.material as THREE.ShaderMaterial).clone();
+    m.uniforms['uTex'].value = de.u['uTex'].value;
+    m.uniforms['uEntra'] = this.uEntra;
+    m.uniforms['uOpacidad'].value = 0;
+    m.uniforms['uCerca'].value = 0.3;
+    m.uniforms['uMax'].value = 90;
+    const capa: Capa = { puntos: new THREE.Points(g, m), u: m.uniforms, opacidad: 0, difusa: false, max: 64 };
+    capa.puntos.frustumCulled = false;
+    capa.puntos.renderOrder = de.puntos.renderOrder;
+    // en el lugar del relleno: antes del polvo oscuro, que tambien las tapa
+    this.scene.add(capa.puntos);
+    this.scene.children.splice(this.scene.children.indexOf(de.puntos) + 1, 0, this.scene.children.pop()!);
+    this.capas.push(capa);
+    this.escalar(capa);
+    this.explorar = { capa, pos: e.pos, en: this.ahora() };
+    this.host.dataset['explorar'] = String(e.total);
+    this.pedirCuadro();
+  }
+  private pasoExplorar(ahora: number, mov: boolean) {
+    const x = this.explorar;
+    if (!x) return;
+    const k = mov ? Math.min(1, (ahora - x.en) / 1.6) : 1, g = this.relleno.puntos.geometry, n = g.getAttribute('position').count;
+    x.capa.u['uOpacidad'].value = suave(k);
+    if (k < 1) { this.relleno.u['uOpacidad'].value *= 1 - 0.5 * suave(k); this.pedirCuadro(); }
+    else if (g.drawRange.count === Infinity) g.setDrawRange(0, Math.floor(n * 0.15)); // solo queda el resplandor del nucleo
+  }
+  dondeEstrella(i: number): [number, number, number] | null {
+    const p = this.explorar?.pos;
+    return p ? [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]] : null;
+  }
+  /** La estrella escogida se enciende; las demas siguen tenues. */
+  private encendida: { i: number; tam: number; c: number[] } | null = null;
+  encenderEstrella(i: number | null) {
+    const g = this.explorar?.capa.puntos.geometry;
+    if (!g || this.encendida?.i === i) return;
+    const tam = g.getAttribute('aSize') as THREE.BufferAttribute, col = g.getAttribute('aColor') as THREE.BufferAttribute, x = this.encendida;
+    if (x) { tam.setX(x.i, x.tam); col.setXYZ(x.i, x.c[0], x.c[1], x.c[2]); }
+    this.encendida = i === null ? null : { i, tam: tam.getX(i), c: [col.getX(i), col.getY(i), col.getZ(i)] };
+    if (i !== null) { tam.setX(i, this.movil ? 44 : 30); col.setXYZ(i, 1, 0.86, 0.6); }
+    tam.needsUpdate = col.needsUpdate = true;
+    this.pedirCuadro();
+  }
+  /** Se acerca a una estrella por explorar, sin entrar a ningun sector. */
+  irAEstrella(i: number) {
+    const p = this.dondeEstrella(i);
+    this.encenderEstrella(i);
+    if (p) this.viajar(new THREE.Vector3(...p), Math.min(this.dist, this.movil ? 5.2 : 4.2), Math.max(0.5, Math.min(1, this.pitch)), this.yaw);
+  }
+  private estrellaEn(x: number, y: number, margen: number): number {
+    const p = this.explorar?.pos;
+    if (!p) return -1;
+    const m = this.tmpM.multiplyMatrices(this.camara.projectionMatrix, this.camara.matrixWorldInverse).elements, W = this.ancho / 2, H = this.alto / 2;
+    let mejor = -1, md = margen * margen;
+    for (let i = 0, k = 0; k < p.length; i++, k += 3) {
+      const X = p[k], Y = p[k + 1], Z = p[k + 2], w = m[3] * X + m[7] * Y + m[11] * Z + m[15];
+      if (w <= 0.05) continue;
+      const dx = ((m[0] * X + m[4] * Y + m[8] * Z + m[12]) / w + 1) * W - x;
+      if (dx > margen || dx < -margen) continue;
+      const dy = (1 - (m[1] * X + m[5] * Y + m[9] * Z + m[13]) / w) * H - y, d = dx * dx + dy * dy;
+      if (d < md) { md = d; mejor = i; }
+    }
+    return mejor;
+  }
+  private tmpM = new THREE.Matrix4();
+
+  /** La estrella del sector o del planeta abierto. */
+  private solAbierto() {
+    const id = this.planetaAbierto?.a ?? this.sectorFijo, a = id ? this.datos.autores.find((x) => x.id === id) : null;
+    return a ? { id: a.id, p: this.posAutor.get(a.id)!, r: a.r } : null;
   }
 
   /** Autor, poema o ciudad mas cercano a un punto de la pantalla, o null. Los idiomas atenuados no cuentan. */
@@ -1548,7 +2076,10 @@ export class Escena {
     }
     const poema = this.tocar(x, y, margen);
     if (autor && (!poema || da < 8 * 8 || this.dist > 9)) return { tipo: 'autor', autor };
-    return poema ? { tipo: 'poema', poema } : null;
+    if (poema) return { tipo: 'poema', poema };
+    // con un sector o un planeta abierto no estorban
+    const e = this.planetaAbierto || this.sectorFijo ? -1 : this.estrellaEn(x, y, margen > 1000 ? 0 : Math.max(this.movil ? 18 : 9, Math.min(margen, 30)));
+    return e >= 0 ? { tipo: 'estrella', indice: e } : null;
   }
 
   /** Poema mas cercano a un punto de la pantalla (para tocar), o null. */
@@ -1572,6 +2103,6 @@ export class Escena {
   }
 }
 
-const recortar = (t: string, tope = 34) => (t.length > tope ? t.slice(0, tope - 2).replace(/[\s,;:.]+\S*$/, '') + '…' : t);
+const recortar = (t: string, tope = 34) => (t.length > tope ? t.slice(0, tope - 2).replace(/[\s,;:.]+\S*$/, '').replace(/[\s,;:.]+$/, '') + '…' : t);
 /** Cuanto mide el mundo de un poema con todo y anillos, en radios de su planeta. */
 const alcance = (p: Poema) => (!p.p?.length ? 1 : p.p.length > 20 ? 3.3 : 2.25); // mas de veinte partes, dos anillos

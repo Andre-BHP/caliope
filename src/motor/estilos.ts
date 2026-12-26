@@ -1,8 +1,9 @@
+import { LENGUAS } from './lenguas';
 import { Idioma } from './tipos';
 
 /** «Nebulosa», el estilo que eligió André (2026-12-20). Las otras muestras viven en archivo/muestras-etapa1. */
 export const NEBULOSA = {
-  idioma: { es: '#ffc27a', en: '#9fd0ff', fr: '#ff9ec4', pt: '#a6f0a8', it: '#ff8f6b', de: '#bca8ff', ru: '#7fe6dc', zh: '#e9f27a' } as Record<Idioma, string>,
+  idioma: Object.fromEntries(Object.entries(LENGUAS).map(([l, x]) => [l, x.color])) as Record<Idioma, string>,
   camino: '#fff1c9',
   brazos: ['#8f8cff', '#6a4fd8', '#ff9ec4'],
   nucleo: '#ffe2b0',

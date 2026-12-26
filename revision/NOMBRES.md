@@ -2,6 +2,8 @@
 
 «Galaxia de poemas» es el nombre de trabajo. André elige.
 
+**Nombre final, 2026-12-24: «Calíope», «Una galaxia de poemas».** Lo eligió Arthemis por encargo de André. Lo que sigue es la lista de trabajo anterior.
+
 **Provisional, elegido sin André el 2026-12-22: «Cien años luz».** Cómo cambiarlo: `DECISIONES.md`.
 
 1. **Cien años luz.** Un poema entra al dominio público en México cien años después de que muere su autor; la luz de una estrella también llega tarde. Cada punto es una luz que tardó al menos un siglo en llegar.

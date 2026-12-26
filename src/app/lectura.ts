@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { Autor, miles, Poema, Texto } from '../motor/tipos';
 import { Lenguas, Traduccion } from './lengua';
-import { porTandas } from './porTandas';
+import { porEtapas, porTandas } from './porTandas';
 
 export type Vista = 'original' | 'ambos' | 'traduccion';
 
@@ -24,9 +24,9 @@ export type Vista = 'original' | 'ambos' | 'traduccion';
         <p class="autor">
           <button type="button" class="enlace" (click)="verAutor.emit()">{{ L.autor(autor()) }}</button>
           @if (L.enSuEscritura(autor()); as o) { <span class="original" [attr.lang]="poema().l">{{ o }}</span> }
-          <span>({{ autor().nac ?? '?' }}–{{ autor().muerte }}){{ autor().pais ? ', ' + L.pais(autor().pais!) : '' }}</span>
+          <span>({{ L.vida(autor()) }}){{ autor().pais ? ', ' + L.pais(autor().pais!) : '' }}</span>
         </p>
-        @if (mundo()) { <p class="mundo">{{ L.tr('Este planeta: ', 'This planet: ') }}{{ mundo() }}{{ lunas() ? L.tr(', con ', ', with ') + lunas() + (lunas() === 1 ? L.tr(' luna', ' moon') : L.tr(' lunas', ' moons')) : '' }}.</p> }
+        @if (mundo()) { <p class="mundo">{{ L.tr('Un ', 'A ') }}{{ mundo() }}@if (texto().c; as c) {{{ c.length < 3 ? L.tr(', apenas por lo que nombra: ', ', though barely, for what it names: ') : L.tr(', por lo que nombra: ', ', for what it names: ') }}@if (L.ui() !== poema().l) { <span>{{ temas() }}</span> }<i [class.menor]="L.ui() !== poema().l" [attr.lang]="poema().l">{{ c.join(', ') }}</i>}.{{ lunas() ? ' ' + lunas() + (lunas() === 1 ? L.tr(' luna.', ' moon.') : L.tr(' lunas.', ' moons.')) : '' }}</p> }
       </header>
 
       @if (hay()) {
@@ -58,12 +58,15 @@ export type Vista = 'original' | 'ambos' | 'traduccion';
           <button type="button" class="mini" [disabled]="parte() >= ps.length - 1" (click)="cambiarParte.emit(parte() + 1)" [attr.aria-label]="L.tr('Parte siguiente', 'Next part')">›</button>
         </nav>
       }
+      @if (texto().e; as e) {
+        @if (traduccion()?.e && ver() !== 'original') { <p class="argumento" [attr.lang]="L.ui()">{{ traduccion()!.e }}</p> } @else { <p class="argumento" [attr.lang]="poema().l">{{ e }}</p> }
+      }
       @if (traduccion()?.resumen?.[parte()]; as r) { <p class="argumento" [attr.lang]="L.ui()"><b>{{ L.tr('Qué pasa.', 'What happens.') }}</b> {{ r }}</p> }
       @if (partes()?.[parte()]?.argumento; as arg) { <p class="argumento" [attr.lang]="poema().l"><b>{{ L.tr('Argumento.', 'Argument.') }}</b> {{ arg }}</p> }
-      <ol class="versos">
+      <ol class="versos" [class.larga]="todos().length > 160">
         @for (v of versos(); track $index) {
           @if (v.texto) {
-            <li [class.marca]="v.n % 5 === 0">
+            <li [class.marca]="v.n % 5 === 0" [class.hallado]="v.n === hallado()" [attr.data-v]="v.n">
               <button type="button" class="n" (click)="citar(v.n)" [attr.aria-label]="L.tr('Copiar la cita del verso ', 'Copy the citation of line ') + v.n">{{ v.n }}</button>
               <span class="par">
                 @if (ver() !== 'original') { <span class="tra" [attr.lang]="L.ui()">{{ v.tr }}</span> }
@@ -82,7 +85,7 @@ export type Vista = 'original' | 'ambos' | 'traduccion';
       </ol>
 
       <footer class="nota">
-        <p>{{ L.tr('Fuente: ', 'Source: ') }}<a [href]="fuente()" rel="noopener" target="_blank">Wikisource</a>. {{ L.tr(texto().licencia, 'Public domain: the author died in ' + autor().muerte + ' (Mexico: life of the author plus 100 years). Wikisource transcription.') }}</p>
+        <p>{{ L.tr('Fuente: ', 'Source: ') }}<a [href]="fuente()" rel="noopener" target="_blank">Wikisource</a>. {{ L.tr(texto().licencia, 'Public domain: the author ' + (autor().f ? 'lived ' + (/c\./.test(autor().f![1]) ? 'in the ' : '') + autor().f![1] : 'died in ' + autor().muerte) + ' (Mexico: life of the author plus 100 years). Wikisource transcription.') }}</p>
       </footer>
     </article>
   `,
@@ -101,7 +104,11 @@ export class Lectura {
   readonly verAutor = output<void>();
   /** Que mundo es su planeta y cuantas lunas tiene (poemas cercanos en otro idioma). */
   readonly mundo = input('');
+  /** Los dos temas que mandan, en la lengua que se lee. */
+  readonly temas = input('');
   readonly lunas = input(0);
+  /** Verso que se busco: se resalta y la hoja baja hasta el. Cuenta desde 1 dentro de la parte; 0 si no hay. */
+  readonly hallado = input(0);
   /** Obras largas: solo se dibuja la parte elegida (un canto, no los catorce mil versos). */
   readonly parte = input(0);
   readonly cambiarParte = output<number>();
@@ -123,13 +130,22 @@ export class Lectura {
     this.L.pinyin(p).then((s) => { if (this.poema() === p && this.conPinyin()) this.silabas.set(s); });
   });
 
-  private readonly cuantos = porTandas(() => this.todos(), () => this.todos().length, 16, 6);
-  protected readonly versos = computed(() => this.todos().slice(0, this.cuantos()));
-  private readonly todos = computed(() => {
+  private readonly cuantos = porTandas(() => this.todos(), () => this.todos().length, 16, 6, () => this.hallado());
+  /** Primero el encabezado; el texto, en el cuadro siguiente. */
+  private readonly etapa = porEtapas(() => this.texto(), 1);
+  protected readonly versos = computed(() => (this.etapa() ? this.todos().slice(0, this.cuantos()) : []));
+  protected readonly todos = computed(() => {
     let n = 0;
     const lineas = this.texto().texto.split('\n'), tr = this.traduccion()?.lineas;
     const ps = this.partes(), k = this.parte(), desde = ps?.[k]?.verso ?? 0, hasta = ps?.[k + 1]?.verso ?? lineas.length;
     return lineas.slice(desde, hasta).map((l, j) => (l.trim() ? { n: ++n, i: desde + j, texto: l, tr: tr?.[desde + j] ?? '' } : { n: 0, i: 0, texto: '', tr: '' }));
+  });
+
+  private readonly hoja = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly bajar = effect(() => {
+    const n = this.hallado();
+    // el verso puede llegar varias tandas despues que la hoja
+    if (n && this.versos().some((v) => v.n === n)) requestAnimationFrame(() => this.hoja.querySelector(`[data-v='${n}']`)?.scrollIntoView({ block: 'center' }));
   });
 
   private reloj = 0;

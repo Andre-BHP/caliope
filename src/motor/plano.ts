@@ -40,7 +40,17 @@ export function azarDe(semilla: number) {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
 }
 
-const FAMILIA = "'Alegreya Sans', 'Segoe UI', sans-serif";
+const FAMILIA = "'Alegreya Sans', 'Alegreya Mas', 'Noto Armenio', 'Noto Georgiano', 'Segoe UI', sans-serif";
+/** Letras que el worker baja solo cuando llega un verso en su escritura. */
+export const ESCRITURAS: { nombre: string; archivo: string; de: RegExp }[] = [
+  { nombre: 'Amiri', archivo: 'amiri-arabe-400-normal.woff2', de: /[\u0600-\u06ff]/ },
+  { nombre: 'Noto Armenio', archivo: 'noto-serif-armenian-500-normal.woff2', de: /[\u0530-\u058f]/ },
+  { nombre: 'Noto Georgiano', archivo: 'noto-serif-georgian-500-normal.woff2', de: /[\u10a0-\u10ff]/ },
+  { nombre: 'Alegreya Mas', archivo: 'alegreya-sans-ext-500-normal.woff2', de: /\u0259/ }, // la e invertida del azeri
+];
+/** El arabe y el persa van enlazados: el renglon se dibuja entero, de derecha a izquierda. */
+const ENLAZADA = /[\u0600-\u06ff]/;
+const FAMILIA_ARABE = "'Amiri', 'Alegreya Sans', 'Segoe UI', serif";
 const FAMILIA_HAN = "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
 /** Aire entre letra y letra, en partes del cuerpo: entre edificios hace falta mas que en un libro. */
 const AIRE = 0.085;
@@ -106,10 +116,11 @@ const letras = (t: string) => t.normalize('NFC').match(/\P{M}\p{M}*/gu) ?? [];
 export function calcularPlano(lienzo: Lienzo, { id, verso, han, ancho: W, idioma }: PedidoPlano): Plano {
   const t0 = performance.now();
   const g = lienzo.getContext('2d', { willReadFrequently: true }) as Pincel;
-  const familia = han ? FAMILIA_HAN : FAMILIA, peso = han ? 400 : 500, angosto = W < 500;
+  const enlazada = ENLAZADA.test(verso);
+  const familia = han ? FAMILIA_HAN : enlazada ? FAMILIA_ARABE : FAMILIA, peso = han ? 400 : 500, angosto = W < 500;
   let tam = 104;
   g.font = `${peso} ${tam}px ${familia}`;
-  const mide = (t: string) => g.measureText(t).width + letras(t).length * AIRE * tam;
+  const mide = (t: string) => g.measureText(t).width + (enlazada ? 0 : letras(t).length * AIRE * tam);
   const lineas = renglones(verso, han, W, mide, angosto ? 5 : 4, angosto ? idioma : '');
   const w = Math.max(...lineas.map(mide));
   if (w > W - 12) tam = Math.max(24, Math.floor((tam * (W - 12)) / w));
@@ -127,6 +138,11 @@ export function calcularPlano(lienzo: Lienzo, { id, verso, han, ancho: W, idioma
   g.lineWidth = tam * (han ? 0.001 : 0.026);
   lineas.forEach((l, i) => {
     const y = 8 + altoLinea * (i + 0.5);
+    if (enlazada) {
+      g.direction = 'rtl'; g.textAlign = 'center';
+      g.strokeText(l, W / 2, y); g.fillText(l, W / 2, y);
+      return;
+    }
     // la coma china ocupa un cuadro entero casi vacio: se centra el verso, no el hueco
     let x = (W - mide(l) + AIRE * tam + (han && /[，。！？；：、]$/.test(l) ? tam * 0.6 : 0)) / 2, previo = '';
     for (const c of letras(l)) {

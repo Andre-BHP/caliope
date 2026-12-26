@@ -1,0 +1,72 @@
+/* C. Cabina de viaje, 1851 a 1925: vidrio grueso, acero, caratulas con luz propia y filamento. */
+/* las variables van en las piezas que se visten, no en html: ahi obligaban a recalcular la pagina entera (nombres, filtros, dibujos) a medio viaje */
+html[data-estilo='cabina'] :is(.marca, .panel, .lector-ciudad, .aparato, .camino, app-autores, .de-poema, .actual) {
+  --acento: #ffb765; --radio-luz: #c3f0a4; --borde: rgba(206, 222, 220, 0.2); --hoja: rgba(9, 14, 16, 0.78); --hoja-solida: #0c1214; --resalte: rgba(255, 183, 101, 0.1); --tinta: #f0f4f0; --suave: #c3cfcb; --tenue: #98a8a4;
+}
+html[data-estilo='cabina'] :is(.panel, .lector-ciudad) {
+  border: 0; border-radius: 26px;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.13) 0, rgba(255, 255, 255, 0.03) 17%, transparent 17.4% 60%, rgba(255, 255, 255, 0.05) 60.3% 71%, transparent 71.4%),
+    repeating-linear-gradient(180deg, rgba(195, 240, 164, 0.5) 0 1px, transparent 1px 12px) 11px 40px / 7px calc(100% - 80px) no-repeat,
+    repeating-linear-gradient(180deg, rgba(195, 240, 164, 0.85) 0 1px, transparent 1px 60px) 11px 40px / 14px calc(100% - 80px) no-repeat,
+    radial-gradient(90% 40% at 60% 0, rgba(255, 183, 101, 0.1), transparent), rgba(9, 14, 16, 0.8);
+  box-shadow: 0 0 0 1px #050708, 0 0 0 7px #39434a, 0 0 0 8px #8d9aa0, 0 0 0 9px #12181b, 0 34px 80px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.22), inset 0 1px 24px rgba(200, 230, 235, 0.13), inset 0 -30px 50px rgba(0, 0, 0, 0.35);
+}
+html[data-estilo='cabina'] .panel { padding-left: 44px; }
+html[data-estilo='cabina'] .panel-barra { margin-left: -44px; background: linear-gradient(rgba(17, 25, 27, 0.97) var(--tapa, 62%), transparent); }
+html[data-estilo='cabina'] .panel::after { margin-left: -12px; }
+html[data-estilo='cabina'] :is(.arriba, .panel) { --e-5: 24px; }
+
+/* lecturas de instrumento: verde de caratula luminosa */
+html[data-estilo='cabina'] :is(.rotulo, .sobre, .antetitulo, .panel h3) { font: 500 0.75rem/1.3 var(--letra-mono); letter-spacing: 0.1em; color: var(--radio-luz); text-shadow: 0 0 9px rgba(170, 240, 130, 0.45); }
+html[data-estilo='cabina'] :is(.linea dd b, .obras button::before, .cuenta) { font-family: var(--letra-mono); color: var(--radio-luz); text-shadow: 0 0 8px rgba(170, 240, 130, 0.4); }
+html[data-estilo='cabina'] .linea { border-left: 2px solid #39434a; }
+html[data-estilo='cabina'] .linea div::before { background: var(--radio-luz); box-shadow: 0 0 8px 1px rgba(170, 240, 130, 0.6); }
+html[data-estilo='cabina'] .ficha h2 { letter-spacing: -0.005em; }
+
+/* el retrato, tras una claraboya con su aro atornillado */
+html[data-estilo='cabina'] .cuerpo { grid-template-columns: 132px minmax(0, 1fr); }
+html[data-estilo='cabina'] .marco { width: 132px; height: 132px; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 50% 6px, #11171a 0 2.5px, transparent 3px), radial-gradient(circle at 50% calc(100% - 6px), #11171a 0 2.5px, transparent 3px), radial-gradient(circle at 6px 50%, #11171a 0 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 6px) 50%, #11171a 0 2.5px, transparent 3px),
+    conic-gradient(from 40deg, #a9b5ba, #4a565c 20%, #c6d0d3 34%, #59656b 52%, #929ea3 70%, #434e54 84%, #a9b5ba);
+  box-shadow: 0 0 0 1px #050708, 0 6px 16px rgba(0, 0, 0, 0.6); }
+html[data-estilo='cabina'] .marco img { width: 108px; height: 108px; border-radius: 50%; border: 2px solid #0a0e10; }
+html[data-estilo='cabina'] .marco::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(60% 34% at 40% 14%, rgba(255, 255, 255, 0.42), transparent), radial-gradient(circle, transparent 62%, rgba(0, 0, 0, 0.5)); pointer-events: none; }
+html[data-estilo='cabina'] .emblema span { display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; background: #0b1113; color: var(--radio-luz); text-shadow: 0 0 14px rgba(170, 240, 130, 0.5); font-size: 54px; }
+html[data-estilo='cabina'] figcaption { text-align: center; }
+
+/* teclas de vidrio con filamento dentro */
+html[data-estilo='cabina'] .boton { border-color: #050708; color: var(--tinta); background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 46%, rgba(0, 0, 0, 0.25) 47%, rgba(255, 255, 255, 0.07)), #222b2f; box-shadow: 0 0 0 1px #6d7a80, inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -10px 16px -10px rgba(255, 183, 101, 0.5), 0 5px 14px rgba(0, 0, 0, 0.5); }
+html[data-estilo='cabina'] .boton:hover { border-color: #050708; color: #fff; box-shadow: 0 0 0 1px #ffb765, inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -16px 22px -8px rgba(255, 183, 101, 0.85), 0 5px 18px rgba(255, 160, 60, 0.25); }
+html[data-estilo='cabina'] .boton .ic { color: var(--acento); filter: drop-shadow(0 0 5px rgba(255, 183, 101, 0.6)); }
+html[data-estilo='cabina'] .boton.principal { color: #231202; background: linear-gradient(180deg, #ffe7c2, #ffc47c 44%, #f39a35 48%, #ffbf70); box-shadow: 0 0 0 1px #6d4a20, inset 0 1px 0 #fff, 0 0 22px rgba(255, 170, 80, 0.4); }
+html[data-estilo='cabina'] .boton.principal .ic { color: #3a1e02; filter: none; }
+html[data-estilo='cabina'] :is(.creditos, .sorpresa).boton { background: none; box-shadow: none; border-color: transparent; }
+html[data-estilo='cabina'] .trazar.boton { background: none; box-shadow: none; border-color: rgba(255, 183, 101, 0.7); }
+html[data-estilo='cabina'] .cerrar { border: 0; color: #eef4f0; background: radial-gradient(circle at 38% 28%, rgba(255, 255, 255, 0.4), transparent 40%), #1b2327; box-shadow: 0 0 0 1px #050708, 0 0 0 4px #78858b, 0 0 0 5px #0b0f11; }
+html[data-estilo='cabina'] .empezar { border: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 0 0 1px rgba(206, 222, 220, 0.28), inset 3px 0 0 var(--acento); }
+html[data-estilo='cabina'] .muestra button { border-left: 0; padding: 0; font-size: 1.1875rem; }
+html[data-estilo='cabina'] :is(.obras, .parientes, .vecinos) button { border-radius: 10px; }
+
+/* la ventana: los ejes del marco de acero en las esquinas y el reflejo del vidrio */
+html[data-estilo='cabina'] .aparato { background:
+    linear-gradient(118deg, transparent 20%, rgba(220, 240, 245, 0.035) 20.2% 31%, transparent 31.2% 36%, rgba(220, 240, 245, 0.025) 36.2% 40%, transparent 40.2%),
+    radial-gradient(ellipse 74% 84% at 50% 50%, transparent 95.4%, #0b1012 95.7%, #aab6ba 96%, #4a565c 96.6%, #20292d 98.4%, #0d1214 99%, #0a0e10);
+  animation: cabina-llega 1.1s var(--curva) both; }
+@keyframes cabina-llega { from { opacity: 0; transform: scale(1.12); } }
+html[data-estilo='cabina'] .marca::before { display: none; }
+
+/* la cenefa de su cultura (herramientas/ornamentos.py) */
+html[data-estilo='cabina'] .ficha::before { content: ''; display: block; height: 14px; margin-bottom: var(--e-3); background: var(--acento); opacity: 0.6; -webkit-mask: var(--cenefa) 50% 0 / auto 14px repeat-x; mask: var(--cenefa) 50% 0 / auto 14px repeat-x; }
+@media (max-width: 760px) {
+  html[data-estilo='cabina'] :is(.panel, .lector-ciudad) { border-radius: 22px 22px 0 0; background-color: #0c1214; box-shadow: 0 -1px 0 #050708, 0 -5px 0 #4a565c, 0 -6px 0 #a3afb4, inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  html[data-estilo='cabina'] .panel { padding-left: 34px; }
+  html[data-estilo='cabina'] .panel-barra { margin-left: -34px; }
+  html[data-estilo='cabina'] .cuerpo { grid-template-columns: 100px minmax(0, 1fr); }
+  html[data-estilo='cabina'] .marco { width: 100px; height: 100px; }
+  html[data-estilo='cabina'] .marco img, html[data-estilo='cabina'] .emblema span { width: 78px; height: 78px; }
+  html[data-estilo='cabina'] .emblema span { font-size: 2.375rem; }
+  html[data-estilo='cabina'] .aparato { background: linear-gradient(118deg, transparent 30%, rgba(220, 240, 245, 0.05) 30.2% 44%, transparent 44.2%); }
+}
+@media (max-width: 760px) { html[data-estilo='cabina'] .lector-ciudad { padding-left: 34px; } }

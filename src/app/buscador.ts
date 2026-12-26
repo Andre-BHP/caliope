@@ -2,12 +2,21 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output
 import { Autor, Poema } from '../motor/tipos';
 import { Lenguas } from './lengua';
 import { porEtapas } from './porTandas';
+import { Explorar, vida, type FichaEstrella } from './explorar';
 
-export type Resultado = { tipo: 'poema'; poema: Poema; autor: string; donde: 'titulo' | 'verso' } | { tipo: 'autor'; autor: Autor };
+/** `verso` cuenta desde 0 los renglones con texto de todo el poema; `lugar` dice en que parte y verso esta. */
+export type Resultado = { tipo: 'poema'; poema: Poema; autor: string; donde: 'titulo' | 'verso'; verso?: number; lugar?: string } | { tipo: 'autor'; autor: Autor } | { tipo: 'estrella'; ficha: FichaEstrella };
 
 /** Quita acentos y signos para comparar (igual que el indice de herramientas/posiciones.py). */
 export const plano = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** «Rima LIII, verso 1» en una obra por partes; «verso 12» en las demas. */
+function lugarDe(p: Poema, verso: number): string {
+  let n = verso;
+  for (const [nombre, cuantos] of p.p ?? []) { if (n < cuantos) return `${nombre}, verso ${n + 1}`; n -= cuantos; }
+  return `verso ${n + 1}`;
+}
 
 /** Busca por titulo, autor o palabra de un verso. El indice de versos se baja solo la primera vez que hace falta. */
 @Component({
@@ -53,11 +62,15 @@ export const plano = (s: string) =>
             @if (r.tipo === 'autor') {
               <span class="tipo">{{ L.tr('Autor', 'Author') }}</span>
               <span class="t">{{ L.letrero(r.autor) }}</span>
-              <span class="m">{{ r.autor.nac ?? '?' }}–{{ r.autor.muerte }} · {{ r.autor.n }} {{ r.autor.n === 1 ? L.tr('poema', 'poem') : L.tr('poemas', 'poems') }}</span>
+              <span class="m">{{ L.vida(r.autor) }} · {{ r.autor.n }} {{ r.autor.n === 1 ? L.tr('poema', 'poem') : L.tr('poemas', 'poems') }}</span>
+            } @else if (r.tipo === 'estrella') {
+              <span class="tipo">{{ L.tr('Por explorar', 'To explore') }}</span>
+              <span class="t">{{ r.ficha.nombre }}@if (r.ficha.original) { <small dir="auto">{{ r.ficha.original }}</small> }</span>
+              <span class="m">{{ vida(r.ficha, L.ui() === 'en') }} · {{ L.tr('sin poemas todavía', 'no poems yet') }}</span>
             } @else {
               <span class="tipo">{{ r.donde === 'verso' ? L.tr('En el texto', 'In the text') : L.idioma(r.poema.l) }}</span>
               <span class="t"><span [attr.lang]="L.langTitulo(r.poema)">{{ L.titulo(r.poema) }}</span>@if (L.otroTitulo(r.poema); as o) { <small [attr.lang]="o.l">{{ o.t }}</small> }</span>
-              <span class="m">{{ r.autor }}</span>
+              <span class="m">{{ r.lugar ? r.lugar + ' · ' : '' }}{{ r.autor }}</span>
             }
           </li>
         } @empty {
@@ -81,7 +94,7 @@ export class Buscador implements OnDestroy {
   protected readonly activo = signal(0);
   protected readonly cargando = signal(false);
   /** Poemas con la frase en algun verso, del worker; q dice a que consulta responden. */
-  private readonly enVersos = signal<{ q: string; ids: string[] }>({ q: '', ids: [] });
+  private readonly enVersos = signal<{ q: string; ids: string[]; versos: number[] }>({ q: '', ids: [], versos: [] });
   private obrero: Worker | null = null;
   private readonly porId = computed(() => new Map(this.poemas().map((p) => [p.id, p])));
 
@@ -121,13 +134,19 @@ export class Buscador implements OnDestroy {
     const res: Resultado[] = [...autores, ...titulos.slice(0, 7).map((x) => ({ tipo: 'poema' as const, poema: x.p, autor: nombre(x.p), donde: 'titulo' as const }))];
     const v = this.enVersos();
     if (v.q === q)
-      for (const id of v.ids) {
+      for (const [k, id] of v.ids.entries()) {
         const p = this.porId().get(id);
         if (res.length >= 12) break;
-        if (p && !enTitulo.has(id)) res.push({ tipo: 'poema', poema: p, autor: nombre(p), donde: 'verso' });
+        if (p && !enTitulo.has(id)) res.push({ tipo: 'poema', poema: p, autor: nombre(p), donde: 'verso', verso: v.versos[k], lugar: lugarDe(p, v.versos[k]) });
       }
+    // al final, quien todavia no tiene poemas aqui
+    const e = this.enEstrellas();
+    if (e.q === q) res.push(...e.lista.map((ficha) => ({ tipo: 'estrella' as const, ficha })));
     return res;
   });
+  private readonly explorar = inject(Explorar);
+  private readonly enEstrellas = signal<{ q: string; lista: FichaEstrella[] }>({ q: '', lista: [] });
+  protected readonly vida = vida;
 
   protected readonly abierto = computed(() => this.enfocado() && !!this.consulta().trim() && !!this.buscada().trim());
 
@@ -153,6 +172,7 @@ export class Buscador implements OnDestroy {
     this.activo.set(0);
     const q = plano(v);
     if (q.length < (/\p{Script=Han}/u.test(q) ? 1 : 3)) return;
+    this.explorar.buscar(q, 5).then(({ lista }) => q === plano(this.consulta()) && this.enEstrellas.set({ q, lista }));
     if (!this.obrero) {
       this.obrero = new Worker(new URL('./busqueda.worker', import.meta.url), { type: 'module', name: 'busqueda' });
       this.obrero.onmessage = ({ data }) => {

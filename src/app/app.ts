@@ -1,10 +1,15 @@
+import { GALAXIAS, type NombreVersion, recordarVersion, versionPedida } from '../motor/versiones';
+import { ahorrarDatos } from '../motor/calidad';
+import { Explorar, TarjetaEstrella, vida, type FichaEstrella } from './explorar';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, OnDestroy, signal, viewChild, afterNextRender, effect, HostListener, inject, linkedSignal } from '@angular/core';
 import type { Blanco, DatoEtiqueta, Escena } from '../motor/escena';
 import { NEBULOSA } from '../motor/estilos';
-import { caminoEntre, familiaDe, MUNDOS, MUNDOS_EN, sorteo, tipoCiudad, TipoCiudad, TIPO_EN } from '../motor/mundos';
+import { caminoEntre, climaDe, sorteo, TEMAS, tipoCiudad, TipoCiudad, TIPO_EN } from '../motor/mundos';
 import { Autor, Galaxia, IDIOMAS, Idioma, miles, paisDeHoy, Poema, radioPlaneta, Texto } from '../motor/tipos';
 import { otroCuadro, porEtapas, porTandas } from './porTandas';
+import { vestir } from './vestir';
 import { Buscador, Resultado } from './buscador';
+import { Autores } from './autores';
 import { Creditos } from './creditos';
 import { Biografia } from './biografia';
 import { Lectura, Vista } from './lectura';
@@ -18,7 +23,6 @@ export interface CiudadPoema {
   versos: string[]; // solo los renglones con texto
   tr: string[] | null; // los mismos renglones, traducidos
   inicio: number; // numero del primer verso dentro del poema
-  cabecera: boolean; // la primera estrofa de un poema largo: el pueblo entre caserios
 }
 
 /** Enciende la tarjeta grafica desde un worker; si algo falla o tarda, se sigue sin esperarlo. */
@@ -37,13 +41,20 @@ type Abierto =
   | { tipo: 'poema'; poema: Poema; autor: Autor; texto: Texto }
   | { tipo: 'autor'; autor: Autor; poemas: Poema[] };
 
+/** Ancho de la ventana, leido solo al cambiar: preguntarlo despues de tocar la pagina obliga a acomodarla de inmediato. */
+let anchoVisto = typeof window === 'undefined' ? 1440 : window.innerWidth;
+if (typeof window !== 'undefined') window.addEventListener('resize', () => (anchoVisto = window.innerWidth));
+const ancho = () => anchoVisto;
+/** Celular de lado: la hoja va a la derecha y no abajo (mismas medidas que en app.css). */
+const acostado = () => { const m = matchMedia('(orientation: landscape) and (max-height: 500px)'); return m.matches; };
+
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Lectura, Biografia, Buscador, Creditos],
+  imports: [Lectura, Biografia, Buscador, Autores, Creditos, TarjetaEstrella],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  host: { '[class.con-panel]': '!!abierto() && !enCiudad()', '[class.en-ciudad]': '!!enCiudad()', '[class.buscando]': 'buscando()', '[class.dos-textos]': 'dosTextos()' },
+  host: { '[class.con-panel]': '!!abierto() && !enCiudad()', '[class.en-ciudad]': '!!enCiudad()', '[class.buscando]': 'buscando()', '[class.sin-grafica]': 'sinGrafica()', '[class.dos-textos]': 'dosTextos()' },
 })
 export class App implements OnDestroy {
   private readonly cielo = viewChild.required<ElementRef<HTMLElement>>('cielo');
@@ -56,6 +67,9 @@ export class App implements OnDestroy {
 
   protected readonly datos = signal<Galaxia | null>(null);
   protected readonly cargado = signal(false);
+  /** La portada se arma en dos tareas: primero el nombre, luego los botones. */
+  protected readonly puesta = signal(false);
+  protected readonly conIdiomas = signal(false);
   protected readonly abierto = signal<Abierto | null>(null);
   protected readonly topeObras = porTandas(() => this.abierto(), () => { const a = this.abierto(); return a?.tipo === 'autor' ? a.poemas.length : 0; }, 10, 8);
   /** La hoja del poema se arma en cuatro cuadros: cabeza, ciudades, texto y lo de abajo. */
@@ -63,6 +77,7 @@ export class App implements OnDestroy {
   protected readonly camino = signal<string[]>([]);
   protected readonly eligiendoDestino = signal<Poema | null>(null);
   protected readonly creditos = signal(false);
+  protected readonly listando = signal(false); // la lista de autores
   /** En el celular, con una hoja abierta, el buscador sale al tocar la lupa. */
   protected readonly buscando = signal(false);
   protected readonly visibles = signal<Set<Idioma>>(new Set(IDIOMAS));
@@ -75,6 +90,15 @@ export class App implements OnDestroy {
   protected readonly ciudades = signal<CiudadPoema[]>([]);
   protected readonly topeCiudades = porTandas(() => this.ciudades(), () => this.ciudades().length, 6, 4);
   protected readonly parte = signal(0);
+  /** Verso que se busco: en que poblacion cae y cual es dentro de ella. */
+  protected readonly destino = signal<{ ciudad: number; verso: number } | null>(null);
+  protected readonly versoDeEntrada = computed(() => { const d = this.destino(); return d && d.ciudad === this.indiceCiudadDeParte() ? d.verso : 0; });
+  /** El mismo verso, contado como lo numera la hoja: desde 1 dentro de la parte, o de todo el poema si no tiene partes. */
+  protected readonly versoHallado = computed(() => {
+    const d = this.destino(), a = this.abierto(), c = d && this.ciudades()[d.ciudad];
+    if (!d || !c || a?.tipo !== 'poema') return 0;
+    return a.texto.partes ? (this.parte() === d.ciudad ? d.verso + 1 : 0) : c.inicio + d.verso;
+  });
   protected readonly enCiudad = signal<{ ciudad: number; verso: number } | null>(null);
   protected readonly ciudadActual = computed(() => { const c = this.enCiudad(); return c ? this.ciudades()[c.ciudad] : null; });
   /** La ciudad forma el verso en la lengua que se lee; un boton cambia al original y de regreso. */
@@ -107,12 +131,21 @@ export class App implements OnDestroy {
     const d = this.datos();
     return d ? IDIOMAS.filter((l) => d.poemas.some((p) => p.l === l)).map((l) => ({ l, nombre: this.L.idioma(l), n: d.poemas.filter((p) => p.l === l).length })) : [];
   });
+  /** En la leyenda van las ocho primeras lenguas (seis en tableta); las demas, al pedirlas o si estan filtradas. En celular se desliza y van todas. */
+  protected readonly todasLasLenguas = signal(false);
+  protected readonly idiomasALaVista = computed(() => {
+    const t = this.idiomas();
+    return t.length <= 9 || ancho() <= 760 || this.todasLasLenguas() ? t : t.filter((i, k) => k < (ancho() < 1000 ? 6 : 8) || (!this.todosVisibles() && this.esVisible(i.l)));
+  });
   protected readonly total = computed(() => miles(this.datos()?.poemas.length ?? 0));
   protected readonly conteo = computed(() => {
     const d = this.datos();
     if (!d) return '';
     const paises = new Set(d.autores.flatMap((a) => (a.pais ? [paisDeHoy(a.pais)] : []))).size;
-    return this.L.tr(`${d.autores.length} autores · ${this.idiomas().length} idiomas · ${paises} países`, `${d.autores.length} authors · ${this.idiomas().length} languages · ${paises} countries`);
+    const mas = this.explorar.total();
+    if (mas && ancho() > 1150 && !this.abierto()) return this.L.tr(`${d.autores.length} autores con poemas · ${miles(mas)} por explorar`, `${d.autores.length} authors with poems · ${miles(mas)} to explore`);
+    const corto = ancho() < 960 || !!this.abierto(); // junto a los botones solo cabe un renglon
+    return this.L.tr(`${d.autores.length} autores · ${this.idiomas().length} idiomas`, `${d.autores.length} authors · ${this.idiomas().length} languages`) + (corto ? '' : this.L.tr(` · ${paises} países`, ` · ${paises} countries`));
   });
   protected readonly caminoPoemas = computed(() => this.camino().map((id) => this.poemas.get(id)!).filter(Boolean));
   protected readonly vecinos = computed(() => {
@@ -124,7 +157,7 @@ export class App implements OnDestroy {
   constructor() {
     effect(() => { const i = this.abierto() ? this.indiceCiudadDeParte() : 0; this.escena?.senalarCiudad(i); });
     // en tarea aparte: montar la pagina, abrir el worker y pedir el motor en una sola detenia un celular lento
-    afterNextRender(() => setTimeout(() => this.iniciar()));
+    afterNextRender(() => setTimeout(() => { this.iniciar(); setTimeout(() => this.puesta.set(true)); }));
   }
 
   // ------------------------------------------------------------ arranque
@@ -132,7 +165,7 @@ export class App implements OnDestroy {
     // el motor (Three.js) baja aparte, a la vez que los datos: la pagina se pinta sin esperarlo
     this.motor = import('../motor/escena');
     const grafica = despertarGrafica();
-    const nombres = this.L.cargar();
+    const conTitulos = /(autor|poema|ruta|desde)=/.test(location.hash), nombres = conTitulos ? this.L.cargarTitulos() : this.L.cargar();
     const datos: Galaxia = await (await fetch('datos/galaxia.json')).json();
     await nombres; // antes de pintar: que nadie aparezca un momento en una escritura que no lee
     // «XCIV - Novellamente…» se escribe «XCIV. Novellamente…»; el titulo de la fuente no se toca en los datos
@@ -140,11 +173,25 @@ export class App implements OnDestroy {
     this.autores = new Map(datos.autores.map((a) => [a.id, a]));
     this.poemas = new Map(datos.poemas.map((p) => [p.id, p]));
     this.datos.set(datos);
+    otroCuadro().then(() => this.conIdiomas.set(true));
     await grafica;
-    await this.montarEscena();
+    // sin WebGL 2 no hay cielo, pero si estan todos los autores y todos los poemas
+    try { await this.montarEscena(); } catch (e) { console.info('Sin gráfica:', e); this.quedarSinGrafica(); }
     this.cargado.set(true);
+    if (!conTitulos) setTimeout(() => this.L.cargarTitulos(), 700);
+    setTimeout(visitados, 1200);
     await this.leerHash();
     window.addEventListener('popstate', this.alCambiarHash);
+    if (!ahorrarDatos()) setTimeout(() => this.traerExplorar(), 2600); // cuando la galaxia ya se ve
+  }
+
+  /** El aparato no puede dibujar la galaxia: la pagina queda como lista de autores con sus poemas, completa. */
+  protected readonly sinGrafica = signal(false);
+  private quedarSinGrafica() {
+    this.salirCiudad(false);
+    this.escena?.destruir(); this.escena = null;
+    this.modo.set('simple');
+    this.sinGrafica.set(true);
   }
 
   private motor!: Promise<typeof import('../motor/escena')>;
@@ -163,6 +210,7 @@ export class App implements OnDestroy {
       this.senal.set(b && !propio && !this.enCiudad() ? { b, x, y } : null);
     };
     e.alAcercar = (b) => this.llegar(b);
+    e.alPerderse = () => this.quedarSinGrafica();
     e.alAlejar = (de) => this.alejar(de);
     this.encuadrar();
     if (!this.todosVisibles()) e.filtrar(this.visibles());
@@ -170,11 +218,17 @@ export class App implements OnDestroy {
   }
 
   /** Corre el centro de la vista para que el panel no tape la galaxia. */
+  private aparato: HTMLElement | null = null;
   private encuadrar() {
-    const angosto = innerWidth < 760;
+    const angosto = ancho() < 760 && !acostado();
     const panel = !!this.abierto() && !this.enCiudad();
     if (this.enCiudad()) return this.escena?.encuadrar(0, angosto ? -0.13 : -0.07);
-    this.escena?.encuadrar(angosto ? 0 : panel ? (this.dosTextos() ? -0.22 : -0.15) : 0.05, angosto ? (panel ? -0.215 : 0.02) : panel ? 0.02 : -0.015);
+    const dx = angosto ? (panel ? 0 : -0.05) : acostado() ? (panel ? -Math.min(0.26, 220 / ancho()) : 0) : panel ? (this.dosTextos() ? -0.22 : -0.15) : 0.05, dy = angosto ? (panel ? -0.215 : 0.02) : acostado() ? 0.04 : panel ? (this.abierto()?.tipo === 'autor' ? 0.055 : 0.02) : -0.015; // el sector baja un poco: el buscador no tapa sus planetas
+    this.escena?.encuadrar(dx, dy);
+    // ahi queda la estrella del autor: los circulos del fondo se centran en ella
+    const s = (this.aparato ??= document.querySelector<HTMLElement>('.aparato'))?.style;
+    s?.setProperty('--sol-x', `${(50 + dx * 100).toFixed(1)}%`);
+    s?.setProperty('--sol-y', `${(50 + dy * 100).toFixed(1)}%`);
   }
 
   /**
@@ -206,6 +260,8 @@ export class App implements OnDestroy {
     }
     const a = this.abierto();
     if (a?.tipo === 'poema' && !c.some((p) => p.id === a.poema.id)) fijos.push({ texto: this.L.titulo(a.poema), clase: 'de-poema', xyz: a.poema.xyz, peso: 1000, radio: radioPlaneta(a.poema.n), lang: this.L.langTitulo(a.poema) });
+    const es = !a && this.estrella(), donde = es && this.escena.dondeEstrella(es.i);
+    if (es && donde) fijos.push({ texto: es.nombre, clase: 'de-autor grande por-ver', xyz: donde, peso: 1100 });
     const vis = this.visibles(), enGalaxia = !a;
     this.escena.ponerEtiquetas([
       ...d.autores.filter((x) => vis.has(x.idioma)).map((x) => ({ texto: this.L.letrero(x), clase: x.n >= 25 ? 'de-autor grande' : 'de-autor', xyz: x.xyz, peso: (enGalaxia ? this.turno(x) : x.n) + (a?.tipo === 'autor' && a.autor.id === x.id ? 2000 : 0) + (a?.tipo === 'poema' && a.poema.a === x.id ? 400 : 0) })),
@@ -219,7 +275,7 @@ export class App implements OnDestroy {
     return this.textos.get(autor)!;
   }
 
-  protected async abrirPoema(id: string, opciones: { hash?: boolean; viaje?: boolean } = {}) {
+  protected async abrirPoema(id: string, opciones: { hash?: boolean; viaje?: boolean; verso?: number; ciudad?: number } = {}) {
     const poema = this.poemas.get(id);
     if (!poema) return;
     const texto = (await this.cargarTextos(poema.a)).find((t) => t.id === id);
@@ -232,9 +288,12 @@ export class App implements OnDestroy {
     }
     this.salirCiudad(false);
     this.traduccion.set(traduccion);
+    vestir(this.autores.get(poema.a)!);
     this.abierto.set({ tipo: 'poema', poema, autor: this.autores.get(poema.a)!, texto });
-    this.ciudades.set(ciudadesDe(poema, texto, traduccion, this.L));
-    this.parte.set(0);
+    const lista = ciudadesDe(poema, texto, traduccion, this.L), v = opciones.verso, k = v === undefined ? -1 : lista.filter((c) => c.inicio <= v + 1).length - 1;
+    this.ciudades.set(lista);
+    this.destino.set(k < 0 ? null : { ciudad: k, verso: v! + 1 - lista[k].inicio });
+    this.parte.set(k > 0 && texto.partes ? k : 0);
     this.hojaGrande.set(false);
     this.visitar(poema.a);
     if (opciones.hash !== false) this.escribirHash();
@@ -246,7 +305,7 @@ export class App implements OnDestroy {
     if (this.abriendo === id) this.abriendo = '';
     if (!sigue()) return;
     this.escena?.fijarSector(poema.a);
-    this.escena?.abrirPlaneta(poema, this.partesPlaneta());
+    this.escena?.abrirPlaneta(poema, this.partesPlaneta(), Math.max(0, k, Math.min(opciones.ciudad ?? 0, lista.length - 1)));
     await otroCuadro();
     if (!sigue()) return;
     this.escena?.marcar(id);
@@ -259,7 +318,10 @@ export class App implements OnDestroy {
   protected abrirAutor(id: string, opciones: { hash?: boolean; viaje?: boolean } = {}) {
     const autor = this.autores.get(id);
     if (!autor) return;
+    this.estrella.set(null);
+    this.escena?.encenderEstrella(null);
     this.salirCiudad(false);
+    vestir(autor);
     this.abierto.set({ tipo: 'autor', autor, poemas: this.datos()!.poemas.filter((p) => p.a === id).sort((a, b) => +!!b.p - +!!a.p) });
     this.traduccion.set(null);
     this.presentar(autor);
@@ -285,7 +347,7 @@ export class App implements OnDestroy {
     const l = this.L.actual(), sigue = () => { const a = this.abierto(); return a?.tipo === 'autor' && a.autor.id === autor.id && this.L.actual() === l; };
     this.ficha.set(null);
     this.muestra.set(null);
-    this.L.ficha(autor.id).then((f) => { if (sigue()) this.ficha.set(f); });
+    this.L.ficha(autor.id).then((f) => { if (sigue()) { this.ficha.set(f); this.escena?.recomendar(f?.empezar ?? null); } });
     this.cargarTextos(autor.id).then(async (t) => {
       const k = t[Math.floor(Math.random() * t.length)], p = this.poemas.get(k?.id);
       if (!p) return;
@@ -301,11 +363,12 @@ export class App implements OnDestroy {
   protected async volver() { await otroCuadro(); this.salirCiudad(); }
   protected async cerrarLuego() { await otroCuadro(); this.cerrar(); }
   protected cerrar() {
+    if (this.listando()) return this.listando.set(false);
     if (this.creditos()) return this.cerrarCreditos();
     if (this.eligiendoDestino()) return this.eligiendoDestino.set(null);
     if (this.enCiudad()) return this.salirCiudad();
     const a = this.abierto();
-    if (!a) return;
+    if (!a) return this.soltarEstrella();
     if (a.tipo === 'poema') return this.abrirAutor(a.autor.id);
     this.soltarTodo();
     this.escena?.enfocar(null);
@@ -314,6 +377,8 @@ export class App implements OnDestroy {
   /** Cierra la ficha y vuelve a la galaxia, sin mover la camara. */
   protected soltarTodo() {
     this.abierto.set(null);
+    // ya sin el panel: cambiar de epoca con mil renglones puestos detiene la vuelta
+    otroCuadro().then(() => { if (!this.abierto()) vestir(null); });
     this.ciudades.set([]);
     this.escena?.abrirPlaneta(null);
     this.escena?.fijarSector(null);
@@ -337,9 +402,66 @@ export class App implements OnDestroy {
     else if (de === 'sector') this.soltarTodo();
   }
 
-  private tocar(b: Blanco | null) {
+  // ------------------------------------------------------------ tres maneras de ver la galaxia
+  protected readonly galaxias = GALAXIAS;
+  protected readonly galaxia = signal(versionPedida().nombre);
+  protected readonly escogiendo = signal(false);
+  protected cambiarGalaxia(n: NombreVersion) {
+    this.escogiendo.set(false);
+    const e = this.escena;
+    if (!e || n === this.galaxia()) return;
+    this.galaxia.set(n);
+    recordarVersion(n);
+    // un enlace con ?galaxia= mandaria sobre lo escogido al recargar
+    const u = new URL(location.href);
+    if (u.searchParams.has('galaxia')) { u.searchParams.delete('galaxia'); history.replaceState(history.state, '', u); }
+    e.vestir(n, this.explorar.tenir(e.dibujoExplorar(n)));
+    const g = GALAXIAS.find((x) => x.id === n)!;
+    this.decir(this.L.tr(`Galaxia ${g.es}.`, `${g.en} galaxy.`));
+  }
+
+  // ------------------------------------------------------------ estrellas por explorar
+  protected readonly explorar = inject(Explorar);
+  protected readonly estrella = signal<FichaEstrella | null>(null);
+  private traerExplorar() {
+    const e = this.escena;
+    if (!e) return;
+    const con = e.vestida;
+    this.explorar.abrir(e.dibujoExplorar()).then(async (x) => {
+      if (!x) return;
+      e.ponerExplorar(x);
+      if (this.galaxia() !== con) { const col = await this.explorar.tenir(e.dibujoExplorar(this.galaxia())); if (col) e.tenirExplorar(col); } // cambiaron de galaxia mientras bajaban
+      const q = Number(new URLSearchParams(location.hash.slice(1)).get('estrella'));
+      if (q) this.explorar.porQid(q).then((f) => f && this.verEstrella(f, false));
+    });
+  }
+  protected async verEstrella(f: FichaEstrella, hash = true) {
+    if (this.abierto()) this.soltarTodo();
+    this.estrella.set(f);
+    if (hash) this.escribirHash();
+    this.verAyuda();
+    await otroCuadro();
+    if (this.estrella() !== f) return;
+    this.escena?.irAEstrella(f.i);
+    this.ponerEtiquetas();
+  }
+  protected soltarEstrella() {
+    if (!this.estrella()) return;
+    this.estrella.set(null);
+    this.escena?.encenderEstrella(null);
+    this.escribirHash();
+    this.ponerEtiquetas();
+  }
+
+  private async tocar(b: Blanco | null) {
     this.senal.set(null);
-    if (!b) return;
+    if (!b) return this.soltarEstrella();
+    if (b.tipo === 'estrella') {
+      if (this.eligiendoDestino()) return;
+      const f = await this.explorar.ficha(b.indice);
+      if (f) this.verEstrella(f);
+      return;
+    }
     if (b.tipo === 'ciudad') this.elegirCiudad(b.indice);
     else if (b.tipo === 'poema') this.abrirPoema(b.poema.id);
     else if (this.eligiendoDestino()) this.decir(this.L.tr('Elige un poema, no un autor.', 'Choose a poem, not an author.'));
@@ -374,8 +496,9 @@ export class App implements OnDestroy {
   }
 
   protected elegirResultado(r: Resultado) {
-    if (r.tipo === 'autor' && !this.eligiendoDestino()) this.abrirAutor(r.autor.id);
-    else if (r.tipo === 'poema') this.abrirPoema(r.poema.id);
+    if (r.tipo === 'estrella') { if (!this.eligiendoDestino()) this.verEstrella(r.ficha); }
+    else if (r.tipo === 'autor' && !this.eligiendoDestino()) this.abrirAutor(r.autor.id);
+    else if (r.tipo === 'poema') this.abrirPoema(r.poema.id, { verso: r.verso });
   }
 
   protected alAzar() {
@@ -387,28 +510,36 @@ export class App implements OnDestroy {
   }
 
   /** Viaja a un sector que no se ha visitado en esta sesion (nada se guarda fuera del navegador). */
-  protected sectorDesconocido() {
+  /** «Viajar» carga luz antes de salir (carta dis-140: la respuesta del boton dice lo que hace). */
+  protected readonly cargandoLuz = signal(false);
+  protected async sectorDesconocido() {
     const d = this.datos();
-    if (!d) return;
+    if (!d || this.cargandoLuz()) return;
+    if (!this.quieto) { this.cargandoLuz.set(true); await new Promise((r) => setTimeout(r, 420)); this.cargandoLuz.set(false); }
     const vistos = new Set(visitados());
     const actual = this.abierto()?.autor.id;
     let candidatos = d.autores.filter((a) => !vistos.has(a.id) && a.id !== actual && this.visibles().has(a.idioma));
     if (!candidatos.length) { guardarSesion('galaxia-visitados', '[]'); candidatos = d.autores.filter((a) => a.id !== actual); }
+    // tres de cada cuatro viajes van con los poco conocidos
+    const pocos = candidatos.filter((a) => a.p);
+    if (pocos.length && Math.random() < 0.75) candidatos = pocos;
     const a = candidatos[Math.floor(Math.random() * candidatos.length)];
     if (a) { this.abrirAutor(a.id); this.decir(this.L.tr(`Sector ${this.L.autor(a)}: ${a.n} ${a.n === 1 ? 'planeta' : 'planetas'}.`, `${this.L.autor(a)} sector: ${a.n} ${a.n === 1 ? 'planet' : 'planets'}.`)); }
   }
 
   private visitar(id: string) {
     const v = visitados();
-    if (!v.includes(id)) guardarSesion('galaxia-visitados', JSON.stringify([...v, id]));
+    if (v.includes(id)) return;
+    v.push(id);
+    setTimeout(() => guardarSesion('galaxia-visitados', JSON.stringify(v)), 1500);
   }
 
   private distSector(a: Autor) {
-    return Math.max(0.4, a.r * (innerWidth < 760 ? 4.9 : 2.9));
+    return Math.max(0.4, a.r * (ancho() < 760 && !acostado() ? 4.9 : 2.9));
   }
 
   private distPlaneta(p: Poema) {
-    return radioPlaneta(p.n) * (innerWidth < 760 ? 8 : 6.4);
+    return radioPlaneta(p.n) * (ancho() < 760 && !acostado() ? 6.6 : 4.9);
   }
 
   // ------------------------------------------------------------ ciudades
@@ -432,18 +563,19 @@ export class App implements OnDestroy {
   /** Ciudad que corresponde a la parte que se esta leyendo (para «Entrar a…»). */
   protected indiceCiudadDeParte() {
     const a = this.abierto();
-    return a?.tipo === 'poema' && a.texto.partes ? this.parte() : 0;
+    return a?.tipo === 'poema' && a.texto.partes ? this.parte() : this.destino()?.ciudad ?? 0;
   }
 
   protected elegirCiudad(k: number) {
     if (this.modo() === 'ciudad') this.irA(k, 0);
     else {
       this.parte.set(this.indiceParte(k));
-      if (innerWidth < 760) this.hojaGrande.set(true);
+      if (ancho() < 760) this.hojaGrande.set(true);
     }
   }
 
   protected irA(ciudad: number, verso: number) {
+    if (this.sinGrafica()) return this.parte.set(this.indiceParte(ciudad));
     const c = this.ciudades()[ciudad];
     const a = this.abierto();
     if (!c || a?.tipo !== 'poema') return;
@@ -478,7 +610,10 @@ export class App implements OnDestroy {
   }
 
   protected salirCiudad(enfocar = true) {
-    if (!this.enCiudad()) return;
+    const c = this.enCiudad();
+    if (!c) return;
+    // la hoja y el planeta quedan en la poblacion que se acaba de dejar, no en la primera
+    if (enfocar) this.parte.set(this.indiceParte(c.ciudad));
     this.enCiudad.set(null);
     this.escena?.entrarCiudad(null);
     if (!enfocar) { this.encuadrar(); this.ponerEtiquetas(); return; }
@@ -496,7 +631,7 @@ export class App implements OnDestroy {
   // ------------------------------------------------------------ camino de luz
   protected empezarCamino(p: Poema) {
     this.eligiendoDestino.set(p);
-    if (innerWidth < 760) this.hojaGrande.set(false);
+    if (ancho() < 760) this.hojaGrande.set(false);
   }
 
   /** Camino sorpresa: hacia un poema de otro idioma, a entre 4 y 7 saltos. */
@@ -594,8 +729,11 @@ export class App implements OnDestroy {
     if (c.length > 1) partes.push(`camino=${c[0]},${c[c.length - 1]}`);
     if (a?.tipo === 'poema') partes.push(`poema=${a.poema.id}`);
     const ec = this.enCiudad();
+    const d = this.destino(), cd = d && this.ciudades()[d.ciudad];
+    if (a?.tipo === 'poema' && !ec && d && cd) partes.push(`linea=${cd.inicio + d.verso}`);
     if (ec) partes.push(`ciudad=${ec.ciudad + 1}`, `verso=${ec.verso + 1}`);
     if (a?.tipo === 'autor') partes.push(`autor=${a.autor.id}`);
+    if (!a && this.estrella()) partes.push(`estrella=${this.estrella()!.q}`);
     if (this.L.actual() !== 'es') partes.push(`lengua=${this.L.actual()}`);
     const h = partes.length ? '#' + partes.join('&') : '';
     if (h === location.hash) return;
@@ -622,7 +760,9 @@ export class App implements OnDestroy {
     const ciudad = Number(h.get('ciudad')), verso = Number(h.get('verso') ?? 1);
     if (poema && this.poemas.has(poema)) {
       const ya = this.abierto()?.tipo === 'poema' && (this.abierto() as { poema: Poema }).poema.id === poema;
-      if (!ya) await this.abrirPoema(poema, { hash: false });
+      // linea: verso del poema entero contado desde 1; abre la hoja y el planeta en ese lugar
+      const linea = Number(h.get('linea'));
+      if (!ya || linea) await this.abrirPoema(poema, { hash: false, verso: linea > 0 ? linea - 1 : undefined, ciudad: ciudad > 0 ? ciudad - 1 : 0 });
       if (ciudad > 0) this.irA(ciudad - 1, verso - 1);
       else this.salirCiudad(false);
     }
@@ -673,7 +813,8 @@ export class App implements OnDestroy {
 
   protected color = (l: Idioma) => NEBULOSA.idioma[l];
   protected nombreAutor = (p: Poema) => { const a = this.autores.get(p.a); return a ? this.L.autor(a) : ''; };
-  protected mundo = (p: Poema) => (this.L.ui() === 'en' ? MUNDOS_EN : MUNDOS)[familiaDe(p)];
+  protected mundo = (p: Poema) => { const t = TEMAS[climaDe(p)[0]]; return this.L.tr(t.mundo, t.world); };
+  protected temas = (p: Poema) => [...new Set(climaDe(p))].map((i) => this.L.tr(TEMAS[i].nombre, TEMAS[i].name)).join(this.L.tr(' y ', ' and '));
   protected tipo = (t?: TipoCiudad) => (t ? this.L.tr(t, TIPO_EN[t]) : '');
   protected poema = (id?: string) => (id ? this.poemas.get(id) : undefined);
   protected lunas = (p: Poema) => Math.min(4, p.v.filter((id) => this.poemas.get(id)?.l !== p.l).length);
@@ -700,11 +841,18 @@ function ciudadesDe(p: Poema, t: Texto, tr: Traduccion | null, L: Lenguas): Ciud
       if (l.o.trim()) actual.push(l);
       else if (actual.length) { bloques.push({ nombre: '', lineas: actual }); actual = []; }
     }
-    // estrofas muy cortas se juntan: a lo mas doce caserios por planeta
-    while (bloques.length > 12) {
-      let k = 0;
-      for (let i = 1; i < bloques.length - 1; i++) if (bloques[i].lineas.length + bloques[i + 1].lineas.length < bloques[k].lineas.length + bloques[k + 1].lineas.length) k = i;
-      bloques.splice(k, 2, { nombre: '', lineas: [...bloques[k].lineas, ...bloques[k + 1].lineas] });
+    // Cada poblacion mide lo que tiene dentro. En un poema corto cada estrofa es un caserio; desde 40 versos
+    // las estrofas seguidas se juntan en pueblos de unos 28, para que lo grande del poema se vea en el lugar.
+    if (p.n >= 40 && bloques.length > 1) {
+      const meta = p.n / Math.max(1, Math.min(12, Math.round(p.n / 28))), juntos: typeof bloques = [];
+      for (const b of bloques) {
+        const u = juntos[juntos.length - 1];
+        if (u && u.lineas.length + b.lineas.length / 2 <= meta) u.lineas.push(...b.lineas);
+        else juntos.push({ nombre: '', lineas: [...b.lineas] });
+      }
+      // lo que sobra al final no alcanza para otro pueblo
+      if (juntos.length > 1 && juntos[juntos.length - 1].lineas.length < 18) juntos[juntos.length - 2].lineas.push(...juntos.pop()!.lineas);
+      bloques.splice(0, bloques.length, ...juntos);
     }
     if (bloques.length === 1) { bloques[0].nombre = L.titulo(p); bloques[0].lang = L.langTitulo(p); }
     for (const b of bloques) if (!b.nombre) {
@@ -714,11 +862,9 @@ function ciudadesDe(p: Poema, t: Texto, tr: Traduccion | null, L: Lenguas): Ciud
     }
   }
   let n = 0;
-  // en un poema de 60 versos o mas la primera estrofa es la cabecera: un pueblo entre caserios
-  const cabecera = !t.partes?.length && p.n >= 60;
-  return bloques.map((b, i) => {
+  return bloques.map((b) => {
     const llenos = b.lineas.filter((l) => l.o.trim()), versos = llenos.map((l) => l.o);
-    const c = { cabecera: cabecera && i === 0, nombre: b.nombre, lang: b.lang ?? p.l, tr: llenos.some((l) => l.t) ? llenos.map((l) => l.t) : null, tipo: tipoCiudad(cabecera && i === 0 ? Math.max(60, versos.length) : versos.length), versos, inicio: n + 1 };
+    const c = { nombre: b.nombre, lang: b.lang ?? p.l, tr: llenos.some((l) => l.t) ? llenos.map((l) => l.t) : null, tipo: tipoCiudad(versos.length), versos, inicio: n + 1 };
     n += versos.length;
     return c;
   });
@@ -729,8 +875,10 @@ function recortar(t: string) {
   return s.length > 38 ? s.slice(0, 36).replace(/\s+\S*$/, '') + '…' : s;
 }
 
+/** Se lee una vez, con la pagina ya quieta: la primera lectura del almacenamiento puede detener 100 ms en un celular. */
+let yaVisitados: string[] | null = null;
 function visitados(): string[] {
-  try { return JSON.parse(sessionStorage.getItem('galaxia-visitados') ?? '[]'); } catch { return []; }
+  try { return (yaVisitados ??= JSON.parse(sessionStorage.getItem('galaxia-visitados') ?? '[]') as string[]); } catch { return (yaVisitados = []); }
 }
 
 function guardarSesion(k: string, v: string) {

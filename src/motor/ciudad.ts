@@ -1,10 +1,13 @@
 import * as THREE from 'three';
-import { BARRIO_V, CIELO_F, CIELO_V, EDIFICIO_F, GENTE_F, LETRA_V, MATA_V, PASEO_V, PINTURA_F, PLAZA_V, SOMBRA_F, SUELO_F, SUELO_V, VIAJE_V } from './ciudad.glsl';
+import { AIRE_F, AIRE_V, BARRIO_V, CIELO_F, CIELO_V, EDIFICIO_F, GENTE_F, HUMO_F, HUMO_V, LETRA_V, MATA_V, PASEO_V, PINTURA_F, PLAZA_V, SOMBRA_F, SUELO_F, SUELO_V, VIAJE_V } from './ciudad.glsl';
 import { NEBULOSA } from './estilos';
-import { TipoCiudad } from './mundos';
+import { AMBIENTES, TOMAS } from './ambiente';
+import { Cultura, Epoca } from './culturas';
+import { conTorres, estampaDe, trazaDe } from './estampa';
+import { tamanoCiudad, TipoCiudad } from './mundos';
 import { crudo } from './planetas';
 import { calcularPlano, MAX_EDIFICIOS, MAX_GENTE, PedidoPlano, Plano } from './plano';
-import { Cultura, Mata, Molde, Piezas, piezasDe, TRAZAS } from './urbe';
+import { Mata, Molde, Pedido, Piezas, piezasDe } from './urbe';
 
 /*
  * Ciudad que se reacomoda: casas y gente forman las palabras del verso.
@@ -33,22 +36,16 @@ function obrero(): Worker | null {
 
 const curva = (k: number) => { k = Math.max(0, Math.min(1, k)); return k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; };
 
-/** Colores de muros y tejas segun de donde es la poblacion. Es de noche: van a media luz. */
-const MUROS: Record<string, string[]> = {
-  eu: ['#8d86a8', '#a88f90', '#7682ad', '#b39c84', '#957a90', '#87929e'],
-  mx: ['#c8457c', '#3e62b8', '#d29136', '#3a9486', '#bf533c', '#d3c8ba'],
-  zh: ['#8e8999', '#a69b92', '#7b8093', '#98867d', '#877c8e', '#ab9f9c'],
-  metro: ['#454e86', '#544891', '#375684', '#62558a', '#414b7c', '#6a6399'],
-};
-const TEJAS: Record<string, string[]> = { eu: ['#8a4a44', '#9c5e48', '#66506f'], mx: ['#a85a42', '#b8694a', '#8a4f5c'], zh: ['#45596b', '#526668', '#5f5164'], metro: ['#3a5f86', '#3f7f8c', '#6a5a9a'] };
-const COPAS: Record<Mata, Record<Cultura, string[]>> = {
-  arbol: { eu: ['#3f7a5c', '#4f8a5a', '#2f6a62'], mx: ['#4a8a55', '#8f6bd6', '#3f7a52'], zh: ['#4a8060', '#d98aa8', '#3f7468'] }, // jacarandas y ciruelos en flor
-  cipres: { eu: ['#2c5f52', '#356b55', '#2a5560'], mx: ['#2c5f52', '#356b55', '#2a5560'], zh: ['#2c5f52', '#356b55', '#2a5560'] },
-  agave: { eu: ['#5f9a94', '#6fa89a', '#558c8c'], mx: ['#5f9a94', '#6fa89a', '#558c8c'], zh: ['#5f9a94', '#6fa89a', '#558c8c'] },
-  farol: { eu: ['#ffffff', '#ffffff', '#ffffff'], mx: ['#ffffff', '#ffffff', '#ffffff'], zh: ['#ffffff', '#ffffff', '#ffffff'] },
-  pajar: { eu: ['#b89552', '#c4a25e', '#a8864a'], mx: ['#b89552', '#c4a25e', '#a8864a'], zh: ['#b89552', '#c4a25e', '#a8864a'] },
-};
-const MATAS = Object.keys(COPAS) as Mata[];
+const METRO = { muros: ['#454e86', '#544891', '#375684', '#62558a', '#414b7c', '#6a6399'], tejas: ['#3a5f86', '#3f7f8c', '#6a5a9a'] };
+/** Copas que no dependen del lugar. `segunda` es el arbol propio de la cultura (estampa.ts). */
+const COPAS: Partial<Record<Mata, string[]>> = { agave: ['#5f9a94', '#6fa89a', '#558c8c'], farol: ['#ffffff', '#ffffff', '#ffffff'], pajar: ['#b89552', '#c4a25e', '#a8864a'] };
+const SEGUNDAS: Record<string, string[]> = { cipres: ['#2c5f52', '#356b55', '#2a5560'], palmera: ['#4a9a58', '#3f8a55', '#6aa850'], abedul: ['#9ab050', '#7aa050', '#b8a848'], conifera: ['#2c5f4a', '#25544a', '#356b50'], sombrilla: ['#3f7048', '#4a7a4c', '#356248'], ombu: ['#4f8a48', '#5f9450', '#437a44'], bambu: ['#7ab060', '#6aa058', '#8fb868'] };
+const MATAS: Mata[] = ['arbol', 'cipres', 'agave', 'farol', 'pajar'];
+const GRIS = Array.from({ length: 6 }, () => '#808080');
+const MOTAS = 420;
+
+/** Donde esta el lector: lo que hace distinta a una poblacion de otra. */
+export interface Lugar { color: string; segundo: THREE.Color; tipo: TipoCiudad; versos: number; cultura: Cultura; epoca: Epoca; clima: number; toma: number }
 
 const HUECO: Molde = { position: [new Float32Array(9), 3] };
 const filas = () => Array.from({ length: 5 }, () => new THREE.Vector3(0, 6, 2));
@@ -62,10 +59,12 @@ export class CiudadVerso {
   private u = {
     uT: { value: 10 }, uDur: { value: this.dur }, uTiempo: { value: 0 }, uTramo: { value: this.movil ? 36 : 64 },
     uRect0: { value: new THREE.Vector2(6, 2) }, uRect1: { value: new THREE.Vector2(6, 2) }, uFilas0: { value: filas() }, uFilas1: { value: filas() }, uRenglon0: { value: new THREE.Vector2(1, 6) }, uRenglon1: { value: new THREE.Vector2(1, 6) },
-    uTrama: { value: new THREE.Vector4(...TRAZAS.caserío.trama) }, uPlaza: { value: new THREE.Vector4(1, 1, 1, 0) }, uAlcance: { value: 4 }, uAltura: { value: 1 }, uCasas: { value: new THREE.Vector4(0, 1, 0, 3) },
+    uTrama: { value: new THREE.Vector4(4.8, 1.4, 0.28, 1) }, uPlaza: { value: new THREE.Vector4(1, 1, 1, 0) }, uAlcance: { value: 4 }, uAltura: { value: 1 }, uCasas: { value: new THREE.Vector4(0, 1, 0, 3) },
     uNiebla: { value: crudo(NEBULOSA.ciudad.niebla) }, uNiebla0: { value: 26 }, uNiebla1: { value: 60 },
     uLetra: { value: crudo(NEBULOSA.ciudad.letra) }, uVentana: { value: crudo(NEBULOSA.ciudad.ventana) }, uTecho: { value: crudo(NEBULOSA.ciudad.techo) },
-    uMuros: { value: MUROS['eu'].map(crudo) }, uTejas: { value: TEJAS['eu'].map(crudo) }, uRodapie: { value: 0 }, uVidrio: { value: 0 },
+    uMuros: { value: GRIS.map(crudo) }, uTejas: { value: GRIS.slice(3).map(crudo) }, uRodapie: { value: 0 }, uFabrica: { value: 0 }, uNieve: { value: 0 }, uAfuera: { value: 0 },
+    uLuz: { value: new THREE.Vector3(-0.45, 0.8, 0.4).normalize() }, uTinte: { value: new THREE.Vector3(1, 1, 1) }, uSol: { value: new THREE.Vector3(1, 1, 1) }, uCielo: { value: new THREE.Vector3(1, 1, 1) }, uCenit: { value: new THREE.Color() },
+    uMota: { value: new THREE.Vector4(0, 0, 0, 0) }, uMotas: { value: [new THREE.Color(), new THREE.Color()] }, uCampoAire: { value: new THREE.Vector3(20, 8, 16) }, uPunto: { value: 1 }, uVidrio: { value: 0 },
     uSuelo: { value: crudo(NEBULOSA.ciudad.suelo) }, uCalle: { value: crudo(NEBULOSA.ciudad.calle) }, uCampo: { value: new THREE.Color(0.1, 0.2, 0.15) }, uTierra: { value: crudo('#4a3a3c') }, uPiso: { value: 1 },
     uMasA: { value: null as THREE.Texture | null }, uMasB: { value: null as THREE.Texture | null }, uTamA: { value: new THREE.Vector2(1, 1) }, uTamB: { value: new THREE.Vector2(1, 1) },
   };
@@ -73,8 +72,12 @@ export class CiudadVerso {
   private gente: THREE.Mesh;
   private barrio: THREE.Mesh;
   private sombra: THREE.Mesh | null = null;
+  private sombraMatas: Partial<Record<Mata, THREE.Mesh>> = {};
+  private humo: THREE.Points;
   private paseo: THREE.Mesh;
   private plaza: THREE.Mesh;
+  private aire: THREE.Points;
+  private toma = TOMAS[0];
   private matas = {} as Record<Mata, THREE.Mesh>;
   private lugar = '';
   private t0 = 0;
@@ -108,51 +111,83 @@ export class CiudadVerso {
     this.barrio = pon(nada, matB);
     // la sombra es la misma casa echada en el suelo; el minimo entre colores evita que se encimen
     if (!this.movil) {
-      this.sombra = pon(nada, mat(BARRIO_V, SOMBRA_F, { defines: { SOMBRA: '' }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor }));
+      const oscura = { defines: { SOMBRA: '' }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } as const;
+      this.sombra = pon(nada, mat(BARRIO_V, SOMBRA_F, oscura));
+      const deMata = mat(MATA_V, SOMBRA_F, { ...oscura, uniforms: { uFijo: { value: 0 } } });
+      for (const m of ['arbol', 'cipres'] as const) this.sombraMatas[m] = pon(nada, deMata);
     }
     this.paseo = pon(nada, mat(PASEO_V, GENTE_F));
-    for (const m of MATAS) this.matas[m] = pon(nada, mat(MATA_V, PINTURA_F, { uniforms: { uCopas: { value: COPAS[m].eu.map(crudo) } } }));
-    this.plaza = pon(nada, mat(PLAZA_V, PINTURA_F, { uniforms: { uCopas: { value: COPAS.arbol.eu.map(crudo) } } }));
+    for (const m of MATAS) this.matas[m] = pon(nada, mat(MATA_V, PINTURA_F, { uniforms: { uFijo: { value: m === 'farol' || m === 'pajar' ? 1 : 0 }, uCopas: { value: GRIS.slice(3).map(crudo) } } }));
+    this.plaza = pon(nada, mat(PLAZA_V, PINTURA_F, { uniforms: { uCopas: { value: GRIS.slice(3).map(crudo) } } }));
+    // lo que flota en el aire: nieve, petalos, brasas, hojas...
+    const g = new THREE.BufferGeometry(), motas = new Float32Array((this.movil ? 0.45 : 1) * MOTAS * 3).map((_, i) => (Math.sin(i * 12.9898) * 43758.5453) % 1).map(Math.abs);
+    g.setAttribute('position', new THREE.BufferAttribute(motas, 3));
+    this.aire = new THREE.Points(g, mat(AIRE_V, AIRE_F, { transparent: true, depthWrite: false }));
+    this.aire.frustumCulled = false;
+    this.scene.add(this.aire);
+    // con sus atributos desde el principio: sin ellos se compilaba otro sombreador, y el bueno llegaba a media entrada
+    const humo = new THREE.BufferGeometry();
+    for (const [n, k] of [['position', 3], ['aLugar', 4], ['aForma', 4], ['aHumo', 2]] as const) humo.setAttribute(n, new THREE.BufferAttribute(new Float32Array(k), k));
+    this.humo = new THREE.Points(humo, mat(HUMO_V, HUMO_F, { transparent: true, depthWrite: false }));
+    this.humo.frustumCulled = this.humo.visible = false;
+    this.scene.add(this.humo);
     this.obrero?.addEventListener('message', this.alLlegar);
     this.mostrarPoblacion(false);
     this.vaciar();
   }
 
-  /** La ciudad hereda de su planeta algo del color; de su extension, la traza; y de su autor, la arquitectura. */
-  situar(color: string, segundo: THREE.Color, tipo: TipoCiudad, cultura: Cultura) {
-    const c = NEBULOSA.ciudad, u = this.u, t = TRAZAS[tipo], metro = tipo === 'metrópoli', campo = t.suelo < 2;
-    // es de noche: los colores del planeta llegan apagados
+  /** De su planeta hereda el aire y algo del color; de sus versos, la extension; de su autor, la arquitectura y la epoca. */
+  situar({ color, segundo, tipo, versos, cultura, epoca, clima, toma }: Lugar) {
+    const c = NEBULOSA.ciudad, u = this.u, t = trazaDe(tipo, cultura, epoca), e = estampaDe(cultura, epoca, tipo), torres = conTorres(tipo, cultura, epoca), ciudad = tipo === 'ciudad' || tipo === 'metrópoli', a = AMBIENTES[clima];
+    // los colores del planeta llegan apagados
     const apaga = (x: THREE.Color, k: number) => { const g = x.r * 0.3 + x.g * 0.59 + x.b * 0.11; return x.clone().lerp(new THREE.Color(g, g, g), k); };
-    const mundo = apaga(crudo(color), 0.35), otro = apaga(segundo, 0.45), llave = metro ? 'metro' : cultura, viva = cultura === 'mx' && !metro;
-    u.uNiebla.value.copy(crudo(c.niebla)).lerp(mundo, 0.22);
+    const mundo = apaga(crudo(color), 0.35), otro = apaga(segundo, 0.45), muros = torres ? METRO.muros : e.muros, tejas = torres ? METRO.tejas : e.tejas;
+    u.uNiebla.value.copy(crudo(a.niebla)).lerp(mundo, 0.06);
+    u.uCenit.value.copy(crudo(a.cenit));
+    u.uLuz.value.set(...a.luz).normalize();
+    u.uTinte.value.set(...a.tinte);
+    u.uSol.value.set(...a.sol);
+    u.uCielo.value.set(...a.cielo);
+    u.uNieve.value = a.nieve;
+    u.uAfuera.value = tipo === 'metrópoli' ? 0 : a.afuera;
     u.uSuelo.value.copy(crudo(c.suelo)).lerp(mundo, 0.07);
-    u.uCalle.value.copy(crudo(tipo === 'pueblo' ? (cultura === 'mx' ? '#5a4550' : '#48424f') : '#35305a')).lerp(mundo, 0.2);
-    u.uTecho.value.copy(crudo(metro ? '#3f4a72' : '#6a6484')).lerp(otro, 0.12);
-    u.uMuros.value.forEach((x, i) => x.copy(crudo(MUROS[llave][i])).lerp(otro, viva ? 0.06 : 0.16));
-    u.uTejas.value.forEach((x, i) => x.copy(crudo(TEJAS[llave][i])).lerp(otro, 0.14));
-    u.uCampo.value.copy(crudo(cultura === 'mx' ? '#3a6a4c' : '#2f6652')).lerp(mundo, 0.34).multiplyScalar(0.8);
-    u.uTierra.value.copy(crudo(cultura === 'mx' ? '#6b4a40' : '#55474c')).lerp(mundo, 0.24);
-    u.uRodapie.value = viva ? 1 : 0;
-    u.uVidrio.value = metro ? 1 : 0;
+    u.uCalle.value.copy(crudo(t.suelo > 1 ? '#35305a' : '#524a56')).lerp(crudo(e.tierra), t.suelo > 1 ? 0 : 0.35).lerp(mundo, 0.1);
+    u.uTecho.value.copy(crudo(torres ? '#3f4a72' : '#6a6484')).lerp(otro, 0.12);
+    u.uMuros.value.forEach((x, i) => x.copy(crudo(muros[i])).lerp(otro, 0.05));
+    u.uTejas.value.forEach((x, i) => x.copy(crudo(tejas[i])).lerp(otro, 0.05));
+    u.uCampo.value.copy(crudo(e.campo)).lerp(otro, 0.22).multiplyScalar(0.8);
+    u.uTierra.value.copy(crudo(e.tierra)).lerp(mundo, 0.1);
+    u.uRodapie.value = e.rodapie && !torres ? 1 : 0;
+    u.uFabrica.value = torres ? 0 : e.fabrica;
+    u.uVidrio.value = torres ? 1 : 0;
     u.uPiso.value = t.suelo;
     u.uTrama.value.set(...t.trama);
     u.uPlaza.value.set(t.plaza[0], t.plaza[1], t.atrio, this.movil ? 0 : 0.1);
-    u.uAlcance.value = t.alcance;
+    u.uAlcance.value = t.alcance[0] + (t.alcance[1] - t.alcance[0]) * tamanoCiudad(versos);
     u.uAltura.value = t.letra;
-    // las casas del verso son de aqui: tejado en el caserio, azotea en Mexico y en la metropoli
-    u.uCasas.value.set(...(viva ? [0, 1, 0, tipo === 'caserío' ? 3 : 8] : metro ? [0, 1, 4, 0] : tipo === 'ciudad' ? [0, 1, 3, 6] : [3, 1, 2, 0]) as [number, number, number, number]);
-    const lugar = `${tipo}|${cultura}`;
+    // las casas del verso son de aqui
+    u.uCasas.value.set(...((torres ? [0, 1, 4, 0] : e.verso) as [number, number, number, number]));
+    const f = a.flota;
+    this.aire.visible = !!f && !this.sinMovimiento();
+    if (f) { u.uMota.value.set(f.cae, f.viento, f.tam, f.luce); f.colores.forEach((x, i) => u.uMotas.value[i].copy(crudo(x))); }
+    this.toma = TOMAS[toma % TOMAS.length];
+    this.camara.fov = this.toma.lente;
+    const lugar = `${tipo}|${cultura}|${epoca}`;
+    for (const m of [...MATAS]) ((this.matas[m].material as THREE.ShaderMaterial).uniforms['uCopas'].value as THREE.Color[]).forEach((x, i) => x.copy(crudo((m === 'arbol' ? e.copas : m === 'cipres' ? SEGUNDAS[e.segunda] : COPAS[m]!)[i])).lerp(otro, 0.1).multiplyScalar(ciudad ? 0.84 : 0.94));
     if (lugar === this.lugar) return;
     this.lugar = lugar;
-    for (const m of MATAS) ((this.matas[m].material as THREE.ShaderMaterial).uniforms['uCopas'].value as THREE.Color[]).forEach((x, i) => x.copy(crudo(COPAS[m][cultura][i])).lerp(otro, 0.12).multiplyScalar(campo ? 0.92 : 0.8));
     // la poblacion se arma en el worker; mientras llega, no se ve la anterior
     this.mostrarPoblacion(false);
-    if (this.obrero && trabajador) this.obrero.postMessage({ urbe: [tipo, cultura, this.movil], lugar });
-    else this.levantar(piezasDe(tipo, cultura, this.movil));
+    const pedido: Pedido = [tipo, cultura, epoca, this.movil];
+    if (this.obrero && trabajador) this.obrero.postMessage({ urbe: pedido, lugar });
+    else this.levantar(piezasDe(...pedido));
   }
 
+  /** Clase, cultura y epoca de lo que se ve; lo leen las pruebas. */
+  get donde() { return this.lugar; }
+
   private mostrarPoblacion(si: boolean) {
-    for (const m of [this.casas, this.gente, this.barrio, this.sombra, this.paseo, this.plaza, ...Object.values(this.matas)]) if (m) m.visible = si;
+    for (const m of [this.casas, this.gente, this.barrio, this.sombra, this.paseo, this.plaza, this.humo, ...Object.values(this.matas), ...Object.values(this.sombraMatas)]) if (m) m.visible = si;
   }
 
   private levantar(p: Piezas) {
@@ -160,6 +195,7 @@ export class CiudadVerso {
     if (this.casas.geometry.getAttribute('position').count === 3) { this.vestir(this.casas.geometry, p.edificio); this.vestir(this.gente.geometry, p.persona); }
     cambia(this.barrio, this.fijas(p.edificio, { aLugar: 4, aForma: 4 }, p.casas));
     if (this.sombra) this.sombra.geometry = this.barrio.geometry;
+    this.humear(p.casas);
     cambia(this.paseo, this.fijas(p.persona, { aRuta: 3, aPaso: 3 }, p.paseo));
     cambia(this.plaza, this.vestir(new THREE.BufferGeometry(), p.plaza));
     this.mostrarPoblacion(true);
@@ -167,8 +203,25 @@ export class CiudadVerso {
       const hay = p.matas[m].length > 0;
       this.matas[m].visible = hay;
       cambia(this.matas[m], hay ? this.fijas(p.formas[m], { aPos: 4, aSem: 1 }, p.matas[m]) : new THREE.BufferGeometry());
+      const s = this.sombraMatas[m];
+      if (s) { s.geometry = this.matas[m].geometry; s.visible = hay; }
     }
     this.alCambiar();
+  }
+
+  /** Humo en algunas casas con tejado; en la metropoli y con movimiento reducido, no. */
+  private humear(casas: Float32Array) {
+    const BOCANADAS = this.movil ? 7 : 11, lugar: number[] = [], forma: number[] = [], humo: number[] = [];
+    let n = 0;
+    for (let i = 0; i < casas.length && n < (this.movil ? 7 : 18); i += 8) {
+      const estilo = casas[i + 5], sem = casas[i + 6];
+      if (estilo < 2 || estilo === 4 || estilo === 5 || estilo === 8 || (sem * 61) % 1 > 0.16) continue;
+      n++;
+      for (let k = 0; k < BOCANADAS; k++) { lugar.push(...casas.subarray(i, i + 4)); forma.push(...casas.subarray(i + 4, i + 8)); humo.push((k + sem) / BOCANADAS, sem); }
+    }
+    this.humo.geometry.dispose();
+    this.humo.geometry = this.vestir(new THREE.BufferGeometry(), { position: [new Float32Array(n * BOCANADAS * 3), 3], aLugar: [new Float32Array(lugar), 4], aForma: [new Float32Array(forma), 4], aHumo: [new Float32Array(humo), 2] });
+    this.humo.visible = n > 0 && !this.sinMovimiento() && this.u.uVidrio.value < 0.5;
   }
 
   /** De noche, sin verso: todavia no se ha levantado ninguna casa de letra. */
@@ -275,14 +328,27 @@ export class CiudadVerso {
     this.dist = this.distMeta;
   }
 
-  /** Distancia para que el verso quepa con margen. Los versos cortos no llenan toda la pantalla. */
+  /** Distancia para que el verso quepa con margen desde la toma de esta poblacion. Los versos cortos no llenan toda la pantalla. */
   private encuadrar() {
-    const vertical = this.camara.aspect < 0.8;
-    const ancho = Math.max(this.largo * (vertical ? 1.06 : 1.13), vertical ? 10 : 19);
+    const vertical = this.camara.aspect < 0.8, { sube, gira } = this.mirada();
     const tv = Math.tan(THREE.MathUtils.degToRad(this.camara.fov / 2)), th = tv * this.camara.aspect;
-    this.distMeta = Math.max(ancho / 2 / th + this.fondo * (vertical ? 0.42 : 0.3), (this.fondo * (vertical ? 1.05 : 0.84)) / tv, 8);
+    const mx = Math.max(this.largo, vertical ? 9.4 : 16.8) / 2, mz = this.fondo / 2, su = Math.sin(sube), cu = Math.cos(sube), sg = Math.sin(gira), cg = Math.cos(gira);
+    let d = 8;
+    // cada esquina del verso pide su propia distancia: lo que mide a lo ancho y a lo alto, mas lo que se acerca a la camara
+    for (const x of [-mx, mx]) for (const z of [-mz, mz]) {
+      const lado = Math.abs(x * cg - z * sg), frente = x * sg + z * cg;
+      d = Math.max(d, (lado * (vertical ? 1.05 : 1.12)) / th + frente * cu, (Math.abs(frente * su) * (vertical ? 2.7 : 2.25)) / tv + frente * cu);
+    }
+    // en pantalla ancha cabe tambien el edificio mayor, que esta detras de la plaza
+    if (!vertical) {
+      const [, hz, atrio] = this.u.uPlaza.value, z = -(this.fondo / 2 + 0.95 + hz * 2 + atrio * 0.55), alto = atrio * (this.donde.includes('|zh|') ? 1.75 : 0.95);
+      d = Math.max(d, ((alto * cu - z * cg * su) * 1.12) / tv + z * cg * cu + alto * su);
+    }
+    this.distMeta = d;
     this.camara.updateProjectionMatrix();
   }
+  /** En una pantalla angosta el giro haria el verso mas chico: se queda casi de frente. */
+  private mirada() { return { sube: this.toma.sube, gira: this.camara.aspect < 0.8 ? this.toma.gira * 0.3 : this.toma.gira }; }
 
   /** Dibuja un cuadro. `llegada` va de 1 (alto, al entrar) a 0. Devuelve true mientras haya que seguir. */
   dibujar(renderer: THREE.WebGLRenderer, ahora: number, dt: number, llegada = 0): boolean {
@@ -297,9 +363,11 @@ export class CiudadVerso {
     this.camara.near = d * 0.1;
     this.camara.far = d * 5;
     this.camara.updateProjectionMatrix();
-    const vaiven = quieto ? 0 : Math.sin(ahora * 0.00018) * 0.05;
-    const ang = 0.84 + llegada * 0.6; // inclinacion: se lee el verso desde las azoteas y se ven las fachadas
-    this.camara.position.set(Math.sin(vaiven) * d * 0.5, Math.sin(ang) * d, Math.cos(ang) * d);
+    // se mece un poco; al llegar baja en picada desde lo alto hasta su toma
+    const { sube, gira } = this.mirada(), yaw = gira + (quieto ? 0 : Math.sin(ahora * 0.00018) * this.toma.mece * 0.5) + llegada * 0.35, ang = Math.min(1.5, sube + llegada * 0.7);
+    this.camara.position.set(Math.sin(yaw) * Math.cos(ang) * d, Math.sin(ang) * d, Math.cos(yaw) * Math.cos(ang) * d);
+    this.u.uCampoAire.value.set(d * 0.75, d * 0.5, d * 0.7);
+    this.u.uPunto.value = renderer.domElement.height / 2 / Math.tan(THREE.MathUtils.degToRad(this.camara.fov / 2));
     this.camara.lookAt(0, 0, 0);
     renderer.render(this.scene, this.camara);
     return !quieto;

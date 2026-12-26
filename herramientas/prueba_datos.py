@@ -6,6 +6,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import epocas  # noqa: E402
+from encabezados import separar  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -19,13 +23,13 @@ def clave(linea: str) -> str:
 def idiomas(poemas: list) -> list[str]:
     """Lo que baja la pagina: nada que se lea solo en chino o en cirilico, y cada verso traducido en su renglon."""
     pub, fallas = RAIZ / "public" / "datos", []
-    ajeno, legible = re.compile(r"[\u0400-\u04ff\u3400-\u9fff]"), re.compile(r"[A-Za-z\u00c0-\u024f]")
+    ajeno, legible = re.compile(r"[\u0400-\u06ff\u0750-\u077f\u10a0-\u10ff\u3400-\u9fff]"), re.compile(r"[A-Za-z\u00c0-\u024f]")
 
     def leer(f: Path) -> dict:
         return json.loads(f.read_text(encoding="utf-8"))
     autores, por_id = leer(pub / "galaxia.json")["autores"], {p["id"]: p for p in poemas}
     for l in ("es", "en"):
-        n = leer(pub / f"nombres-{l}.json")
+        n = leer(pub / f"nombres-{l}.json") | leer(pub / f"titulos-{l}.json")
         for p in poemas:
             t = n["t"].get(p["id"], p["titulo"])
             if ajeno.search(t) or not legible.search(t):
@@ -38,13 +42,38 @@ def idiomas(poemas: list) -> list[str]:
                 fallas.append(f"sin biografía ({l}): {a['id']}")
         for f in (pub / "traducciones" / l).glob("*.json"):
             for i, t in leer(f).items():
-                renglones, cortes = por_id[i]["texto"].split("\n"), [x["verso"] for x in por_id[i].get("partes") or []] + [None]
+                renglones, cortes = separar(por_id[i])[1].split("\n"), [x["verso"] for x in por_id[i].get("partes") or []] + [None]
                 tramos = [(renglones, t["texto"])] if "texto" in t else [(renglones[cortes[int(k)]:cortes[int(k) + 1]], x) for k, x in t.get("partes", {}).items()]
                 for a, b in tramos:
                     a, b = "\n".join(a).rstrip("\n").split("\n"), b.split("\n")
                     if len(a) != len(b) or any(bool(x.strip()) != bool(y.strip()) for x, y in zip(a, b)):
                         fallas.append(f"traducción desalineada ({l}): {i}")
+    # cada autor abre con el estilo de su epoca, y siempre con el mismo
+    g = leer(pub / "galaxia.json")
+    antes = {a["id"]: a.get("e") for a in g["autores"]}
+    fallas += [f"estilo que no sigue la regla: {a['id']} {antes[a['id']]} / {a['e']}" for a in epocas.aplicar(g)["autores"] if a["e"] != antes[a["id"]]]
+    for a in ("dante-alighieri", "atlas"), ("li-bai", "atlas"), ("johann-wolfgang-von-goethe", "observatorio"), ("ruben-dario", "cabina"):
+        if antes.get(a[0]) != a[1]:
+            fallas.append(f"estilo: {a[0]} es {antes.get(a[0])}, no {a[1]}")
     return fallas
+
+
+def explorar():
+    """Las estrellas por explorar: columnas parejas, nadie repetido, nadie muerto despues de 1925, y ningun autor que ya tenga poemas."""
+    ruta = RAIZ / "public/datos/explorar.json"
+    if not ruta.exists():
+        return []
+    e, malas = json.loads(ruta.read_text(encoding="utf8")), []
+    if len({len(e[k]) for k in "qnoabpl"}) != 1:
+        malas.append("explorar: columnas de distinto largo")
+    if len(set(e["q"])) != len(e["q"]):
+        malas.append("explorar: alguien se repite")
+    fin = lambda f: f if isinstance(f, int) else f[0] + 9 if f[1] == 8 else f[0] * 100
+    malas += [f"explorar: {n} muere en {b}" for n, b in zip(e["n"], e["b"]) if fin(b) > 1925]
+    con = {a["wikidata"].rsplit("/", 1)[1] for a in json.loads((RAIZ / "datos/poemas.json").read_text(encoding="utf8"))["autores"] if a.get("wikidata")}
+    malas += [f"explorar: Q{q} ya tiene poemas" for q in e["q"] if f"Q{q}" in con]
+    malas += [f"explorar: {n} sin lugar valido" for n, p in zip(e["n"], e["p"]) if not 0 <= p <= len(e["lugares"])]
+    return malas
 
 
 def main() -> int:
@@ -81,6 +110,7 @@ def main() -> int:
     falsas = ("paraquelosleasconlosojosgrises", "paraquelosleascontusojosgrises", "nohassentidoenlanoche")
     fallas += [f"falso Bécquer: {p['id']}" for p in poemas if p["autor"] == "gustavo-adolfo-becquer" and clave(p["texto"].split("\n")[0]) in falsas]
     fallas += idiomas(poemas)
+    fallas += explorar()
     print("\n".join(fallas) or f"{len(poemas)} poemas, {len(por_autor)} autores: sin copias, sin restos, sin pasar de 40 por autor; nombres, títulos y biografías en español e inglés; traducciones verso con verso")
     return bool(fallas)
 

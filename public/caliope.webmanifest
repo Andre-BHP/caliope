@@ -1,0 +1,16 @@
+{
+  "name": "Calíope, una galaxia de poemas",
+  "short_name": "Calíope",
+  "description": "Poemas de dominio público de todo el mundo en una galaxia que se explora.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06050d",
+  "theme_color": "#06050d",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

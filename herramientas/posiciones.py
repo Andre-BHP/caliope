@@ -7,6 +7,7 @@ Salida:
   datos/vecinos.json          10 vecinos mas cercanos por poema (coseno)
   public/datos/galaxia.json   lo que carga la pagina: autores y poemas con x,y,z
   public/datos/textos/*.json  textos por autor (se cargan al abrir un poema)
+Despues hay que correr climas.py, que agrega el mundo de cada poema.
 
 Modelo: BAAI/bge-m3 (licencia MIT), corre local con sentence-transformers.
 Mapa: galaxia espiral con un sector por autor, mezclada a proposito (no por tema,
@@ -21,7 +22,10 @@ import os
 import sys
 from pathlib import Path
 
+import epocas  # el estilo de cada autor
 import numpy as np
+
+from encabezados import separar
 
 RAIZ = Path(__file__).resolve().parent.parent
 os.environ.setdefault("HF_HOME", str(RAIZ / ".cache" / "hf"))  # el modelo se guarda fuera del repo
@@ -170,18 +174,25 @@ def main():
     pub = RAIZ / "public" / "datos"
     (pub / "textos").mkdir(parents=True, exist_ok=True)
     salida_autores = []
+    wikis = json.loads((RAIZ / "datos/idiomas/wikipedias.json").read_text(encoding="utf-8"))["autores"]  # poco conocido: pagina en menos de 15
     for a in autores:
         c = centros.get(a["id"])
         if c is None:
             continue
         salida_autores.append({
             "id": a["id"], "nombre": a["nombre"], "nac": a["nacimiento"], "muerte": a["muerte"],
-            "pais": next((x for x in a["paises"] if not re.fullmatch(r"Q\d+", x)), None), "idioma": a["idioma"],
+            **({"f": a["vida"]} if a.get("vida") else {}), "pais": next((x for x in a["paises"] if not re.fullmatch(r"Q\d+", x)), None), "idioma": a["idioma"],
             "xyz": [round(float(v), 4) for v in c],
             "n": int((ids_autor == a["id"]).sum()), "r": round(float(radios_s[a["id"]]), 3),
             "w": a.get("wikisource"),
+            **({"p": 1} if wikis.get(a["id"], 99) < 15 else {}),
             **({"o": a["nombre_original"]} if a.get("nombre_original") and a["nombre_original"] != a["nombre"] else {}),
         })
+    # el modelo y el mapa usan el texto entero; la pagina recibe los versos sin titulo repetido ni dedicatoria
+    cabezas = [separar(p) for p in poemas]
+    versos = [int(v) - sum(1 for l in p["texto"].split("\n") if l.strip()) + sum(1 for l in t.split("\n") if l.strip()) for v, p, (_, t) in zip(versos, poemas, cabezas)]
+    print(f"{sum(1 for e, _ in cabezas if e)} epigrafes, {sum(1 for p, (_, t) in zip(poemas, cabezas) if t != p['texto'])} textos sin encabezado")
+    poemas = [{**p, "texto": t, "e": e} for p, (e, t) in zip(poemas, cabezas)]
     salida_poemas = []
     for i, p in enumerate(poemas):
         salida_poemas.append({
@@ -190,10 +201,10 @@ def main():
             "v": [poemas[j]["id"] for j in orden[i][:5]], "n": int(versos[i]),
             **({"p": [[x["nombre"], x["versos"]] for x in p["partes"]]} if p.get("partes") else {}),
         })
-    (pub / "galaxia.json").write_text(json.dumps({"autores": salida_autores, "poemas": salida_poemas}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (pub / "galaxia.json").write_text(json.dumps(epocas.aplicar({"autores": salida_autores, "poemas": salida_poemas}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     por_autor: dict[str, list] = {}
     for p in poemas:
-        por_autor.setdefault(p["autor"], []).append({"id": p["id"], "t": p["titulo"], "texto": p["texto"], "fuente": p["fuente"], "licencia": p["licencia"],
+        por_autor.setdefault(p["autor"], []).append({"id": p["id"], "t": p["titulo"], "texto": p["texto"], "fuente": p["fuente"], "licencia": p["licencia"], **({"e": p["e"]} if p["e"] else {}),
                                                      **({"partes": p["partes"]} if p.get("partes") else {})})
     for a, lista in por_autor.items():
         (pub / "textos" / f"{a}.json").write_text(json.dumps(lista, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -202,7 +213,10 @@ def main():
         t = unicodedata.normalize("NFKD", t.lower())
         t = "".join(c for c in t if not unicodedata.combining(c))
         return re.sub(r"[^\w\u4e00-\u9fff]+", " ", t).strip()
-    (pub / "busqueda.json").write_text(json.dumps({p["id"]: plano(p["texto"]) for p in poemas}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    def por_verso(t: str) -> str:  # un renglon por verso (los que tienen texto): asi se sabe en cual esta la palabra
+        return "\n".join(plano(l) for l in t.split("\n") if l.strip())
+    (pub / "busqueda.json").write_text(json.dumps({p["id"]: por_verso(p["texto"]) for p in poemas}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(salida_poemas)} poemas, {len(salida_autores)} autores. galaxia.json: {(pub / 'galaxia.json').stat().st_size // 1024} KB")
 
 

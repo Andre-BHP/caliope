@@ -1,4 +1,12 @@
 {
+ "abbas-sahhat": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1918 date QS:P,+1918-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:AbbasSahhat.jpg",
+  "alto": 285,
+  "ancho": 219
+ },
  "afanasi-fet": {
   "autor": "Ilya Repin",
   "fecha": "1882 date QS:P571,+1882-00-00T00:00:00Z/",
@@ -29,6 +37,22 @@
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Kiprensky_Pushkin.jpg",
   "alto": 279,
+  "ancho": 240
+ },
+ "aleksandr-tsaturian": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "early 20 th century date QS:P,+1950-00-0",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Aleksander_Tsaturyan.png",
+  "alto": 312,
+  "ancho": 240
+ },
+ "aleksandre-orbeliani": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1869 date QS:P,+1869-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Alexander_Orbeliani.jpg",
+  "alto": 312,
   "ancho": 240
  },
  "aleksei-konstantinovich-tolstoi": {
@@ -149,6 +173,14 @@
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Annette_von_Droste-Huelshoff_-_1845.jpg",
   "alto": 295,
+  "ancho": 240
+ },
+ "antara-ibn-shaddad": {
+  "autor": "form arabic folklore",
+  "fecha": "0601",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Antarah_on_horse.jpg",
+  "alto": 312,
   "ancho": 240
  },
  "antero-de-quental": {
@@ -359,6 +391,14 @@
   "alto": 266,
   "ancho": 240
  },
+ "daniel-varujan": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "2012-05-13",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Daniel_Varuzhan.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "dante-alighieri": {
   "autor": "Sandro Botticelli",
   "fecha": "1495",
@@ -543,6 +583,14 @@
   "alto": 312,
   "ancho": 240
  },
+ "forugui-bastami": {
+  "autor": "Unknown. Image displayed in the \"Divan of Abbas Foroughi Bastami\" by the Iranologist Saeed",
+  "fecha": "before 1966 date QS:P,+1966-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Illustration_of_Abbas_Foroughi_Bastami.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "francesco-petrarca": {
   "autor": "Altichiero",
   "fecha": "between circa 1370 and circa 1380 date Q",
@@ -604,6 +652,22 @@
   "fecha": "between 1793 and 1794 date QS:P571,+1793",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Friedrich_Schiller_by_Ludovike_Simanowiz.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "fuzuli": {
+  "autor": "Aşık Çelebi",
+  "fecha": "1568",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fuz%C3%BBl%C3%AE.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "gasim-bey-zakir": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "19 th century date QS:P,+1850-00-00T00:0",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gasim_bey_Zakir.jpg",
   "alto": 312,
   "ancho": 240
  },
@@ -743,6 +807,14 @@
   "alto": 245,
   "ancho": 204
  },
+ "grigol-orbeliani": {
+  "autor": "n/a (originally uploaded by User:Netelo )",
+  "fecha": "before 1912 date QS:P,+1912-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Djambakurianorbelianigd.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "guido-gozzano": {
   "autor": "",
   "fecha": "",
@@ -764,6 +836,14 @@
   "fecha": "1862 date QS:P571,+1862-00-00T00:00:00Z/",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_Gustavo_Adolfo_B%C3%A9cquer,_by_his_brother_Valeriano_(1862).jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "hafez": {
+  "autor": "1570 author, Shiraz",
+  "fecha": "1570",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Hafiz_at_a_party_(detail)._Divan_of_Hafez,_1570,_Shiraz_(BNF_Suppl._persan_1477).jpg",
   "alto": 312,
   "ancho": 240
  },
@@ -791,6 +871,14 @@
   "alto": 312,
   "ancho": 240
  },
+ "ibrahim-al-yaziyi": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1906 date QS:P,+1906-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ibrahim_Al-Yazigi.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "ignacio-manuel-altamirano": {
   "autor": "Unknown author Unknown author",
   "fecha": "19 th century date QS:P,+1850-00-00T00:0",
@@ -799,11 +887,27 @@
   "alto": 312,
   "ancho": 240
  },
+ "ilia-chavchavadze": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "Unknown date",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ilia_Tchavtchavadze.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "innokienti-annienski": {
   "autor": "Unknown author Unknown author",
   "fecha": "before 1906 date QS:P,+1906-00-00T00:00:",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Innokenty_Annensky_(cropped).jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "ioseb-davitashvili": {
+  "autor": "burusi.wordpress.com",
+  "fecha": "before 1887 date QS:P,+1887-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ioseb_davitashvili.jpg",
   "alto": 312,
   "ancho": 240
  },
@@ -847,6 +951,14 @@
   "alto": 296,
   "ancho": 240
  },
+ "jatai-ismail-i": {
+  "autor": "Kamāl ud-Dīn Behzād",
+  "fecha": "16th century",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Shah_Ismail_I_Safavid,_Behzad.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "jean-de-la-fontaine": {
   "autor": "Henri Millot",
   "fecha": "1699",
@@ -860,6 +972,14 @@
   "fecha": "1910",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Jean_Mor%C3%A9as_1910.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "jivani": {
+  "autor": "Grigoriy Ter-Ghevondyan",
+  "fecha": "1897-01-01",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%B7%D5%B8%D6%82%D5%B2_%D5%8B%D5%AB%D5%BE%D5%A1%D5%B6%D5%AB_-_Ashugh_Jivani.jpeg",
   "alto": 312,
   "ancho": 240
  },
@@ -1095,12 +1215,28 @@
   "alto": 200,
   "ancho": 160
  },
+ "jurshidbanu-natavan": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1897 date QS:P,+1897-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Natavan.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "juste-olivier": {
   "autor": "Charles Gleyre",
   "fecha": "2024-06-30 09:05:52",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Juste_Olivier_en_1854.jpg",
   "alto": 309,
+  "ancho": 240
+ },
+ "jwaju-kermani": {
+  "autor": "c.1390 artist",
+  "fecha": "1390s",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Khvaju_Kirmani,_Baghdad,_text_798_AH_(1396),_painting_ca._1390,_Bahram_Mirza_Album,_1544%E2%80%9345._Istanbul,_TSMK,_H._2154,_fol._20v.jpg",
+  "alto": 311,
   "ancho": 240
  },
  "karolina-pavlova": {
@@ -1231,6 +1367,30 @@
   "alto": 312,
   "ancho": 240
  },
+ "mahammad-hadi": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "1907",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Muhammad_Hadi.jpg",
+  "alto": 270,
+  "ancho": 240
+ },
+ "mahmud-sami-al-barudi": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "between 1839 and 1904 date QS:P,+1500-00",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mahmoud_Sami_Al_Baroudy_Pasha.jpg",
+  "alto": 299,
+  "ancho": 230
+ },
+ "mamia-gurieli": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1891 date QS:P,+1891-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:%E1%83%9B%E1%83%90%E1%83%9B%E1%83%98%E1%83%90_%E1%83%92%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9A%E1%83%98.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "manuel-ascencio-segura": {
   "autor": "Litografía",
   "fecha": "1906",
@@ -1325,6 +1485,54 @@
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Lohvitskaya_Mirra.jpg",
   "alto": 312,
+  "ancho": 240
+ },
+ "mirza-alakbar-sabir": {
+  "autor": "Naməlum",
+  "fecha": "before 12 July 1911",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mirz%C9%99_%C6%8Fl%C9%99kb%C9%99r_Sabir.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "misak-metsarents": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1908 date QS:P,+1908-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Metsarents.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "mkrtich-peshiktashlian": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "before 1868 date QS:P,+1868-00-00T00:00:",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mkrtich_Peshiktashlyan.jpg",
+  "alto": 309,
+  "ancho": 240
+ },
+ "mohamed-hachaichi": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "Befor 1912",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mohamed_Hachaichi.png",
+  "alto": 312,
+  "ancho": 240
+ },
+ "molla-yuma": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "1912",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Molla_C%C3%BCm%C9%99.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "nasimi": {
+  "autor": "Processed by Andrei Sdobnikov",
+  "fecha": "17 October 2007 (original upload date)",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_Nasimi.jpg",
+  "alto": 305,
   "ancho": 240
  },
  "nikolai-gumiliov": {
@@ -1543,12 +1751,28 @@
   "alto": 312,
   "ancho": 240
  },
+ "ruben-sevak": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "1910s date QS:P,+1910-00-00T00:00:00Z/8",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ruben_Sevak.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "rupert-brooke": {
   "autor": "British Government",
   "fecha": "First World War",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Rupert_Brooke_Q_71073.jpg",
   "alto": 300,
+  "ancho": 240
+ },
+ "saadi": {
+  "autor": "1427 artist, Herat",
+  "fecha": "1427",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_poet_Sa%60di_(detail)_with_his_friends_in_the_orchard_at_night,_from_Prince_Baysunghur%27s_Rose_Garden_(Gulistan)_by_Sa%60di.jpg",
+  "alto": 312,
   "ancho": 240
  },
  "samuel-taylor-coleridge": {
@@ -1583,11 +1807,27 @@
   "alto": 312,
   "ancho": 240
  },
+ "seyid-azim-shirvani": {
+  "autor": "Unknown author Unknown author",
+  "fecha": "",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Seyid_Azim_Shirvani.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
  "sidney-lanier": {
   "autor": "",
   "fecha": "",
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Sidney_Lanier.jpg",
+  "alto": 312,
+  "ancho": 240
+ },
+ "smbat-shahaziz": {
+  "autor": "Մ.Մուշեղյանց (M.Musheghyants)",
+  "fecha": "1890-11-19",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:%D5%8D%D5%B4%D5%A2%D5%A1%D5%BF_%D5%87%D5%A1%D5%B0%D5%A1%D5%A6%D5%AB%D5%BD_-_Smbat_Shahaziz_(1890).png",
   "alto": 312,
   "ancho": 240
  },
@@ -1709,6 +1949,14 @@
   "licencia": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Ugo_Foscolo.jpg",
   "alto": 304,
+  "ancho": 240
+ },
+ "vahan-terian": {
+  "autor": "Book \"Vahan Teryan. Non-Printed and Unknown Pages\"",
+  "fecha": "1910s date QS:P,+1910-00-00T00:00:00Z/8",
+  "licencia": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Vahan_Teryan_portrait.jpg",
+  "alto": 283,
   "ancho": 240
  },
  "vasili-zhukovski": {

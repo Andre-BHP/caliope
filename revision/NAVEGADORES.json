@@ -1,0 +1,95 @@
+{
+ "fecha": "2026-12-26T19:53:49.851Z",
+ "filas": [
+  {
+   "motor": "chromium",
+   "caso": "celular 390x844",
+   "r": "pasa",
+   "dato": "ciudad, nivel 0"
+  },
+  {
+   "motor": "chromium",
+   "caso": "celular acostado 844x390",
+   "r": "pasa",
+   "dato": "ciudad, nivel 0"
+  },
+  {
+   "motor": "chromium",
+   "caso": "escritorio 1440x900",
+   "r": "pasa",
+   "dato": "ciudad, nivel 0"
+  },
+  {
+   "motor": "chromium",
+   "caso": "movimiento reducido 390x844",
+   "r": "pasa",
+   "dato": "sin boton, nivel 0"
+  },
+  {
+   "motor": "chromium",
+   "caso": "letra al 200 % 390x844",
+   "r": "pasa",
+   "dato": "ciudad, nivel 0"
+  },
+  {
+   "motor": "chromium",
+   "caso": "ahorro de datos 360x740",
+   "r": "pasa",
+   "dato": "ciudad, nivel 0"
+  },
+  {
+   "motor": "chromium",
+   "caso": "sin WebGL 390x844",
+   "r": "pasa",
+   "dato": "lista, nivel -"
+  },
+  {
+   "motor": "firefox",
+   "caso": "abrir",
+   "r": "no se pudo",
+   "dato": "el Firefox de pruebas de este equipo no abre (spawn UNKNOWN)"
+  },
+  {
+   "motor": "webkit",
+   "caso": "celular 390x844",
+   "r": "pasa",
+   "dato": "ciudad, nivel 5"
+  },
+  {
+   "motor": "webkit",
+   "caso": "celular acostado 844x390",
+   "r": "pasa",
+   "dato": "ciudad, nivel 5"
+  },
+  {
+   "motor": "webkit",
+   "caso": "escritorio 1440x900",
+   "r": "pasa",
+   "dato": "ciudad, nivel 5"
+  },
+  {
+   "motor": "webkit",
+   "caso": "movimiento reducido 390x844",
+   "r": "pasa",
+   "dato": "sin boton, nivel 0"
+  },
+  {
+   "motor": "webkit",
+   "caso": "letra al 200 % 390x844",
+   "r": "pasa",
+   "dato": "ciudad, nivel 5"
+  },
+  {
+   "motor": "webkit",
+   "caso": "ahorro de datos 360x740",
+   "r": "pasa",
+   "dato": "ciudad, nivel 5"
+  },
+  {
+   "motor": "webkit",
+   "caso": "sin WebGL 390x844",
+   "r": "pasa",
+   "dato": "lista, nivel -"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 /* Nebulosa: luz sobre negro violaceo. Una escala para todo. */
 :root {
-  --letra-1: 13px; --letra-2: 15px; --letra-3: 17px; --letra-4: 20px; --letra-5: 27px; --letra-6: 38px; --letra-7: 52px;
+  --letra-1: 0.8125rem; --letra-2: 0.9375rem; --letra-3: 1.0625rem; --letra-4: 1.25rem; --letra-5: 1.6875rem; --letra-6: 2.375rem; --letra-7: 3.25rem;
   --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px;
   --radio: 6px; --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
   --letra-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -13,19 +13,24 @@ html {
   --borde: rgba(255, 255, 255, 0.1); --resalte: rgba(255, 194, 122, 0.08);
   --hoja: rgba(13, 11, 26, 0.86);
   --letra-titulo: 'Cormorant Garamond', Georgia, serif; --peso-titulo: 500;
-  --letra-texto: 'Cormorant Garamond', Georgia, serif; --letra-verso: 21px;
+  --letra-texto: 'Cormorant Garamond', Georgia, serif; --letra-verso: 1.3125rem;
   --letra-ui: 'Alegreya Sans', system-ui, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
   --letra-han: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
   background:
-    radial-gradient(60% 50% at 34% 42%, rgba(98, 66, 178, 0.32), transparent 70%),
-    radial-gradient(40% 38% at 62% 66%, rgba(170, 64, 128, 0.16), transparent 70%),
-    radial-gradient(50% 45% at 48% 30%, rgba(40, 110, 150, 0.12), transparent 70%),
+    radial-gradient(60% 50% at 34% 42%, var(--cielo-1, rgba(52, 62, 120, 0.2)), transparent 70%),
+    radial-gradient(40% 38% at 62% 66%, var(--cielo-2, rgba(120, 66, 70, 0.12)), transparent 70%),
+    radial-gradient(50% 45% at 48% 30%, var(--cielo-3, rgba(40, 110, 150, 0.1)), transparent 70%),
     #06050d;
 }
+
+/* la hoja del estilo viene en camino: el panel espera sin verse a medio vestir */
+html.vistiendo .panel, html.vistiendo .lector-ciudad { visibility: hidden; animation: none; content-visibility: hidden; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; color: var(--tinta); }
 body { font-family: var(--letra-ui); font-size: var(--letra-3); line-height: 1.4; -webkit-font-smoothing: antialiased; }
+/* arabe y persa, de derecha a izquierda donde aparezcan; sin separar letras, que van enlazadas */
+[lang='ar'], [lang='fa'] { direction: rtl; unicode-bidi: isolate; letter-spacing: 0 !important; font-style: normal; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
@@ -41,3 +46,6 @@ small:lang(zh), .otro-titulo:lang(zh), .lc-otro :lang(zh) { font-family: var(--l
 
 /* el chino no tiene cursiva: el navegador solo la finge inclinando los trazos */
 :lang(zh) { font-style: normal !important; }
+
+html[data-galaxia='pintada'] { --cielo-1: rgba(56, 70, 168, 0.28); --cielo-2: rgba(178, 70, 96, 0.18); --cielo-3: rgba(30, 130, 140, 0.16); }
+html[data-galaxia='joya'] { --cielo-1: rgba(40, 46, 74, 0.14); --cielo-2: rgba(96, 62, 30, 0.1); --cielo-3: rgba(20, 60, 70, 0.1); }

@@ -366,7 +366,7 @@ def main():
         "wikisource": f"https://{a['idioma']}.wikisource.org/wiki/{urllib.parse.quote(a['pagina'].replace(' ', '_'))}",
     } for a in autores.values() if a["id"] in usados_autores]
     (RAIZ / "datos" / "poemas.json").write_text(json.dumps({
-        "descripcion": "Corpus de Cien años luz. Un poema por entrada, texto original, con fuente (enlace permanente a la revision de Wikisource) y licencia.",
+        "descripcion": "Corpus de Calíope. Un poema por entrada, texto original, con fuente (enlace permanente a la revision de Wikisource) y licencia.",
         "autores": salida_autores, "excluidos": crudo["excluidos"], "poemas": poemas,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 

@@ -2,7 +2,7 @@
 # (tiene rutas de la computadora). La historia local no se sube ni se toca. La primera vez crea el repositorio PUBLICO.
 # Uso:    powershell -ExecutionPolicy Bypass -File herramientas/publicar.ps1
 # Ensayo: agregar -Ensayo (prepara y revisa la copia, sin tocar GitHub)
-param([string]$Repo = 'caliope', [string]$Mensaje = 'Cien anos luz', [switch]$Ensayo)
+param([string]$Repo = 'caliope', [string]$Mensaje = 'Caliope, una galaxia de poemas', [switch]$Ensayo)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 function Assert-Ok([string]$que) { if ($LASTEXITCODE -ne 0) { throw "Fallo: $que" } }
@@ -13,6 +13,13 @@ $correo = gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'.Replace
 
 $copia = '.cache/publico'
 if (-not (Test-Path "$copia/.git")) { git init -q -b main $copia; Assert-Ok 'preparar la copia' }
+# la entrega siempre parte de lo publicado, aunque la copia sea nueva o venga de otra carpeta: asi basta un push normal
+$existe = (gh repo list $usuario --limit 500 --json name --jq '.[].name') -contains $Repo; Assert-Ok 'buscar el repositorio'
+if ($existe) {
+  if (-not (git -C $copia remote)) { git -C $copia remote add origin "https://github.com/$usuario/$Repo.git"; Assert-Ok 'enlazar el repositorio' }
+  git -C $copia fetch -q origin main; Assert-Ok 'traer lo publicado'
+  git -C $copia reset -q --soft origin/main; Assert-Ok 'partir de lo publicado'
+}
 git -C $copia config user.name $usuario
 git -C $copia config user.email $correo
 git -C $copia config core.autocrlf false
@@ -26,7 +33,7 @@ $arriba = (Get-Content "$copia/README.md" -TotalCount 8 -Encoding UTF8) -join ' 
 if (-not $arriba.Contains($pagina)) { throw "Falta $pagina en las primeras lineas del README.md" }
 git -C $copia add -A; Assert-Ok 'agregar'
 # nada debe llevar el correo de los commits locales ni la carpeta personal
-$buscar = @('-e', (git log -1 --format=%ae), '-e', "Users/$env:USERNAME", '-e', "Users\$env:USERNAME")
+$buscar = @('-e', (git log -1 --format=%ae), '-e', "Users/$env:USERNAME", '-e', "Users\$env:USERNAME", '-e', "Users\\$env:USERNAME")
 $malos = git -C $copia grep --cached -IliF @buscar
 if ($malos) { throw "Datos personales en: $malos" }
 if (git -C $copia status --porcelain) {
@@ -35,7 +42,7 @@ if (git -C $copia status --porcelain) {
 git -C $copia log --format='%h %an <%ae> %s'
 if ($Ensayo) { Write-Output "Ensayo bien. Publicaria https://$($usuario.ToLower()).github.io/$Repo/"; exit 0 }
 
-if (-not (git -C $copia remote)) {
+if (-not $existe) {
   gh repo create $Repo --public --source $copia --remote origin --description 'Una galaxia de poemas de dominio publico de todo el mundo, en su idioma original.'; Assert-Ok 'crear el repositorio'
   gh api -X POST "repos/$usuario/$Repo/pages" -f build_type=workflow | Out-Null; Assert-Ok 'encender Pages'
 }

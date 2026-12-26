@@ -1,6 +1,6 @@
 # Corpus
 
-1845 poemas, 252 autores, 8 idiomas, 55 países. Generado por `herramientas/preparar_corpus.py` a partir de `datos/crudo/recolectado.json`.
+2181 poemas, 382 autores, 14 idiomas, 74 países. Generado por `herramientas/preparar_corpus.py` a partir de `datos/crudo/recolectado.json`.
 
 ## Reglas que se aplicaron
 
@@ -525,6 +525,25 @@ Pasaron las reglas automáticas, pero al leerlas no son un poema del autor.
 | The Fair Maid of Perth/Chapter XXXVI | epígrafe de novela, varios de otros autores |
 | The Fair Maid of Perth/Chapter IX | epígrafe de novela, varios de otros autores |
 | The Fair Maid of Perth/Chapter IV | epígrafe de novela, varios de otros autores |
+
+## Olas del catálogo mundial
+
+Poetas buscados en Wikidata y Wikisource, región por región. Las fichas de todos los revisados, entren o no, están en `datos/investigacion/`.
+Los textos son la transcripción de Wikisource en su lengua y su escritura, sin la raya de alargar (tatweel) del árabe y el persa. Los hemistiquios van en renglones separados.
+Cuando no hay año de muerte sino siglo, la página muestra el siglo; el año aproximado solo sirve para ordenar.
+
+### Ola 1: Mundo árabe, Persia, Turquía, Asia Central y Cáucaso
+
+130 autores de 168 revisados y 336 poemas. 13 mujeres (10 %). 75 autores (58 %) tienen página en menos de 15 Wikipedias.
+
+| Lengua | Autores | Poemas |
+|---|---:|---:|
+| árabe | 41 | 123 |
+| azerí | 27 | 60 |
+| persa | 27 | 76 |
+| armenio | 17 | 42 |
+| georgiano | 10 | 19 |
+| turco | 8 | 16 |
 
 ## Licencia de los textos
 

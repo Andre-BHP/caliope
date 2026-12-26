@@ -3,7 +3,7 @@
 // Uso: node herramientas/pruebas.mjs [bloque...]  -> revision/PRUEBAS.json (solo si corren todos)
 import puppeteer from 'puppeteer-core';
 import { readFileSync, writeFileSync } from 'node:fs';
-const URL = 'http://127.0.0.1:4310/';
+const URL = `http://127.0.0.1:${process.env.PUERTO ?? 4310}/`;
 const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const opciones = { executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--hide-scrollbars'] };
 const res = [], externas = new Set(), errores = [];
@@ -11,16 +11,17 @@ const anota = (prueba, ok, dato = '') => { res.push({ prueba, ok: !!ok, dato: St
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 // espera a que pase algo, con tope: en una maquina cargada un tiempo fijo da fallas falsas
 const cuando = (p, f, ...a) => p.waitForFunction(f, { timeout: 15000 }, ...a).catch(() => {});
-const paginaDe = (b) => async function pagina(hash = '', { ancho = 1440, alto = 900, movil = false, quieto = false } = {}) {
+const paginaDe = (b, listo = '.etiqueta, .lector-ciudad') => async function pagina(hash = '', { ancho = 1440, alto = 900, movil = false, quieto = false, letra = '' } = {}) {
   const p = await b.newPage();
   await p.setViewport({ width: ancho, height: alto, deviceScaleFactor: movil ? 2 : 1, isMobile: movil, hasTouch: movil });
   if (quieto) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  if (letra) await p.evaluateOnNewDocument((t) => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; }), letra);
   p.on('request', (r) => { if (!r.url().startsWith(URL) && !/^(data|blob):/.test(r.url())) externas.add(r.url()); });
   p.on('response', (r) => r.status() >= 400 && errores.push(r.status() + ' ' + r.url()));
   p.on('pageerror', (e) => errores.push(e.message));
   p.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
   await p.goto(URL + hash, { waitUntil: 'networkidle0' });
-  await p.waitForSelector('.etiqueta', { timeout: 15000 });
+  await p.waitForSelector(listo, { timeout: 15000 });
   await espera(1500);
   return p;
 };
@@ -38,6 +39,50 @@ async function aa(p, donde) {
   anota(`AA (axe) en ${donde}`, !v.length, v.join(' / ') || 'sin faltas');
 }
 
+BLOQUES.explorar = async ({ pagina }) => {
+  for (const movil of [false, true]) {
+    const p = await pagina('', movil ? { ancho: 390, alto: 844, movil: true } : {}), en = movil ? ' en celular' : '';
+    await cuando(p, () => document.querySelector('[data-explorar]'));
+    const n = await p.evaluate(() => Number(document.querySelector('[data-explorar]')?.dataset.explorar ?? 0));
+    anota('Llegan las estrellas por explorar' + en, n > 25000, n);
+    if (movil) await p.evaluate(() => document.querySelector('app-buscador input').focus()); else await p.keyboard.press('/');
+    await p.keyboard.type('Wallada'); await cuando(p, () => [...document.querySelectorAll('[role=option]')].some((x) => /Por explorar/.test(x.textContent)));
+    const k = await p.$$eval('[role=option]', (l) => l.findIndex((x) => /Por explorar/.test(x.textContent) && /sin poemas todavía/.test(x.textContent)));
+    anota('La búsqueda las encuentra y las distingue' + en, k >= 0, k);
+    if (k >= 0) await p.evaluate((k) => document.querySelectorAll('[role=option]')[k].click(), k);
+    await cuando(p, () => document.querySelector('app-estrella')); await espera(2600);
+    const c = await p.evaluate(() => { const x = document.querySelector('app-estrella'), q = x?.getBoundingClientRect(); return { t: x?.textContent.replace(/\s+/g, ' ') ?? '', cabe: !!q && q.left >= 0 && q.right <= innerWidth && q.bottom <= innerHeight, enlace: x?.querySelector('a')?.href ?? '' }; });
+    anota('Su tarjeta dice quién es y que faltan sus poemas' + en, /Wallada/i.test(c.t) && /Todavía no tenemos sus poemas/.test(c.t) && c.cabe && /wikidata\.org\/wiki\/Q\d+$/.test(c.enlace), c.t);
+    const h = await hash(p); anota('Su enlace queda en la dirección' + en, /estrella=\d+/.test(h), h);
+    await aa(p, 'una estrella por explorar' + en);
+    if (movil) { await p.close(); continue; }
+    await p.keyboard.press('Escape'); await cuando(p, () => !document.querySelector('app-estrella')); anota('Escape la cierra', !(await hash(p)).includes('estrella='), await hash(p)); await p.close();
+    const p2 = await pagina(h); await cuando(p2, () => document.querySelector('app-estrella')); anota('El enlace a una estrella la abre', /Wallada/i.test(await p2.$eval('app-estrella', (x) => x.textContent).catch(() => '')), h); await p2.close();
+  }
+};
+
+BLOQUES.galaxias = async ({ pagina }) => {
+  for (const movil of [false, true]) {
+    const p = await pagina('', movil ? { ancho: 390, alto: 844, movil: true } : {}), en = movil ? ' en celular' : '';
+    const bajadas = []; p.on('request', (r) => /disco-/.test(r.url()) && bajadas.push(r.url().match(/disco-(\w+)/)[1]));
+    const antes = await p.evaluate(() => performance.getEntriesByType('resource').map((x) => x.name.match(/disco-(\w+)/)?.[1]).filter(Boolean));
+    anota('Abre la galaxia Pintada y solo baja esa' + en, (await p.evaluate(() => document.documentElement.dataset.galaxia)) === 'pintada' && antes.concat(bajadas).every((x) => x === 'pintada'), antes.concat(bajadas));
+    await p.evaluate(() => { window.__sigo = 1; });
+    if (movil) { await p.click('.galaxia-ver'); await espera(300); }
+    const cabe = await p.$$eval('.galaxias-lista button', (l) => l.map((x) => { const r = x.getBoundingClientRect(); return r.width > 40 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }));
+    anota('Las tres galaxias se ven con nombre y lamina' + en, cabe.length === 3 && cabe.every(Boolean), cabe);
+    await aa(p, 'el selector de galaxia' + en);
+    await p.evaluate(() => [...document.querySelectorAll('.galaxias-lista button')].find((x) => /Joya/.test(x.textContent)).click());
+    await cuando(p, () => document.documentElement.dataset.galaxia === 'joya');
+    const c = await p.evaluate(() => ({ g: document.documentElement.dataset.galaxia, sigo: window.__sigo, m: [...document.querySelectorAll('.galaxias-lista [aria-checked=true]')].map((x) => x.textContent.trim()).join() }));
+    anota('Cambiar de galaxia no recarga la página' + en, c.g === 'joya' && c.sigo === 1 && c.m === 'Joya' && !bajadas.includes('real'), JSON.stringify(c) + ' ' + bajadas);
+    await espera(2600);
+    await p.reload({ waitUntil: 'networkidle0' }); await p.waitForSelector('.etiqueta');
+    anota('Se recuerda la galaxia escogida' + en, (await p.evaluate(() => document.documentElement.dataset.galaxia)) === 'joya');
+    await p.evaluate(() => localStorage.removeItem('galaxia-version')); await p.close();
+  }
+};
+
 BLOQUES.buscar = async ({ pagina }) => {
 let p, r;
 p = await pagina();
@@ -49,6 +94,14 @@ await p.keyboard.press('Escape'); await cuando(p, () => !location.hash.includes(
 anota('Escape sube de nivel: planeta, sector, galaxia', /autor=/.test(h1) && !h2.replace('#', ''), `${h1} -> "${h2}"`);
 r = await busca(p, 'blake'); anota('Busca por autor', /William Blake/.test(r[0]), r[0]); await p.keyboard.press('Escape'); await p.keyboard.press('Escape');
 r = await busca(p, 'mezzo del cammin'); anota('Busca una frase en los versos', r.length > 0, r[0]); await p.keyboard.press('Escape'); await p.keyboard.press('Escape');
+r = await busca(p, 'golondrinas'); const golo = r.findIndex((x) => /Rima LIII, verso 1\b/.test(x)); anota('Un verso dice en que parte esta', golo >= 0, r[golo] ?? r[0]);
+if (golo >= 0) await p.evaluate((k) => document.querySelectorAll('[role=option]')[k].click(), golo); await espera(3200);
+const donde = () => p.evaluate(() => { const l = document.querySelector('.hallado'), q = l?.getBoundingClientRect(), c = l?.closest('.panel')?.getBoundingClientRect(); return { parte: document.querySelector('.partes strong')?.textContent ?? '', verso: l?.textContent.trim() ?? '', vista: !!q && q.top >= c.top && q.bottom <= c.bottom }; });
+let d = await donde(); anota('Buscar un verso abre su poema en ese verso', /Rima LIII/.test(d.parte) && /golondrinas/.test(d.verso) && d.vista, JSON.stringify(d) + ' ' + (await hash(p)));
+const enlace = (await hash(p)).slice(1); const p3 = await pagina('#' + enlace); await espera(2500); const d3 = await p3.evaluate(() => document.querySelector('.hallado')?.textContent.trim() ?? ''); anota('El enlace al verso vuelve a abrirlo', /golondrinas/.test(d3), d3); await p3.close();
+await p.bringToFront(); await boton(p, 'Entrar'); await espera(2500); anota('Entrar llega a la calle de ese verso', /golondrinas/.test(await p.$eval('.lc-verso', (x) => x.textContent).catch(() => '')), await hash(p));
+await boton(p, 'Volver al planeta'); await espera(1500); { const t = await p.$eval('.entrar', (x) => x.textContent); anota('Al volver, la hoja sigue en la poblacion que se dejo', /Rima LIII/.test(t), t); }
+for (let i = 0; i < 4; i++) { await p.keyboard.press('Escape'); await espera(500); }
 r = await busca(p, '明月'); anota('Busca en chino', r.length > 0, r.length + ' resultados'); await p.keyboard.press('Escape'); await p.keyboard.press('Escape');
 await p.close();
 };
@@ -83,14 +136,46 @@ await boton(p, 'Lectura simple'); await espera(500); await boton(p, 'Los dos'); 
 const lang = await p.$$eval('app-lectura [lang]', (l) => [...new Set(l.map((x) => x.lang))].join(',')); anota('lang en la lectura', lang.includes('ru'), lang); await p.close();
 };
 
+// el tamano de cada poblacion sale de sus versos y su arquitectura de la cultura y epoca del autor
+BLOQUES.poblaciones = async ({ pagina }) => {
+for (const [h, quiere] of [['es-ramon-lopez-ve-la-suave-patria&ciudad=2', 'pueblo|mx|moderna'], ['es-ramon-lopez-ve-la-suave-patria&ciudad=1', 'pueblo|mx|moderna'], ['ru-aleksandr-push-evgenii-onegin&ciudad=1', 'metrópoli|ru|media'], ['es-jose-hernandez-el-gaucho-martin-fierr&ciudad=1', '|pampa|media'], ['en-john-milton-paradise-lost&ciudad=1', 'metrópoli|en|antigua'], ['pt-luis-vaz-de-ca-os-lusiadas&ciudad=1', '|pt|antigua']]) {
+  const p = await pagina(`#poema=${h}&verso=1`); await espera(1500); const l = await p.evaluate(() => document.querySelector('[data-lugar]')?.dataset.lugar ?? '');
+  anota('Poblacion segun versos, cultura y epoca: ' + h.split('&')[0], l.includes(quiere), l); await p.close();
+}
+};
+
 BLOQUES.creditos = async ({ pagina }) => {
 let p, r;
 p = await pagina('#creditos'); if (!(await p.$('app-creditos'))) await p.evaluate(() => [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Créditos').click());
 await espera(700); await aa(p, 'creditos'); await p.close();
 };
 
+BLOQUES.autores = async ({ pagina }) => {
+for (const movil of [false, true]) {
+  const en = movil ? ' (celular)' : '', p = await pagina('', movil ? { ancho: 390, alto: 844, movil } : {});
+  await boton(p, 'Autores'); await p.waitForSelector('app-autores details', { timeout: 8000 }).catch(() => {}); await espera(500);
+  const cuenta = () => p.$$eval('app-autores details li', (l) => l.length);
+  const pocos = await cuenta(); await aa(p, 'lista de autores' + en);
+  const total = [];
+  for (const x of ['Lengua', 'Lugar', 'Época']) { await boton(p, x); await espera(300); total.push(await cuenta(), await p.$$eval('app-autores details', (l) => l.length)); }
+  const g = await p.evaluate(() => fetch('datos/galaxia.json').then((r) => r.json()).then((d) => d.autores.length));
+  anota('Autores por lengua, lugar, epoca y poco conocidos' + en, pocos > 100 && pocos < g && [0, 2, 4].every((k) => total[k] === g), `${pocos} poco conocidos; ${total}`);
+  await p.evaluate(() => [...document.querySelectorAll('app-autores li button')].find((x) => /Hafez/.test(x.textContent))?.click()); await espera(2500);
+  anota('De la lista se viaja al autor' + en, (await hash(p)) === '#autor=hafez' && !(await p.$('app-autores')), await hash(p)); await p.close();
+}
+};
+
+BLOQUES.derecha = async ({ pagina }) => {
+for (const [id, letra] of [['ar-al-jansa', 0x628], ['fa-hafez', 0x628], ['hy-vahan-terian', 0x561], ['ka-ilia-chavch', 0x10d0]]) {
+  const p = await pagina(), poema = await p.evaluate((id) => fetch('datos/galaxia.json').then((r) => r.json()).then((d) => d.poemas.find((x) => x.id.startsWith(id))?.id), id);
+  await p.evaluate((h) => (location.hash = h), 'poema=' + poema + '&lengua=original'); await espera(4500);
+  const v = await p.evaluate(() => { const l = document.querySelector('app-lectura ol [lang]') ?? document.querySelector('app-lectura ol'), s = getComputedStyle(l); return { dir: s.direction, letra: s.fontFamily, cargada: [...document.fonts].filter((f) => f.status === 'loaded').flatMap((f) => f.unicodeRange.split(',').map((r) => r.replace(/[^0-9a-f-]/gi, '').split('-').map((x) => parseInt(x, 16)))) }; });
+  anota('Se lee en su lado y con su letra: ' + poema, v.dir === (/^(ar|fa)/.test(id) ? 'rtl' : 'ltr') && v.cargada.some(([a, b = a]) => a > 0 && a <= letra && letra <= b), v.dir); await p.close();
+}
+};
+
 // nadie que lea en espanol o en ingles se topa con un nombre o un titulo que solo esta en chino o en cirilico
-const LEGIBLE = /[A-Za-z\u00c0-\u024f]/, AJENO = /[\u0400-\u04ff\u3400-\u9fff]/;
+const LEGIBLE = /[A-Za-z\u00c0-\u024f]/, AJENO = /[\u0400-\u06ff\u10a0-\u10ff\u3400-\u9fff]/;
 for (const lengua of ['es', 'en'])
   BLOQUES['nombres-' + lengua] = async ({ pagina }) => {
     const p = await pagina('#autor=li-bai&lengua=' + lengua), malos = [], vistos = new Set();
@@ -98,11 +183,11 @@ for (const lengua of ['es', 'en'])
       const textos = await p.$$eval(sel, (l) => l.map((x) => { const c = x.cloneNode(true); c.querySelectorAll('small').forEach((s) => (s.textContent = '')); return c.textContent.trim(); }).filter(Boolean));
       for (const t of textos) { vistos.add(t); if (AJENO.test(t) && !LEGIBLE.test(t)) malos.push(`${lengua} ${sitio}: ${t}`); }
     };
-    for (const h of ['autor=li-bai', 'autor=aleksandr-pushkin', 'autor=velimir-jlebnikov', 'poema=zh-li-bai-t75f6444e', 'poema=ru-aleksandr-push-evgenii-onegin']) {
+    for (const h of ['autor=li-bai', 'autor=aleksandr-pushkin', 'autor=velimir-jlebnikov', 'autor=hafez', 'autor=vahan-terian', 'autor=ilia-chavchavadze', 'poema=zh-li-bai-t75f6444e', 'poema=ru-aleksandr-push-evgenii-onegin']) {
       await p.evaluate((h) => (location.hash = '#' + h), h + '&lengua=' + lengua); await espera(3000);
       for (const [s, sel] of [['etiqueta', '.etiqueta'], ['titulo', '.panel h2'], ['obra', '.obras b'], ['vecino', '.vecinos .t'], ['ciudad', '.ciudades .t'], ['pariente', '.parientes button'], ['muestra', '.muestra span'], ['autor', '.enlace']]) await revisa(s, sel);
     }
-    for (const q of ['明月', 'пушкин']) { await busca(p, q); await revisa('busqueda ' + q, '[role=option] .t'); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); }
+    for (const q of ['明月', 'пушкин', 'حافظ']) { await busca(p, q); await revisa('busqueda ' + q, '[role=option] .t'); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); }
     await p.evaluate(() => (location.hash = '#creditos')); await espera(900); await revisa('creditos', '.autores li');
     anota(`Ningun nombre ni titulo solo en chino o ruso (${lengua})`, !malos.length && vistos.size > 80, malos.slice(0, 4).join(' / ') || vistos.size + ' textos'); await p.close();
   };
@@ -115,12 +200,12 @@ BLOQUES.lengua = async ({ pagina }) => {
   anota('English cambia textos, biografia y enlace', en[0] === 'en' && /born/i.test(en[1]) && en[2].includes('lengua=en'), en.join(' | ')); await aa(p, 'autor en ingles');
   await p.close(); p = await pagina(); anota('La lengua se recuerda', (await p.evaluate(() => document.documentElement.lang)) === 'en');
   // la leyenda tambien dice «Spanish»: el selector se toca por su grupo
-  await p.evaluate(() => document.querySelector('.leer-en button').click()); await espera(900); await p.evaluate(() => (location.hash = '#poema=zh-li-bai-t75f6444e')); await espera(3000);
+  await p.evaluate(() => document.querySelector('.leer-en button').click()); await espera(900); await p.evaluate(() => (location.hash = '#poema=zh-li-bai-t75f6444e')); await cuando(p, () => document.querySelectorAll('.versos .tra').length > 40); await espera(400);
   const filas = () => p.$$eval('.versos li:not(.hueco)', (l) => l.map((x) => [x.querySelector('.tra')?.textContent ?? '', x.querySelector('.src')?.textContent ?? '']));
   let f = await filas(); anota('Se lee en espanol, con el aviso de IA', f.length > 20 && f.every((x) => x[0] && !x[1]) && /hecha con IA/.test(await p.$eval('app-lectura .aviso', (x) => x.textContent)), f[0]?.[0]);
   await boton(p, 'Los dos'); await espera(700); f = await filas(); anota('Los dos textos, verso con verso', f.length > 20 && f.every((x) => x[0] && x[1]), f.length + ' versos');
   await boton(p, 'Pinyin'); await cuando(p, (n) => document.querySelectorAll('.pinyin').length === n, f.length); anota('Pinyin sobre cada verso', (await p.$$('.pinyin')).length === f.length, await p.$eval('.pinyin', (x) => x.textContent).catch(() => ''));
-  await p.evaluate(() => (location.hash = '#poema=ru-aleksandr-push-evgenii-onegin')); await espera(3000);
+  await p.evaluate(() => (location.hash = '#poema=ru-aleksandr-push-evgenii-onegin')); await cuando(p, () => document.querySelectorAll('.partes button').length > 1); await espera(400);
   await p.evaluate(() => document.querySelector('.partes button:last-child').click()); await espera(600); anota('Parte sin traducir: lo dice y da su resumen', /todavía no tiene traducción/.test(await p.$eval('app-lectura .aviso', (x) => x.textContent)) && !!(await p.$('.argumento')), await p.$eval('app-lectura .aviso', (x) => x.textContent.trim()));
   for (const [que, q, quiere] of [['titulo en ingles', 'jade stairs', /jade/i], ['titulo en espanol', 'escalera de jade', /jade/i], ['verso traducido', 'nace rocío blanco', /jade/i], ['nombre en ingles', 'Khlebnikov', /Jlébnikov/], ['nombre en chino', '李白', /Li Bai/]]) { r = await busca(p, q); anota(`Busca por ${que}`, r.some((x) => quiere.test(x)), r[0]); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); }
   await p.evaluate(() => document.querySelector('.leer-en button:last-of-type').click()); await espera(1500); anota('Original: titulo como se escribio, autor legible', await p.evaluate(() => /[а-я]/.test(document.querySelector('.panel h2').textContent) && /Pushkin/.test(document.querySelector('.enlace').textContent)));
@@ -166,7 +251,7 @@ anota('Tab recorre los controles con foco visible', !foco.some((x) => x.includes
 BLOQUES.quieto = async ({ pagina }) => {
 let p, r;
 // movimiento reducido: dos capturas separadas deben ser iguales y el cambio de lugar es inmediato
-p = await pagina('', { quieto: true }); await espera(800); const c1 = await p.screenshot({ encoding: 'base64' }); await espera(1500); const c2 = await p.screenshot({ encoding: 'base64' });
+p = await pagina('', { quieto: true }); await cuando(p, () => document.querySelector('[data-explorar]')); await espera(1200); const c1 = await p.screenshot({ encoding: 'base64' }); await espera(1500); const c2 = await p.screenshot({ encoding: 'base64' });
 anota('Movimiento reducido: la galaxia no se mueve sola', c1 === c2, c1 === c2 ? 'capturas identicas' : 'cambian'); await p.close();
 };
 
@@ -177,24 +262,66 @@ const ancho = await p.evaluate(() => document.documentElement.scrollWidth); anot
 const chicos = await p.$$eval('button, a', (l) => l.filter((x) => { const q = x.getBoundingClientRect(); return q.width && (q.height < 24 || q.width < 24) && getComputedStyle(x).display !== 'inline' && !x.closest('app-lectura li'); }).map((x) => x.textContent.trim().slice(0, 20) || x.className)); anota('Botones de 24 px o mas', !chicos.length, chicos.slice(0, 5).join(', ')); await p.close();
 };
 
+const faltasDeMedida = () => {
+  const vis = (e) => { const s = getComputedStyle(e), q = e.getBoundingClientRect(); return q.width > 1 && q.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.1; }, malas = [];
+  if (document.documentElement.scrollWidth > innerWidth) malas.push('scroll horizontal');
+  const piezas = [...document.querySelectorAll('.marca h1, .marca .bajada, .leer-en, .lupa, .caja, .arriba .boton, .panel, .lector-ciudad, .leyenda, .ayuda, .camino')].filter(vis);
+  const q = piezas.map((e) => [e.className || e.tagName, e.getBoundingClientRect(), e]);
+  for (const [n, r] of q) if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) malas.push('cortado: ' + n);
+  for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const [a, A, ea] = q[i], [b, B, eb] = q[j]; if (ea.contains(eb) || eb.contains(ea)) continue; if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 2 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 2) malas.push(`encimado: ${a} / ${b}`); }
+  const e = [...document.querySelectorAll('.etiqueta')].filter((x) => vis(x) && !x.classList.contains('sale')).map((x) => [x.textContent, x.getBoundingClientRect()]);
+  for (let i = 0; i < e.length; i++) for (let j = i + 1; j < e.length; j++) { const A = e[i][1], B = e[j][1]; if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 3 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 3) malas.push(`nombres: ${e[i][0]} / ${e[j][0]}`); }
+  return malas;
+};
+
 // se adapta: nada con scroll horizontal, nada cortado y nada encimado, de telefono chico a pantalla grande
-for (const [ancho, alto] of [[360, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]])
+for (const [ancho, alto] of [[320, 568], [360, 640], [390, 844], [412, 915], [600, 960], [768, 1024], [820, 1180], [568, 320], [640, 360], [740, 360], [844, 390], [932, 430], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]])
   for (const [donde, h] of [['galaxia', ''], ['planeta', '#poema=it-dante-alighier-inferno'], ['ciudad', '#poema=it-dante-alighier-inferno&ciudad=1&verso=1']])
-    BLOQUES[`${donde}${ancho}`] = async ({ pagina }) => {
-      const p = await pagina(h, { ancho, alto, movil: ancho < 760 }); await espera(2500);
-      const mal = await p.evaluate(() => {
-        const vis = (e) => { const s = getComputedStyle(e), q = e.getBoundingClientRect(); return q.width > 1 && q.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.1; }, malas = [];
-        if (document.documentElement.scrollWidth > innerWidth) malas.push('scroll horizontal');
-        const piezas = [...document.querySelectorAll('.marca h1, .marca .bajada, .leer-en, .lupa, .caja, .arriba .boton, .panel, .lector-ciudad, .leyenda, .camino')].filter(vis);
-        const q = piezas.map((e) => [e.className || e.tagName, e.getBoundingClientRect(), e]);
-        for (const [n, r] of q) if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) malas.push('cortado: ' + n);
-        for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const [a, A, ea] = q[i], [b, B, eb] = q[j]; if (ea.contains(eb) || eb.contains(ea)) continue; if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 2 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 2) malas.push(`encimado: ${a} / ${b}`); }
-        const e = [...document.querySelectorAll('.etiqueta')].filter((x) => vis(x) && !x.classList.contains('sale')).map((x) => [x.textContent, x.getBoundingClientRect()]);
-        for (let i = 0; i < e.length; i++) for (let j = i + 1; j < e.length; j++) { const A = e[i][1], B = e[j][1]; if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 3 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 3) malas.push(`nombres: ${e[i][0]} / ${e[j][0]}`); }
-        return malas;
-      });
-      anota(`Se adapta a ${ancho} px, ${donde}`, !mal.length, mal.slice(0, 4).join('; ')); await p.close();
+    BLOQUES[`${donde}${ancho}x${alto}`] = async ({ pagina }) => {
+      const p = await pagina(h, { ancho, alto, movil: ancho < 760 || alto < 500 }); await espera(2500);
+      const mal = await p.evaluate(faltasDeMedida);
+      anota(`Se adapta a ${ancho}x${alto}, ${donde}`, !mal.length, mal.slice(0, 4).join('; ')); await p.close();
     };
+
+// el visitante agranda la letra al doble (ajuste del navegador o del telefono): crece de verdad y nada se encima
+BLOQUES.letra200 = async ({ pagina }) => {
+  for (const [ancho, alto] of [[390, 844], [844, 390], [1440, 900]]) for (const [donde, h] of [['galaxia', ''], ['autor', '#autor=hafez'], ['ciudad', '#poema=it-dante-alighier-inferno&ciudad=1&verso=1']]) {
+    const p = await pagina(h, { ancho, alto, movil: ancho < 1000, letra: '200%' }); await espera(2500);
+    const mal = await p.evaluate(faltasDeMedida), k = await p.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize) / 17);
+    anota(`Letra al 200 % en ${ancho}x${alto}, ${donde}`, !mal.length && k > 1.9, mal.slice(0, 4).join('; ') || `crece ${k.toFixed(1)}`); await p.close();
+  }
+};
+
+// sin WebGL queda la pagina completa: lista de autores, biografia, poema, buscador y enlace
+BLOQUES.singrafica = async () => {
+  const b = await puppeteer.launch({ ...opciones, args: ['--disable-gpu', '--disable-3d-apis', '--hide-scrollbars'] }), pagina = paginaDe(b, '.sin-grafica app-autores');
+  for (const [en, op] of [['', {}], [' en celular', { ancho: 390, alto: 844, movil: true }], [' acostado', { ancho: 844, alto: 390, movil: true }]]) {
+    const p = await pagina('', op);
+    const l = await p.evaluate(() => ({ n: document.querySelectorAll('app-autores li button').length, t: document.querySelector('app-autores').textContent.match(/\d+ autores/)?.[0] ?? '', vacio: !!document.querySelector('.galaxias, .leyenda, .ayuda') }));
+    anota('Sin gráfica se ve la lista de autores' + en, l.n > 20 && l.t && !l.vacio, JSON.stringify(l));
+    await aa(p, 'la página sin gráfica' + en);
+    await p.evaluate(() => document.querySelector('app-autores li button').click()); await cuando(p, () => document.querySelector('.panel .obras button'));
+    anota('Sin gráfica abre un autor con sus poemas' + en, await p.evaluate(() => document.querySelectorAll('.panel .obras button').length > 0), await hash(p));
+    await p.evaluate(() => document.querySelector('.panel .obras button').click()); await cuando(p, () => document.querySelector('.panel .verso, .panel [data-verso]'));
+    const v = await p.evaluate(() => (document.querySelector('.panel app-lectura')?.textContent ?? '').trim().length);
+    anota('Sin gráfica se lee un poema' + en, v > 80 && /poema=/.test(await hash(p)), `${v} letras, ${await hash(p)}`); await p.close();
+  }
+  await b.close();
+};
+
+// en un aparato lento la calidad baja sola (grafica por programa y procesador frenado seis veces)
+BLOQUES.lento = async () => {
+  const b = await puppeteer.launch({ ...opciones, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars'] });
+  for (const g of ['pintada', 'real', 'joya']) {
+    const c = await b.createBrowserContext(), p = await c.newPage(); await p.setViewport({ width: 360, height: 740, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await p.evaluateOnNewDocument((g) => localStorage.setItem('galaxia-version', g), g);
+    await p.emulateCPUThrottling(6); await p.goto(URL); await p.waitForSelector('.etiqueta', { timeout: 60000 });
+    await p.waitForFunction(() => +document.querySelector('[data-calidad]')?.dataset.calidad >= 4, { timeout: 30000 }).catch(() => {});
+    const d = await p.evaluate(() => [document.documentElement.dataset.galaxia, document.querySelector('[data-calidad]')?.dataset.calidad]);
+    anota(`En un aparato lento la calidad baja sola, galaxia ${g}`, d[0] === g && +d[1] >= 4, d.join(', nivel ')); await c.close();
+  }
+  await b.close();
+};
 
 // zoom de texto al 200 %: la ventana equivale a la mitad de ancho
 BLOQUES.zoom200 = async ({ pagina }) => {
@@ -204,12 +331,13 @@ BLOQUES.zoom200 = async ({ pagina }) => {
 };
 
 const LARGOS = ['zoom', 'nombres-es', 'nombres-en', 'lengua', 'camino', 'buscar', 'ciudad'], pedidos = process.argv.slice(2), cola = [...LARGOS, ...Object.keys(BLOQUES).filter((k) => !LARGOS.includes(k))].filter((k) => !pedidos.length || pedidos.includes(k)), T0 = Date.now();
-await Promise.all(Array.from({ length: 4 }, async () => {
+// CARRILES=2 si la maquina anda corta de memoria
+await Promise.all(Array.from({ length: +(process.env.CARRILES ?? 4) }, async () => {
   for (let k; (k = cola.shift()); ) {
     const b = await puppeteer.launch(opciones);
-    await b.defaultBrowserContext().overridePermissions('http://127.0.0.1:4310', ['clipboard-read', 'clipboard-write', 'clipboard-sanitized-write']);
+    await b.defaultBrowserContext().overridePermissions(URL.slice(0, -1), ['clipboard-read', 'clipboard-write', 'clipboard-sanitized-write']);
     try { await BLOQUES[k]({ pagina: paginaDe(b) }); } catch (e) { anota(`Bloque ${k} termina`, false, e.message); }
-    await b.close();
+    await b.close().catch(() => {});
   }
 }));
 anota('Sin peticiones fuera del sitio', !externas.size, [...externas].join(' ')); anota('Sin errores en consola', !errores.length, [...new Set(errores)].slice(0, 3).join(' / '));

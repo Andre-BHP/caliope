@@ -1,4 +1,57 @@
-# Calificación (2026-12-23, entrega `idiomas`)
+# Calificación (2026-12-26, versión para Pages: Calíope, tres galaxias, 382 autores)
+
+Sin nota de gusto nueva: la última ronda de jueces a ciegas sobre la Pintada dio 80 y 79 contra 58 de la publicada, antes del nombre, el logo y los arreglos de celular. Falta un juez nuevo.
+
+| Medida, celular 4x | Publicada | Esta |
+|---|---|---|
+| Galaxia, tres rondas | 52.9, 52.1, 59.3 | 50.1, 42.5, 53.5 |
+| Sector | 55.9, 60.2, 60.2 | 58.7, 50.8, 59.7 |
+| Planeta | 49.9, 59.4, 59.8 | 54.8, 53.9, 59.7 |
+| Ciudad | 60.2, 60.3, 60.3 | 60.2, 59.4, 59.9 |
+| Viaje | 49.4, 57.4, 55.6 | 51.3, 57.1, 55.3 |
+| Tarea más larga del viaje | 300, 50, 84 ms | 118, 72, 68 ms |
+| Lighthouse, cinco corridas | 100, 99, 98, 100, 100 | 99, 100, 98, 99, 87 |
+| Bloqueo al arrancar | 66, 102, 155, 76, 61 ms | 47, 43, 76, 74, 487 ms |
+
+El equipo estaba ocupado entre 23 y 81 % durante las rondas. Pruebas: 162 de 162; Chromium y WebKit, 7 de 7 casos cada uno; Firefox no se pudo abrir en este equipo.
+
+**Peor que lo publicado:** la galaxia pierde unos 3 cuadros por segundo y el planeta unos 5, con 130 autores más; y en una de cinco cargas queda un bloqueo al arrancar.
+
+# Entrega anterior: `aspecto` (2026-12-23)
+
+**Nota A (medida): 95 de 100. Nota B (gusto): 84 de 100, por debajo de la meta de 90.** Dos rondas con jueces nuevos de solo lectura: 83 y 84.
+
+## Esta entrega contra lo publicado (`idiomas`)
+
+Mismo equipo, alternadas, celular con procesador 4x más lento. OneDrive sincronizaba durante parte de la tanda, así que las cifras absolutas son bajas en las dos.
+
+| Medida | Publicada | `aspecto` |
+|---|---|---|
+| Lighthouse celular, cuatro corridas | 98, 99, 99, 99 | 100, 99, 99, 97 |
+| LCP (mediana) | 1.41 s | 1.39 s |
+| Bloqueo (mediana) | 109 ms | 66 ms |
+| Galaxia, fps (tres corridas) | 53.6, 51.1, 51.5 | 53.8, 54.1, 54.2 |
+| Sector | 60.2, 59.8, 60.1 | 59.4, 59.8, 58.8 |
+| Planeta | 60.2, 58.3, 60.2 | 56.6, 57.8, 55.4 |
+| Ciudad | 60.2, 60.3, 59.9 | 59.7, 60.1, 60.2 |
+| Viaje | 55.1, 49, 55 | 53, 54.3, 53.4 |
+| Tarea más larga del viaje | 60, 86, 55 ms | 188, 88, 96 ms |
+| Pruebas, con axe | | 79 de 79 |
+
+**Peor que lo publicado:** el planeta pierde unos 3 fps y el viaje conserva tareas de cerca de 90 ms, con una de 188. Todo pasa de 50 fps, pero no cumple «ninguna medida peor».
+
+## Nota B por punto
+
+| Ronda | Total | Impacto | Vivo | Hermoso | Terminado | Original | Detalle | Contenido | Legible |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 83 | 88 | 80 | 86 | 77 | 93 | 87 | 82 | 75 |
+| 2 | 84 | 88 | 78 | 86 | 77 | 93 | 87 | 84 | 79 |
+
+Corregido después de la ronda 2, sin volver a calificar: «Verso anterior» es una flecha en celular; el polvo, el cometa y el humo se compilan antes del primer viaje.
+
+Pendiente de la ronda 2: al entrar a la ciudad el planeta queda casi quieto más de dos segundos; planetas sin nombre en celular (Darío, Goethe); rótulos lejos de su planeta en Dante y Goethe; un planeta tapado por el buscador en Goethe; el poema empieza muy abajo en la ficha de «Infierno».
+
+# Entrega anterior: `idiomas` (2026-12-23)
 
 **Nota A (medida): 95 de 100. Nota B (gusto): 81 de 100, por debajo de la meta de 90.** La nota B es del 2026-12-22: esta entrega no cambia el diseño y no la calificó nadie de nuevo.
 

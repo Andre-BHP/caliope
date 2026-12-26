@@ -2,11 +2,11 @@
 .fondo { position: absolute; inset: 0; background: color-mix(in srgb, var(--fondo) 70%, transparent); backdrop-filter: blur(6px); }
 .hoja { position: relative; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: var(--e-7) var(--e-7) var(--e-6); background: var(--hoja-solida, var(--hoja)); border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45); font-family: var(--letra-texto); outline: none; scrollbar-width: thin; animation: entra 0.35s var(--curva); }
 @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
-.x { position: absolute; right: var(--e-4); top: var(--e-4); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borde); background: none; color: var(--suave); font-size: 22px; line-height: 1; cursor: pointer; }
+.x { position: absolute; right: var(--e-4); top: var(--e-4); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borde); background: none; color: var(--suave); font-size: 1.375rem; line-height: 1; cursor: pointer; }
 .x:hover { color: var(--tinta); border-color: var(--acento); }
-.sobre { font: 500 11px/1 var(--letra-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento); }
+.sobre { font: 500 0.6875rem/1 var(--letra-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento); }
 h2 { font: var(--peso-titulo) var(--letra-6) / 1.05 var(--letra-titulo); margin: var(--e-3) 0 var(--e-5); text-wrap: balance; }
-h3 { font: 500 11px/1 var(--letra-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tenue); margin-bottom: var(--e-3); }
+h3 { font: 500 0.6875rem/1 var(--letra-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tenue); margin-bottom: var(--e-3); }
 h4 { font: italic var(--letra-4) / 1.2 var(--letra-texto); margin: var(--e-5) 0 var(--e-2); }
 h4 span { font: var(--letra-1) / 1 var(--letra-ui); font-style: normal; color: var(--tenue); }
 section { padding: var(--e-5) 0; border-top: 1px solid var(--borde); }
