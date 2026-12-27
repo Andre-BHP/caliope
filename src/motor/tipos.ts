@@ -9,6 +9,7 @@ export interface Autor {
   f?: [string, string]; // siglo, en espanol e ingles, cuando no hay anio de muerte: `muerte` es entonces aproximada y no se muestra
   pais: string | null;
   idioma: Idioma;
+  g: Region;
   xyz: [number, number, number];
   n: number;
   r: number; // radio del sector
@@ -21,6 +22,10 @@ export interface Autor {
 /** Atlas iluminado hasta 1600, observatorio antiguo hasta 1850, cabina de viaje despues. */
 export type Estilo = 'atlas' | 'observatorio' | 'cabina';
 
+/** Region del mundo segun su pais (herramientas/regiones.py). */
+export type Region = 'af' | 'oc' | 'as' | 'am' | 'eu';
+export const REGIONES: Record<Region, [string, string]> = { af: ['África', 'Africa'], oc: ['Oceanía', 'Oceania'], as: ['Asia', 'Asia'], am: ['América', 'Americas'], eu: ['Europa', 'Europe'] };
+
 export interface Poema {
   id: string;
   t: string; // titulo
@@ -31,6 +36,7 @@ export interface Poema {
   v: string[]; // vecinos mas cercanos (recomendaciones y camino de luz)
   n: number; // versos
   c: string; // dos cifras: primer y segundo tema de sus palabras (herramientas/climas.py)
+  m?: string; // lo que nombra: cifras de MOTIVOS (herramientas/motivos.py)
   p?: [string, number][]; // partes (cantos, libros): nombre y versos
 }
 

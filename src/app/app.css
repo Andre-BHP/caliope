@@ -27,6 +27,8 @@
 .etiquetas ::ng-deep .etiqueta.sale { transition-duration: 0.09s; }
 .etiquetas ::ng-deep .de-autor { font: 500 var(--letra-1) / 1.25 var(--letra-ui); letter-spacing: 0.045em; color: var(--tinta); }
 .etiquetas ::ng-deep .de-autor.grande { font-size: var(--letra-2); color: var(--tinta); }
+/* a quien ya se conocio: su estrella y su nombre quedan encendidos */
+.etiquetas ::ng-deep .de-autor.visto { color: #ffd98f; }
 /* sobre los brazos claros el nombre necesita su propio fondo; sobre el cielo casi no se nota */
 .etiquetas ::ng-deep .de-autor::before { content: ''; position: absolute; z-index: -1; inset: -1px -7px -2px; border-radius: 999px; background: rgba(8, 7, 18, 0.66); }
 .etiquetas ::ng-deep .de-planeta { font: italic 500 var(--letra-3) / 1.2 var(--letra-texto); color: var(--tinta); }
@@ -87,6 +89,20 @@
 .marca h1 { font-family: var(--letra-titulo); font-weight: var(--peso-titulo); font-size: var(--letra-7); line-height: 0.95; letter-spacing: -0.01em; }
 .bajada.corta { display: none; }
 .bajada.espera { visibility: hidden; }
+/* junto a quien se abre la galaxia esta vez */
+.cerca { margin-top: var(--e-2); color: var(--suave); font-size: var(--letra-2); line-height: 1.4; }
+.cerca button { min-height: 32px; padding: 0 2px; border: 0; background: none; color: var(--acento); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.cerca button:hover { color: var(--tinta); }
+/* con quien seguir al terminar un poema */
+.seguir { margin-top: var(--e-5); }
+.seguir h3 { margin-bottom: var(--e-2); }
+.seguir button { display: grid; gap: 3px; width: 100%; padding: var(--e-3) var(--e-4); border: 1px solid color-mix(in srgb, var(--acento) 55%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--acento) 9%, transparent); color: var(--tinta); text-align: left; cursor: pointer; transition: background 0.2s var(--curva); }
+.seguir button:hover { background: color-mix(in srgb, var(--acento) 18%, transparent); }
+.seguir b { font: var(--peso-titulo) var(--letra-4) / 1.2 var(--letra-titulo); }
+.seguir .t { font: var(--letra-3) / 1.35 var(--letra-texto); }
+.seguir .m { font: var(--letra-2) / 1.4 var(--letra-ui); color: var(--suave); }
+.lector-ciudad .seguir { margin: 0 0 var(--e-3); }
+.mini.nuevo, .cerca .corta { display: none; } /* donde se ven los botones de arriba, ya esta ahi */
 .bajada { margin-top: var(--e-3); color: var(--suave); font-size: var(--letra-2); text-wrap: pretty; }
 .buscar { margin-top: var(--e-5); }
 .marca { text-shadow: 0 0 18px var(--fondo), 0 0 6px var(--fondo); }
@@ -252,6 +268,8 @@
   .marca h1 { width: fit-content; }
   :host(.con-panel) .leer-en { right: 44px; }
   .bajada.corta { display: block; margin-top: 2px; font-size: var(--letra-1); line-height: 1.35; }
+  .cerca { margin-top: 2px; font-size: var(--letra-1); line-height: 1.35; }
+  .cerca .corta { display: inline; }
   :host(.en-ciudad) .marca::after { content: ''; position: absolute; z-index: -1; left: calc(var(--e-4) * -1); right: calc(var(--e-4) * -1); top: calc(var(--e-4) * -1); height: 96px; background: linear-gradient(rgba(6, 5, 13, 0.78), rgba(6, 5, 13, 0.4) 55%, transparent); pointer-events: none; }
   .buscar { margin-top: var(--e-3); }
   .arriba { position: static; margin-top: var(--e-2); flex-wrap: nowrap; gap: 6px; }
@@ -283,8 +301,9 @@
   .panel-barra.con-titulo { --tapa: 88%; } /* tapa tambien el nombre del autor: los versos no pasan por debajo */
   .barra-titulo { display: block; flex: 1; min-width: 0; margin: 6px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--letra-2) / 1.2 var(--letra-ui); color: var(--suave); }
   .barra-titulo b { display: block; overflow: hidden; text-overflow: ellipsis; font: 600 1.375rem / 1.15 var(--letra-titulo); color: var(--tinta); }
-  .barra-titulo ~ .compartir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .barra-titulo ~ .compartir { min-width: 44px; justify-content: center; }
+  .barra-titulo ~ .mini span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mini.nuevo { display: inline-flex; margin-right: auto; }
+  .barra-titulo ~ .mini { margin: 0; min-width: 44px; justify-content: center; }
   .panel::after { height: 22px; }
   .etiquetas ::ng-deep .de-planeta { font-size: 1rem; }
   .asa { display: block; position: absolute; left: 50%; top: 0; margin-left: -28px; width: 56px; height: 28px; border: 0; background: none; cursor: pointer; }
@@ -347,7 +366,8 @@
   .marca { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; left: var(--e-4); top: var(--e-2); right: auto; width: calc(100vw - 2 * var(--e-4)); }
   :host(.con-panel) .marca { width: calc(100vw - var(--panel) - 2 * var(--e-4)); }
   .marca h1 { font-size: 1.375rem; line-height: 36px; width: auto; }
-  .antetitulo, .bajada, .bajada.corta, .lema, .ayuda, .leer-en span { display: none; }
+  .antetitulo, .bajada, .bajada.corta, .lema, .cerca, .ayuda, .leer-en span { display: none; }
+  .mini.nuevo { display: inline-flex; margin-right: auto; }
   .leer-en, :host(.con-panel) .leer-en { position: static; margin: 0; }
   .leer-en button { height: 36px; min-width: 38px; padding: 0 8px; }
   :host(.con-panel) .sello { display: none; }

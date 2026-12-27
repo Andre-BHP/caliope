@@ -12,8 +12,13 @@
   <p class="antetitulo">{{ conteo() }}</p>
   <h1><svg class="sello" aria-hidden="true"><use href="#i-logo" /></svg>Calíope</h1>
   <p class="lema">{{ L.tr('Una galaxia de poemas', 'A galaxy of poems') }}</p>
-  @if (!abierto()) { <p class="bajada corta">{{ sinGrafica() ? L.tr('Elige un autor y lee sus poemas.', 'Pick an author and read their poems.') : L.tr('Una galaxia de poemas. Toca una estrella.', 'A galaxy of poems. Touch a star.') }}</p> }
-  <p class="bajada" [class.espera]="!datos()">{{ L.tr(total() + ' poemas que tardaron al menos un siglo en llegar a ser de todos. Cada autor es una estrella y cada poema un planeta; sus cantos y estrofas, poblaciones. Acércate a uno.', total() + ' poems that took at least a century to belong to everyone. Each author is a star and each poem a planet; its cantos and stanzas, towns. Move closer to one.') }}</p>
+  @if (!abierto()) {
+    @if (sinGrafica()) { <p class="bajada corta">{{ L.tr('Elige un autor y lee sus poemas.', 'Pick an author and read their poems.') }}</p> } @else {
+      <!-- un solo parrafo de principio a fin: si naciera otro al llegar los datos, el navegador lo contaria como la primera pintura grande -->
+      <p class="cerca"><span class="corta">{{ conocidos().length && puesta() ? cuantos() : L.tr('Una galaxia de poemas', 'A galaxy of poems') }}. </span>@if (puesta() && cerca(); as x) { {{ L.tr('Hoy empiezas junto a', 'Today you start next to') }} <button type="button" (click)="abrirAutor(x.id)">{{ L.autor(x) }}</button> } @else { <span class="corta">{{ L.tr('Toca una estrella.', 'Touch a star.') }}</span> }</p>
+    }
+  }
+  <p class="bajada" [class.espera]="!datos()">{{ L.tr(total() + ' poemas que ya son de todos. Cada autor es una estrella y cada poema un planeta; sus cantos y estrofas, poblaciones. Acércate a uno.', total() + ' poems that now belong to everyone. Each author is a star and each poem a planet; its cantos and stanzas, towns. Move closer to one.') }}</p>
   <div class="leer-en" role="group" [attr.aria-label]="L.tr('Leer en', 'Read in')">
     <span aria-hidden="true">{{ L.tr('Leer en', 'Read in') }}</span>
     @for (l of lenguas; track l) {
@@ -28,7 +33,7 @@
   }
   @if (puesta()) {
   <nav class="arriba" data-reservada [attr.aria-label]="L.tr('Opciones', 'Options')">
-    <button type="button" class="boton viajar" [class.cargando-luz]="cargandoLuz()" (click)="sectorDesconocido()"><svg class="ic" aria-hidden="true"><use href="#i-viajar" /></svg><span><span class="largo">{{ L.tr('Viajar a un ', 'Travel to an ') }}</span>{{ L.tr('sector desconocido', 'unknown sector') }}</span></button>
+    <button type="button" class="boton viajar" [class.cargando-luz]="cargandoLuz()" (click)="alguienNuevo()" [attr.aria-label]="L.tr('Llévame con alguien nuevo', 'Take me to someone new')"><svg class="ic" aria-hidden="true"><use href="#i-viajar" /></svg><span><span class="largo">{{ L.tr('Llévame con ', 'Take me to ') }}</span>{{ L.tr('alguien nuevo', 'someone new') }}</span></button>
     <button type="button" class="boton azar" (click)="alAzar()"><svg class="ic" aria-hidden="true"><use href="#i-azar" /></svg>{{ L.tr('Al azar', 'Random') }}</button>
     @if (!sinGrafica()) {
     <button type="button" class="boton creditos lista" (click)="listando.set(true)"><svg class="ic" aria-hidden="true"><use href="#i-lista" /></svg>{{ L.tr('Autores', 'Authors') }}</button>
@@ -39,7 +44,7 @@
 </header>
 
 @defer (when sinGrafica()) {
-  @if (sinGrafica() && datos(); as d) { <app-autores class="fija" [class.junto]="!!abierto()" [autores]="d.autores" [fija]="true" (elegido)="abrirAutor($event)" /> }
+  @if (sinGrafica() && datos(); as d) { <app-autores class="fija" [class.junto]="!!abierto()" [autores]="d.autores" [conocidos]="conocidos()" (olvidar)="olvidar()" [fija]="true" (elegido)="abrirAutor($event)" /> }
 }
 
 @if (eligiendoDestino(); as o) {
@@ -114,19 +119,22 @@
         <p class="rotulo">{{ tipo(c.tipo) }} · <span [attr.lang]="c.lang">{{ c.nombre }}</span></p>
         <p class="cuenta">{{ L.tr('Verso', 'Line') }} {{ miles(ec.verso + 1) }} {{ L.tr('de', 'of') }} {{ miles(c.versos.length) }}@if (c.inicio > 1) { · {{ miles(c.inicio + ec.verso) }} {{ L.tr('del poema', 'of the poem') }}}</p>
       </div>
-      @if (versoActual(); as v) {
+      @if (finDelPoema() && sigue(); as s) {
+        <ng-container [ngTemplateOutlet]="seguir" [ngTemplateOutletContext]="{ $implicit: s }" />
+      } @else if (versoActual(); as v) {
         <p class="lc-verso" [attr.lang]="v.l" aria-live="polite">{{ v.t }}</p>
         @if (v.otro; as o) { <p class="lc-otro"><span [attr.lang]="o.l">{{ o.t }}</span></p> }
       }
       <div class="lc-botones">
         <button type="button" class="boton anterior" (click)="avanzar(-1)" [disabled]="ec.ciudad === 0 && ec.verso === 0"><svg class="ic" aria-hidden="true"><use href="#i-anterior" /></svg><span class="dicho">{{ L.tr('Verso anterior', 'Previous line') }}</span></button>
-        <button type="button" class="boton principal siguiente" (click)="avanzar(1)">{{ L.tr('Siguiente verso', 'Next line') }}<svg class="ic" aria-hidden="true"><use href="#i-siguiente" /></svg></button>
+        @if (!finDelPoema()) { <button type="button" class="boton principal siguiente" (click)="avanzar(1)">{{ L.tr('Siguiente verso', 'Next line') }}<svg class="ic" aria-hidden="true"><use href="#i-siguiente" /></svg></button> }
         <span class="lc-sep"></span>
         @if (versoActual()?.otro) {
           <button type="button" class="mini" (click)="alternarOriginal()"><svg class="ic" aria-hidden="true"><use href="#i-original" /></svg>{{ ciudadOriginal() ? L.tr('Ver en español', 'See it in English') : L.tr('Ver original', 'See the original') }}</button>
         }
         <button type="button" class="mini" (click)="cambiarModo('simple')"><svg class="ic" aria-hidden="true"><use href="#i-lectura" /></svg>{{ L.tr('Lectura simple', 'Plain reading') }}</button>
         <button type="button" class="mini" (click)="volver()"><svg class="ic" aria-hidden="true"><use href="#i-volver" /></svg>{{ L.tr('Volver al planeta', 'Back to the planet') }}</button>
+        <button type="button" class="mini nuevo" (click)="alguienNuevo()" [attr.aria-label]="L.tr('Llévame con alguien nuevo', 'Take me to someone new')"><svg class="ic" aria-hidden="true"><use href="#i-viajar" /></svg>{{ L.tr('Alguien nuevo', 'Someone new') }}</button>
       </div>
     </section>
   }
@@ -137,6 +145,7 @@
     <div class="panel-barra" [class.con-titulo]="a.tipo === 'poema'">
       <button type="button" class="asa" (click)="hojaGrande.set(!hojaGrande())" [attr.aria-label]="hojaGrande() ? L.tr('Hacer más chica la hoja', 'Make the sheet smaller') : L.tr('Hacer más grande la hoja', 'Make the sheet bigger')"></button>
       @if (a.tipo === 'poema') { <p class="barra-titulo" aria-hidden="true"><b>{{ L.titulo(a.poema) }}</b> {{ L.autor(a.autor) }}</p> }
+      <button type="button" class="mini nuevo" [class.cargando-luz]="cargandoLuz()" (click)="alguienNuevo()" [attr.aria-label]="L.tr('Llévame con alguien nuevo', 'Take me to someone new')"><svg class="ic" aria-hidden="true"><use href="#i-viajar" /></svg><span>{{ L.tr('Alguien nuevo', 'Someone new') }}</span></button>
       <button type="button" class="mini compartir" (click)="compartir()"><svg class="ic" aria-hidden="true"><use href="#i-compartir" /></svg><span>{{ L.tr('Compartir enlace', 'Share link') }}</span></button>
       <button type="button" class="cerrar" (click)="cerrarLuego()" [attr.aria-label]="L.tr('Cerrar', 'Close')"><svg class="ic" aria-hidden="true"><use href="#i-cerrar" /></svg></button>
     </div>
@@ -171,6 +180,7 @@
       <app-lectura [poema]="a.poema" [autor]="a.autor" [texto]="a.texto" [traduccion]="traduccion()" [vista]="vista()" (cambiarVista)="cambiarVista($event)" [parte]="parte()" [hallado]="versoHallado()" (cambiarParte)="parte.set($event)" (verAutor)="abrirAutor(a.autor.id)" [mundo]="mundo(a.poema)" [temas]="temas(a.poema)" [lunas]="lunas(a.poema)" />
       }
       @if (etapa() > 2) {
+      @if (sigue(); as s) { <ng-container [ngTemplateOutlet]="seguir" [ngTemplateOutletContext]="{ $implicit: s }" /> }
       @if (!sinGrafica()) {
       <div class="acciones">
         <button type="button" class="boton trazar" (click)="empezarCamino(a.poema)"><svg class="ic" aria-hidden="true"><use href="#i-camino" /></svg>{{ L.tr('Trazar camino desde aquí', 'Trace a path from here') }}</button>
@@ -225,6 +235,17 @@
   </section>
 }
 
+<ng-template #seguir let-s>
+  <section class="seguir" aria-labelledby="seguir-titulo">
+    <h3 id="seguir-titulo">{{ L.tr('Sigue con alguien nuevo', 'Go on with someone new') }}</h3>
+    <button type="button" (click)="abrirPoema(s.poema.id)">
+      <b>{{ L.autor(s.autor) }}</b>
+      <span class="t" [attr.lang]="L.langTitulo(s.poema)">{{ L.titulo(s.poema) }}</span>
+      <span class="m">{{ razon(s) }}</span>
+    </button>
+  </section>
+</ng-template>
+
 @if (estrella(); as e) {
   @if (!abierto()) { <app-estrella class="por-explorar" [estrella]="e" (cerrar)="soltarEstrella()" /> }
 }
@@ -249,7 +270,7 @@
 <p class="aviso" role="status" aria-live="polite">{{ aviso() }}</p>
 
 @defer (when listando()) {
-  @if (listando() && datos(); as d) { <app-autores [autores]="d.autores" (cerrar)="listando.set(false)" (elegido)="listando.set(false); abrirAutor($event)" /> }
+  @if (listando() && datos(); as d) { <app-autores [autores]="d.autores" [conocidos]="conocidos()" (olvidar)="olvidar()" (cerrar)="listando.set(false)" (elegido)="listando.set(false); abrirAutor($event)" /> }
 }
 @if (creditos() && datos(); as d) {
   <app-creditos [autores]="d.autores" [total]="total()" (cerrar)="cerrarCreditos()" />

@@ -40,12 +40,14 @@ export function azarDe(semilla: number) {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
 }
 
-const FAMILIA = "'Alegreya Sans', 'Alegreya Mas', 'Noto Armenio', 'Noto Georgiano', 'Segoe UI', sans-serif";
+const FAMILIA = "'Alegreya Sans', 'Alegreya Mas', 'Noto Armenio', 'Noto Georgiano', 'Garamond Griego', 'Garamond Politonico', 'Segoe UI', sans-serif";
 /** Letras que el worker baja solo cuando llega un verso en su escritura. */
 export const ESCRITURAS: { nombre: string; archivo: string; de: RegExp }[] = [
   { nombre: 'Amiri', archivo: 'amiri-arabe-400-normal.woff2', de: /[\u0600-\u06ff]/ },
   { nombre: 'Noto Armenio', archivo: 'noto-serif-armenian-500-normal.woff2', de: /[\u0530-\u058f]/ },
   { nombre: 'Noto Georgiano', archivo: 'noto-serif-georgian-500-normal.woff2', de: /[\u10a0-\u10ff]/ },
+  { nombre: 'Garamond Griego', archivo: 'eb-garamond-greek-500-normal.woff2', de: /[\u0370-\u03ff]/ },
+  { nombre: 'Garamond Politonico', archivo: 'eb-garamond-greek-ext-500-normal.woff2', de: /[\u1f00-\u1fff]/ },
   { nombre: 'Alegreya Mas', archivo: 'alegreya-sans-ext-500-normal.woff2', de: /\u0259/ }, // la e invertida del azeri
 ];
 /** El arabe y el persa van enlazados: el renglon se dibuja entero, de derecha a izquierda. */

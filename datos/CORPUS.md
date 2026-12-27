@@ -1,6 +1,6 @@
 # Corpus
 
-2181 poemas, 382 autores, 14 idiomas, 74 países. Generado por `herramientas/preparar_corpus.py` a partir de `datos/crudo/recolectado.json`.
+2332 poemas, 454 autores, 21 idiomas, 82 países. Generado por `herramientas/preparar_corpus.py` a partir de `datos/crudo/recolectado.json`.
 
 ## Reglas que se aplicaron
 
@@ -544,6 +544,25 @@ Cuando no hay año de muerte sino siglo, la página muestra el siglo; el año ap
 | armenio | 17 | 42 |
 | georgiano | 10 | 19 |
 | turco | 8 | 16 |
+
+### Ola 2: África, Oceanía y cuatro del español
+
+72 autores de 115 revisados y 151 poemas. 18 mujeres (25 %). 48 autores (67 %) tienen página en menos de 15 Wikipedias.
+
+| Lengua | Autores | Poemas |
+|---|---:|---:|
+| inglés | 28 | 51 |
+| hawaiano | 10 | 22 |
+| árabe | 9 | 16 |
+| griego antiguo | 6 | 9 |
+| español | 4 | 31 |
+| afrikáans | 3 | 5 |
+| latín | 3 | 3 |
+| portugués | 2 | 4 |
+| suajili | 2 | 3 |
+| xhosa | 2 | 2 |
+| maorí | 2 | 3 |
+| francés | 1 | 2 |
 
 ## Licencia de los textos
 

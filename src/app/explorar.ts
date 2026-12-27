@@ -52,13 +52,18 @@ export const vida = (e: FichaEstrella, en: boolean) => (e.nac ? `${cuando(e.nac,
   template: `
     @let e = estrella();
     @let en = L.ui() === 'en';
-    <section class="tarjeta" data-reservada [attr.aria-label]="L.tr('Estrella por explorar', 'Star to explore')">
+    <section class="tarjeta" data-reservada [class.aparte]="!!e.aparte" [attr.aria-label]="rotulo()">
       <button type="button" class="cerrar-e" (click)="cerrar.emit()" [attr.aria-label]="L.tr('Cerrar', 'Close')"><svg class="ic" aria-hidden="true"><use href="#i-cerrar" /></svg></button>
-      <p class="rotulo">{{ L.tr('Estrella por explorar', 'Star to explore') }}</p>
+      <p class="rotulo">{{ rotulo() }}</p>
       <h2>{{ e.nombre }}@if (e.original) { <span dir="auto">{{ e.original }}</span> }</h2>
       <p class="datos">{{ vida(e, en) }}@if (e.lugar) { <br />{{ e.lugar[en ? 1 : 0] }} }@if (e.lenguas.length) { <br />{{ L.tr('Lengua: ', 'Language: ') }}{{ lenguas() }} }</p>
-      <p class="falta">{{ L.tr('Todavía no tenemos sus poemas.', 'We do not have their poems yet.') }}</p>
-      <p class="enlaces"><a [href]="'https://www.wikidata.org/wiki/Q' + e.q" target="_blank" rel="noopener">Wikidata</a>@if (e.wikisource) { <a [href]="e.wikisource" target="_blank" rel="noopener">Wikisource</a> }</p>
+      @if (e.aparte; as x) {
+        <p class="vida">{{ en ? x.en : x.es }}</p>
+        <p class="falta">{{ x.libre[en ? 1 : 0] }}</p>
+      } @else {
+        <p class="falta">{{ L.tr('Todavía no tenemos sus poemas.', 'We do not have their poems yet.') }}</p>
+      }
+      <p class="enlaces">@for (x of e.aparte?.enlaces; track x[1]) { <a [href]="x[1]" target="_blank" rel="noopener">{{ x[0] }}</a> }<a [href]="'https://www.wikidata.org/wiki/Q' + e.q" target="_blank" rel="noopener">Wikidata</a>@if (e.wikisource) { <a [href]="e.wikisource" target="_blank" rel="noopener">Wikisource</a> }</p>
     </section>
   `,
   styles: `
@@ -66,8 +71,11 @@ export const vida = (e: FichaEstrella, en: boolean) => (e.nac ? `${cuando(e.nac,
     h2 { font: 500 1.6875rem/1.12 var(--letra-titulo); padding-right: 36px; text-wrap: balance; }
     h2 span { display: block; font-size: 1.25rem; color: var(--suave); }
     .datos { margin-top: 8px; font: 400 0.9375rem/1.45 var(--letra-ui); color: var(--suave); }
+    .vida { margin-top: 10px; font: 400 1.0625rem/1.5 var(--letra-texto); color: var(--tinta); }
+    .aparte { max-height: min(74dvh, 620px); overflow-y: auto; }
+    .aparte .rotulo { color: #ff9a80; }
     .falta { margin-top: 8px; font: italic 500 1.125rem/1.3 var(--letra-texto); color: var(--tinta); }
-    .enlaces { display: flex; gap: 18px; margin-top: 4px; }
+    .enlaces { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
     .enlaces a { display: inline-flex; align-items: center; min-height: 40px; font: 500 0.9375rem/1 var(--letra-ui); color: var(--acento); }
     .cerrar-e { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--suave); background: none; border: 0; cursor: pointer; }
     .cerrar-e:hover { color: var(--tinta); }
@@ -80,5 +88,6 @@ export class TarjetaEstrella {
   readonly estrella = input.required<FichaEstrella>();
   readonly cerrar = output<void>();
   protected readonly vida = vida;
+  protected rotulo() { return this.estrella().aparte ? this.L.tr('Todavía no se puede leer aquí', 'Cannot be read here yet') : this.L.tr('Estrella por explorar', 'Star to explore'); }
   protected lenguas() { return this.estrella().lenguas.map((x) => x[this.L.ui() === 'en' ? 1 : 0]).join(', '); }
 }

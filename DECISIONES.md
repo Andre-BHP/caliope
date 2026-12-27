@@ -101,6 +101,31 @@ Lenguas: árabe, persa, turco, azerí, armenio y georgiano. Las reglas valen par
 - «Poco conocido» quiere decir página en menos de 15 Wikipedias, contadas en Wikidata el 2026-12-24.
 - Retratos: solo de dominio público y donde se vea la cara. No entran pinturas de autores muertos después de 1925 ni escenas.
 
+## Descubrir a alguien nuevo (2026-12-26)
+
+André pidió que Calíope sirva para descubrir autores y que todo esté repartido al azar.
+
+- Reparto: sorteo con semilla fija y después 60 cambios por autor, solo si los vecinos se parecen menos. De los seis vecinos de cada autor comparte región el 26 % (un sorteo da 35 %) y lengua el 3 % (un sorteo da 9 %). Siglo y fama quedan como en un sorteo. Se decide al construir: durante la visita nadie se mueve, y los enlaces van por nombre.
+- Elegir al siguiente vive en `src/app/conocer.ts` y se prueba con `herramientas/descubrir.mjs`. Mil visitantes hasta conocer a los 382: ningún repetido, ninguna región seguida y 43 lenguas seguidas en 381,000 pasos, siempre al final, cuando ya no quedaba otra.
+- Las regiones con pocos autores pesan más de lo que suman (raíz cuadrada), y los poco conocidos el doble.
+- El brillo de cada estrella ya no dice cuántos poemas tiene: se sortea en cada visita. Antes, en 25 visitas nuevas en celular, el nombre más llamativo era siempre uno de tres autores; ahora fueron 22 distintos.
+- La razón sale de contar palabras (`herramientas/motivos.py`), solo las que no significan otra cosa en su lengua. Sin razón, la página dice que salió al azar.
+- Conocer a un autor es abrir su hoja o un poema suyo. Se guarda en el navegador (`caliope-conocidos`), sin rachas ni puntos.
+
+## El mundo que faltaba (2026-12-26)
+
+André pidió más poetas de África y de Oceanía, y a Vallejo, Lorca, Machado, Storni y Neruda.
+
+- África pasó de 4 a 36 autores y Oceanía de 7 a 43. La meta de África era 40: no se rellenó. Los que faltan no tienen un texto libre con edición, o siguen con derechos; el motivo de cada uno está en `datos/investigacion/ola2.tsv`.
+- Nueve de los 36 africanos son antiguos: nacieron o vivieron en lo que hoy es Egipto, Libia y Túnez, y escribieron en griego o en latín. Se cuentan aparte en los informes para que la cifra no engañe.
+- Quien nació en Reunión y se cuenta como francés en Wikidata (Leconte de Lisle, Parny, Dierx) sigue en Francia.
+- Autores muertos después de 1925: el poema entra solo si es libre en su país (Perú, Argentina, Sudáfrica, Egipto, Nueva Zelanda y España con sus plazos), en México (murió antes de 1952) y en Estados Unidos (publicado antes de 1931). La hoja del poema dice la edición y la razón.
+- De Vallejo no entran los poemas póstumos; de Lorca, ni *Poema del cante jondo* (1931) ni *Poeta en Nueva York*.
+- Cantos maoríes ligados a un iwi o a una iglesia viva: fuera hasta tener permiso o una edición que lo aclare.
+- Hawaiano, maorí, suajili y xhosa: sin traducción de IA. Se dice y se espera a quien sepa la lengua.
+- «Die Stem» (Langenhoven), himno del apartheid: fuera; lo decide André.
+- Griego antiguo: EB Garamond, partida en dos archivos (18 KB) que solo se bajan si hay griego a la vista.
+
 ## Tres galaxias (2026-12-24)
 
 André no se decidía entre tres aspectos y pidió conservarlos y que abriera la más linda y original. Abre **Pintada**; **Real** y **Joya** se eligen en el selector, con lámina y nombre.
@@ -108,7 +133,7 @@ André no se decidía entre tres aspectos y pidió conservarlos y que abriera la
 - Por qué Pintada: es la única que no se parece a una foto de telescopio ni a un fondo de pantalla. El color va por radio (ámbar, coral, violeta, azul), y deja ver los tres brazos de lejos.
 - La pintura de cada disco es propia: la genera `herramientas/disco_versiones.py` sin fotos ajenas. Solo se baja la que se mira.
 - Cambiar no recarga ni mueve la cámara. Se recuerda en el equipo; `?galaxia=real|pintada|joya` manda sobre lo recordado.
-- De lejos cada autor es una estrella con brillo según sus poemas; los poemas son chispas y crecen al acercarse.
+- De lejos cada autor es una estrella; los poemas son chispas y crecen al acercarse.
 
 ## Publicar
 

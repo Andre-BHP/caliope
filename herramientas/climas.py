@@ -167,6 +167,39 @@ LISTAS = {
         "piedra": "ქვა* ქვის* კლდ* მთა მთის მთას მთები* მთებ* მთათ* მიწა* მიწის* საფლავ* მტვერ* მტვრ* უდაბნო* ხმალ* ხმლ* რკინ* კედელ* კედლ* ციხე* ციხის* ნანგრევ* ლოდ* სამარ* მარმარილო*",
         "viento": "ქარ ქარი* ქარს ქარის* ნიავ* ღრუბელ* ღრუბლ* ქარიშხალ* ქარიშხლ* გრიგალ* ჭექ* ფრთ* ფრენ* მიფრ* აფრინ* ჰაერ* სიო სიოს ქროლ* ქრის",
     },
+    # en hawaiano «ua» es lluvia y tambien marca de tiempo, y «la» es sol y particula: no se cuentan
+    "haw": {
+        "fuego": "ahi wela ʻenaʻena koko lama ihoiho mehana hoʻopumehana pumehana", "agua": "kai wai moana nalu kahawai hunakai māpuna māpunapuna",
+        "noche": "pō mahina hōkū ahiahi aumoe ʻaumoe", "luz": "lani lā ao awakea ānuenue aniani", "flor": "pua lei loke rose lehua ʻala aala ʻaʻala onaona liko maile lilia ilima",
+        "bosque": "nahele manu lau niu palai uka kiawe wao waokele waokela ʻiʻiwi hala", "hielo": "anu anuanu hau huʻihuʻi kēhau līhau", "piedra": "pali mauna one pōhaku kuahiwi ʻāina aina moku",
+        "viento": "makani ahe aheahe kolonahe moani noe ʻohu ohu puʻulena kōaniani kiu",
+    },
+    "mi": {
+        "fuego": "ahi toto", "agua": "wai moana roimata tai ākau awa ua waka", "noche": "pō marama whetū", "luz": "rangi rā ao", "flor": "puāwai putiputi", "bosque": "manu ngahere rākau",
+        "hielo": "huka anu", "piedra": "whenua maunga toka one", "viento": "hau matangi kapua",
+    },
+    "la": {
+        "fuego": "ignis ignes ignem flamma* sanguis cruent*", "agua": "mare maris pontus pelagus unda* aqua* amnis amnes flumen nave ratis litora* hiemes", "noche": "nox noctis umbra* luna* tenebr*",
+        "luz": "lux lucis sol solis dies caelum caelumque aurum", "flor": "flos flores rosa* lauro laurus carmen", "bosque": "silva* nemus arbor ornos ulm* avis cerv*", "hielo": "nix nives algidos frigus", "piedra": "mons montes saxum terra terras humum", "viento": "vent* noto flatibus vela",
+    },
+    "grc": {
+        "fuego": "πυρ πυρος φλοξ αιματος", "agua": "ποντος ποντου ποντοιο ποντω αλος υδωρ ρεεθρα θαλασσ* προχοησιν δακρυ δακρυσι", "noche": "νυξ νυκτος σποδιη αιδης", "luz": "ηλιος ηλιον αστρων χρυσειον χρυσ*",
+        "flor": "ροδ* ανθ* κισσωδει βοτρυς", "bosque": "φυτον δρακων λεων πορδαλις αηδονες ιπποι ιππους", "hielo": "χειμεριοιο χιων", "piedra": "πετρας γαιαν γαιης γης", "viento": "ανεμο* αυρ* θυελληεντι",
+    },
+    "af": {
+        "fuego": "vuur* vlam* brand* bloed* rook gloed* hitte* warm*", "agua": "see seë water* golf golwe* rivier* reën* stroom* skip* boot* vloed* spruit* strand* traan trane*",
+        "noche": "nag nagte* aand* donker* skaduwee* maan ster sterre* sterretjie* droom* drome* swart* slaap*", "luz": "lig ligte* son sonne* sonskyn* dag dae môre* goud* goue hemel* skyn* glans* blink* helder* straal* strale*",
+        "flor": "blom* roos rose* lente* tuin* heuning* geur* knop*", "bosque": "boom bome* bos bosse* blaar* blare* gras* voël* veld* tak takke* groen* hout*",
+        "hielo": "sneeu* ys koud* koue winter* ryp wit* bleek*", "piedra": "klip* rots* berg* stof* graf* aarde* grond* sand* muur* yster* vlakte*", "viento": "wind* wolk* storm* lug* donder* vlieg* vleuel* vlerk* weerlig* waai*",
+    },
+    "sw": {
+        "fuego": "moto moshi damu", "agua": "maji bahari mto mito mvua mawimbi wimbi chombo pwani", "noche": "usiku giza kiza mwezi nyota", "luz": "jua nuru mwanga mbingu* dhahabu taa mchana",
+        "flor": "maua waridi asali uwaridi", "bosque": "mti miti ndege msitu mwitu majani simba", "hielo": "baridi nyeupe", "piedra": "ardhi mlima milima jiwe mawe kaburi udongo upanga nti nchi nyumba majumba", "viento": "upepo pepo mawingu wingu ngurumo",
+    },
+    "xh": {
+        "fuego": "umlilo igazi", "agua": "amanzi ulwandle umlambo imvula", "noche": "ubusuku inyanga inkwenkwezi ubumnyama", "luz": "ilanga izulu ukukhanya", "flor": "intyatyambo*", "bosque": "umthi ihlathi intaka* amasimi",
+        "hielo": "ingqele ikhephu", "piedra": "umhlaba ilizwe* ilitye intaba* lizwe* izwe*", "viento": "umoya* moya* ilifu",
+    },
     # el chino se cuenta por caracter
     "zh": {
         "fuego": "火燒焰灰血燭煙炎烽赤熱焚", "agua": "江河海水流波浪舟船湖雨溪潮帆泉池渡浦浮", "noche": "夜月星暗影夢黑暝宵昏暮夕醉燈",

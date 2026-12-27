@@ -409,7 +409,7 @@ export class Escena {
   /** El aparato se quedo sin grafica y no la recupero. */
   alPerderse: () => void = () => {};
 
-  constructor(private host: HTMLElement, private capaEtiquetas: HTMLElement, private datos: Galaxia, private rotulos: Rotulos, opciones: { quieto?: boolean }, contexto: Contexto = {}) {
+  constructor(private host: HTMLElement, private capaEtiquetas: HTMLElement, private datos: Galaxia, private rotulos: Rotulos, private opciones: { quieto?: boolean; vistos?: () => readonly string[]; cerca?: string | null }, contexto: Contexto = {}) {
     this.quieto = !!opciones.quieto;
     document.documentElement.dataset['galaxia'] = this.version.nombre;
     try { if (!this.sinMovimiento && !sessionStorage.getItem('entrada')) { this.entraEn = 0; this.uEntra.value = 0; sessionStorage.setItem('entrada', '1'); } } catch { /* sin memoria: entra encendida */ }
@@ -429,6 +429,7 @@ export class Escena {
     this.renderer.domElement.addEventListener('webglcontextrestored', () => clearTimeout(espera));
     for (const p of datos.poemas) this.posPoema.set(p.id, new THREE.Vector3(...p.xyz));
     for (const a of datos.autores) this.posAutor.set(a.id, new THREE.Vector3(...a.xyz));
+    this.empezarCerca();
   }
 
   /** Crea la escena por pasos cortos, dejando respirar a la pagina entre uno y otro. */
@@ -568,11 +569,11 @@ export class Escena {
   }
 
   /** Espera, sin detener la pagina, a que la tarjeta termine lo que tiene en cola: preguntarle algo mientras traduce otro sombreador congela el hilo. */
-  private async graficaLibre() {
+  private async graficaLibre(vueltas = 60) {
     const gl = this.renderer.getContext() as WebGL2RenderingContext, marca = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     if (!marca) return;
     gl.flush();
-    for (let i = 0; i < 60 && !this.muerta; i++) {
+    for (let i = 0; i < vueltas && !this.muerta; i++) {
       await new Promise((r) => setTimeout(r, 16));
       if (gl.getSyncParameter(marca, gl.SYNC_STATUS) === gl.SIGNALED) break;
     }
@@ -880,12 +881,43 @@ export class Escena {
     this.capaPoemas = this.capa(puntos, siluetas, { losetas: 4, esfera: true, titilar: 0.55 });
     yield;
     // 7. autores: la estrella de cada sector
+    // cuales brillan mas se sortea en cada visita: no dice nada de su fama ni de cuantos poemas tienen
+    const suerte = sorteo((Date.now() % 99991) + 7), n = this.datos.autores.length;
     this.capaAutores = this.capa(this.datos.autores.map((a) => {
-      const [r, g, b] = colorEstrella(bvDeAutor(a.muerte));
-      // brilla segun cuantos poemas tiene; solo las mayores llevan destello. La fase los deja a todos con el mismo angulo
-      const n = Math.min(1, a.n / 30), claro = 0.72 + 0.28 * n;
-      return { xyz: a.xyz, c: [(r / 255) * claro, (g / 255) * claro, (b / 255) * claro] as [number, number, number], tam: (this.movil ? 60 : 53) + 76 * n ** 0.75, fase: (Math.floor(azar() * 17) + 0.5) / 1.7, loseta: a.n >= 20 ? 1 : 0 };
+      const [r, g, b] = colorEstrella(bvDeAutor(a.muerte)), s = suerte(), claro = 0.72 + 0.28 * s;
+      // la fase los deja a todos con el mismo angulo
+      return { xyz: a.xyz, c: [(r / 255) * claro, (g / 255) * claro, (b / 255) * claro] as [number, number, number], tam: (this.movil ? 60 : 53) + 76 * s ** 3, fase: (Math.floor(azar() * 17) + 0.5) / 1.7, loseta: s > 1 - 40 / n ? 1 : 0 };
     }), yield* texturaDestello(), { losetas: 4, max: 150, titilar: 0.5 });
+    this.encender(this.opciones.vistos?.() ?? []);
+  }
+
+  /** Los autores que ya se conocieron quedan encendidos: luz calida, con destello, del mismo tamano todos. */
+  encender(ids: readonly string[]) {
+    const g = this.capaAutores.puntos.geometry, de = (n: string) => g.getAttribute(n) as THREE.BufferAttribute;
+    for (const id of ids) {
+      const i = this.datos.autores.findIndex((a) => a.id === id);
+      if (i < 0) continue;
+      this.sinEncender.has(i) || this.sinEncender.set(i, [de('aColor').getX(i), de('aColor').getY(i), de('aColor').getZ(i), de('aSize').getX(i), de('aLoseta').getX(i)]);
+      de('aColor').setXYZ(i, 1, 0.8, 0.45); de('aSize').setX(i, this.movil ? 104 : 96); de('aLoseta').setX(i, 1);
+    }
+    for (const n of ['aColor', 'aSize', 'aLoseta']) de(n).needsUpdate = true;
+    this.pedirCuadro();
+  }
+  /** Como estaba cada estrella antes de encenderse, por si se borra la lista. */
+  private sinEncender = new Map<number, number[]>();
+  apagar() {
+    const g = this.capaAutores.puntos.geometry, de = (n: string) => g.getAttribute(n) as THREE.BufferAttribute;
+    for (const [i, [r, v, a, t, l]] of this.sinEncender) { de('aColor').setXYZ(i, r, v, a); de('aSize').setX(i, t); de('aLoseta').setX(i, l); }
+    this.sinEncender.clear();
+    this.encender([]);
+  }
+
+  /** La galaxia se abre con este autor al frente, y no siempre por el mismo lado. */
+  private empezarCerca() {
+    const p = this.opciones.cerca && this.posAutor.get(this.opciones.cerca);
+    if (!p) return;
+    this.yaw = Math.atan2(p.x, p.z);
+    this.meta.centro.copy(p).multiplyScalar(0.3); this.centro.copy(this.meta.centro);
   }
 
   // ------------------------------------------------------------ etiquetas
@@ -1757,7 +1789,14 @@ export class Escena {
     const px = Math.min(devicePixelRatio || 1, 1.5) * (nitido ? 1 : ESCALA_PX[QUIETO]);
     if (px !== this.px) { this.px = px; this.renderer.setPixelRatio(px); for (const c of this.capas) this.escalar(c); }
     clearTimeout(this.reposo);
-    if (!nitido) this.reposo = window.setTimeout(() => { if (!this.muerta && !this.raf && !this.pendiente && !this.enMovimiento) this.dibujar(performance.now(), 16, true); }, 450);
+    if (nitido) return;
+    // cambiar el tamano del lienzo espera a que la tarjeta acabe su cola: tras un viaje eran 1.3 s con la pagina detenida. Se espera aparte
+    const quieta = () => !this.muerta && !this.raf && !this.pendiente && !this.enMovimiento, turno = window.setTimeout(async () => {
+      if (!quieta()) return;
+      await this.graficaLibre(400);
+      if (turno === this.reposo && quieta()) this.dibujar(performance.now(), 16, true);
+    }, 450);
+    this.reposo = turno;
   }
 
   private medir() {
@@ -1958,27 +1997,27 @@ export class Escena {
   }
 
   /** Entran las estrellas de verdad (un poeta cada una) y se retiran las de relleno. */
-  private explorar: { capa: Capa; pos: Float32Array; en: number } | null = null;
+  private explorar: { capa: Capa; pos: Float32Array; en: number; total: number } | null = null;
   private relleno!: Capa;
   private tinta = new THREE.Color();
   /** El color de cada estrella por explorar en otra version; lo calcula su obrero. */
   tenirExplorar(col: Float32Array) {
     const a = this.explorar?.capa.puntos.geometry.getAttribute('aColor') as THREE.BufferAttribute | undefined, x = this.encendida;
     if (!a || a.array.length !== col.length) return;
-    if (x) { x.c = [col[x.i * 3], col[x.i * 3 + 1], col[x.i * 3 + 2]]; col.set([1, 0.86, 0.6], x.i * 3); }
+    if (x) { x.c = [col[x.i * 3], col[x.i * 3 + 1], col[x.i * 3 + 2]]; if (x.i < this.explorar!.total) col.set([1, 0.86, 0.6], x.i * 3); }
     a.set(col); a.needsUpdate = true;
     this.pedirCuadro();
   }
   ponerExplorar(e: { total: number; pos: Float32Array; col: Float32Array; tam: Float32Array; fase: Float32Array }) {
     if (this.muerta) return;
-    const g = new THREE.BufferGeometry(), k = this.movil ? 1.7 : 1;
-    if (this.movil) for (let i = 0; i < e.total; i++) e.tam[i] *= k;
+    const g = new THREE.BufferGeometry(), k = this.movil ? 1.7 : 1, n = e.tam.length; // `total` no cuenta las que no se pueden leer, que van al final
+    if (this.movil) for (let i = 0; i < n; i++) e.tam[i] *= k;
     g.setAttribute('position', new THREE.BufferAttribute(e.pos, 3));
     g.setAttribute('aColor', new THREE.BufferAttribute(e.col, 3));
     g.setAttribute('aSize', new THREE.BufferAttribute(e.tam, 1));
     g.setAttribute('aPhase', new THREE.BufferAttribute(e.fase, 1));
-    g.setAttribute('aLoseta', new THREE.BufferAttribute(new Float32Array(e.total), 1));
-    g.setAttribute('aVis', new THREE.BufferAttribute(new Float32Array(e.total).fill(1), 1));
+    g.setAttribute('aLoseta', new THREE.BufferAttribute(new Float32Array(n), 1));
+    g.setAttribute('aVis', new THREE.BufferAttribute(new Float32Array(n).fill(1), 1));
     const de = this.relleno, m = (de.puntos.material as THREE.ShaderMaterial).clone();
     m.uniforms['uTex'].value = de.u['uTex'].value;
     m.uniforms['uEntra'] = this.uEntra;
@@ -1993,7 +2032,7 @@ export class Escena {
     this.scene.children.splice(this.scene.children.indexOf(de.puntos) + 1, 0, this.scene.children.pop()!);
     this.capas.push(capa);
     this.escalar(capa);
-    this.explorar = { capa, pos: e.pos, en: this.ahora() };
+    this.explorar = { capa, pos: e.pos, en: this.ahora(), total: e.total };
     this.host.dataset['explorar'] = String(e.total);
     this.pedirCuadro();
   }
@@ -2017,7 +2056,7 @@ export class Escena {
     const tam = g.getAttribute('aSize') as THREE.BufferAttribute, col = g.getAttribute('aColor') as THREE.BufferAttribute, x = this.encendida;
     if (x) { tam.setX(x.i, x.tam); col.setXYZ(x.i, x.c[0], x.c[1], x.c[2]); }
     this.encendida = i === null ? null : { i, tam: tam.getX(i), c: [col.getX(i), col.getY(i), col.getZ(i)] };
-    if (i !== null) { tam.setX(i, this.movil ? 44 : 30); col.setXYZ(i, 1, 0.86, 0.6); }
+    if (i !== null) { tam.setX(i, this.movil ? 44 : 30); if (i < this.explorar!.total) col.setXYZ(i, 1, 0.86, 0.6); }
     tam.needsUpdate = col.needsUpdate = true;
     this.pedirCuadro();
   }

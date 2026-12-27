@@ -19,7 +19,11 @@ const paginaDe = (b, listo = '.etiqueta, .lector-ciudad') => async function pagi
   p.on('request', (r) => { if (!r.url().startsWith(URL) && !/^(data|blob):/.test(r.url())) externas.add(r.url()); });
   p.on('response', (r) => r.status() >= 400 && errores.push(r.status() + ' ' + r.url()));
   p.on('pageerror', (e) => errores.push(e.message));
-  p.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
+  p.on('console', async (m) => {
+    if (m.type() !== 'error') return;
+    const pila = await Promise.all(m.args().map((x) => x.evaluate((e) => e?.stack?.split('\n').slice(1, 5).map((l) => l.trim().replace(/https?:.*\//, '')).join(' < ') ?? '').catch(() => '')));
+    errores.push([m.text(), ...pila, p.url().split('#')[1] ?? ''].filter(Boolean).join(' @ '));
+  });
   await p.goto(URL + hash, { waitUntil: 'networkidle0' });
   await p.waitForSelector(listo, { timeout: 15000 });
   await espera(1500);
@@ -58,6 +62,20 @@ BLOQUES.explorar = async ({ pagina }) => {
     if (movil) { await p.close(); continue; }
     await p.keyboard.press('Escape'); await cuando(p, () => !document.querySelector('app-estrella')); anota('Escape la cierra', !(await hash(p)).includes('estrella='), await hash(p)); await p.close();
     const p2 = await pagina(h); await cuando(p2, () => document.querySelector('app-estrella')); anota('El enlace a una estrella la abre', /Wallada/i.test(await p2.$eval('app-estrella', (x) => x.textContent).catch(() => '')), h); await p2.close();
+  }
+  // su estrella se dibuja y es roja: se cuentan los puntos rojos de alrededor (los letreros son claros)
+  { const p = await pagina('#lengua=es&estrella=34189'); await espera(5000);
+    const foto = await p.screenshot({ encoding: 'base64', clip: { x: 520, y: 250, width: 520, height: 400 } });
+    const rojos = await p.evaluate(async (f) => { const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + f)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); const d = c.getImageData(0, 0, i.width, i.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) n += +(d[k] > 150 && d[k] - d[k + 2] > 50); return n; }, foto);
+    anota('La estrella de Neruda se ve roja', rojos >= 12, `${rojos} puntos`); await p.close(); }
+  // Neruda: se ve distinta, dice desde cuando sera libre, no trae versos ni cuenta como autor
+  for (const [q, dice, libre] of [['es', /Todavía no se puede leer aquí/, /2044.*2074/], ['en', /Cannot be read here yet/, /2044.*2074/]]) {
+    const p = await pagina('#lengua=' + q + '&estrella=34189', { ancho: 390, alto: 844 });
+    await cuando(p, () => document.querySelector('app-estrella .vida'));
+    const t = await p.$eval('app-estrella', (x) => ({ t: x.innerText, l: [...x.querySelectorAll('a')].map((y) => y.href), cabe: x.getBoundingClientRect().bottom <= innerHeight + 1 && x.getBoundingClientRect().top >= 0 })).catch(() => ({ t: '', l: [] }));
+    anota('Neruda sin versos y con su fundación' + (q === 'en' ? ' en inglés' : ''), dice.test(t.t) && libre.test(t.t.replace(/\s+/g, ' ')) && t.l.includes('https://fundacionneruda.org/') && t.cabe, `${t.t.slice(0, 60)} | cabe ${t.cabe}`);
+    await aa(p, 'la estrella de Neruda' + (q === 'en' ? ' en inglés' : ''));
+    await p.close();
   }
 };
 
@@ -328,6 +346,34 @@ BLOQUES.zoom200 = async ({ pagina }) => {
   const p = await pagina('#poema=it-dante-alighier-inferno', { ancho: 720, alto: 450 }); await espera(1500);
   const d = await p.evaluate(() => [document.documentElement.scrollWidth <= innerWidth, !!document.querySelector('.panel')?.getBoundingClientRect().height]);
   anota('Zoom 200 % sin desborde y con lectura a la vista', d[0] && d[1], d.join(' ')); await aa(p, 'zoom 200 %'); await p.close();
+};
+
+// conocer autores: sin repetir, encendidos, contados solo en el aparato, y siempre con quien seguir
+BLOQUES.conocer = async ({ pagina }) => {
+  for (const movil of [false, true]) {
+    const en = movil ? ' (celular)' : '', p = await pagina('', movil ? { ancho: 390, alto: 844, movil } : {}), de = () => p.evaluate(() => JSON.parse(localStorage.getItem('caliope-conocidos') ?? '[]'));
+    await p.evaluate(() => localStorage.removeItem('caliope-conocidos')); await p.reload({ waitUntil: 'networkidle0' }); await cuando(p, () => document.querySelectorAll('.etiqueta').length > 3);
+    const g = await p.evaluate(() => fetch('datos/galaxia.json').then((r) => r.json())), por = new Map(g.autores.map((a) => [a.id, a]));
+    const uno = await p.$eval('.cerca button', (x) => x.textContent.trim()).catch(() => ''); await p.reload({ waitUntil: 'networkidle0' }); await cuando(p, () => document.querySelector('.cerca'));
+    const dos = await p.$eval('.cerca button', (x) => x.textContent.trim()).catch(() => ''); anota('Cada visita empieza junto a alguien distinto' + en, uno && dos && uno !== dos, `${uno} / ${dos}`);
+    const viaje = [];
+    for (let k = 0; k < 6; k++) {
+      await p.evaluate(() => [...document.querySelectorAll('.arriba .viajar, .panel-barra .nuevo')].find((x) => x.getClientRects().length)?.click());
+      await cuando(p, (h) => location.hash !== h && /autor=/.test(location.hash), viaje.length ? '#autor=' + viaje.at(-1) : ''); viaje.push((await hash(p)).split('autor=')[1]); await espera(700);
+    }
+    const a = viaje.map((id) => por.get(id)); anota('Llévame con alguien nuevo: seis sin repetir, ni dos seguidos de la misma lengua o región' + en, a.every(Boolean) && new Set(viaje).size === 6 && a.every((x, k) => !k || (x.idioma !== a[k - 1].idioma && x.g !== a[k - 1].g)), viaje.join(', '));
+    await espera(1700); anota('Los conocidos se guardan solo en el aparato' + en, (await de()).length === 6, (await de()).length);
+    const con = g.poemas.find((x) => x.m && x.n < 20 && !viaje.includes(x.a)); await p.evaluate((h) => (location.hash = h), 'poema=' + con.id); await cuando(p, () => document.querySelector('.panel .seguir'));
+    const s = await p.evaluate(() => document.querySelector('.panel .seguir')?.innerText ?? ''); anota('Al terminar un poema hay con quien seguir, y por qué' + en, /También nombró .+, en .+, hace unos [\d,]+ años\.|salió al azar/.test(s), s.replace(/\n+/g, ' | '));
+    await aa(p, 'poema con sugerencia' + en); await p.evaluate(() => document.querySelector('.panel .seguir button').click()); await cuando(p, (h) => !location.hash.includes(h), con.id); await espera(1200);
+    const h = (await hash(p)).split('poema=')[1], q = g.poemas.find((x) => x.id === h);
+    anota('La sugerencia abre el poema de alguien no visto' + en, q && ![...viaje, con.a].includes(q.a), h);
+    await p.evaluate(() => (location.hash = '')); await espera(1500); await boton(p, 'Autores'); await cuando(p, () => document.querySelector('app-autores .conocidos'));
+    const t = await p.$eval('app-autores .conocidos', (x) => x.textContent).catch(() => ''); anota('La lista de autores dice a cuántos se ha conocido' + en, /Has conocido a 8 de \d+/.test(t), t);
+    await boton(p, 'Lugar'); await espera(200); const r = await p.$$eval('.regiones button', (l) => l.map((x) => x.textContent.trim())); await p.evaluate(() => [...document.querySelectorAll('.regiones button')].find((x) => /África/.test(x.textContent))?.click()); await espera(300);
+    const n = await p.$$eval('app-autores details li', (l) => l.length); anota('Se elige una región y dice cuántos hay' + en, r.length === 6 && n === g.autores.filter((x) => x.g === 'af').length, r.join(', ')); await aa(p, 'autores por región' + en);
+    await boton(p, 'Borrarla'); await espera(400); anota('La lista de conocidos se puede borrar' + en, !(await de()).length && !(await p.$('app-autores .conocidos')), ''); await p.close();
+  }
 };
 
 const LARGOS = ['zoom', 'nombres-es', 'nombres-en', 'lengua', 'camino', 'buscar', 'ciudad'], pedidos = process.argv.slice(2), cola = [...LARGOS, ...Object.keys(BLOQUES).filter((k) => !LARGOS.includes(k))].filter((k) => !pedidos.length || pedidos.includes(k)), T0 = Date.now();

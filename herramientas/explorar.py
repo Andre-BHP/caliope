@@ -10,6 +10,15 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 WD = RAIZ / ".cache/wd"
 
+# Poetas que no se pueden leer aqui por derechos: una estrella distinta, al final de la lista. Ni un verso suyo, tampoco en la biografia.
+APARTE = {34189: {
+    "nombre": "Pablo Neruda", "vida": (1904, 1973), "lugar": ("Parral, Chile", "Parral, Chile"), "lengua": "español",
+    "es": "Nació en Parral en 1904 y creció en Temuco. Su nombre de nacimiento era Ricardo Eliécer Neftalí Reyes Basoalto. En 1924 publicó el libro de amor que lo hizo famoso. Fue cónsul en Asia, en España y en México, y senador en Chile. En 1939 organizó el viaje del Winnipeg, el barco que llevó a Chile a unos 2,000 refugiados españoles. Recibió el Premio Nobel de Literatura en 1971. Murió en Santiago el 23 de septiembre de 1973, doce días después del golpe militar.",
+    "en": "He was born in Parral in 1904 and grew up in Temuco. His birth name was Ricardo Eliécer Neftalí Reyes Basoalto. In 1924 he published the book of love poems that made him famous. He was a consul in Asia, Spain and Mexico, and a senator in Chile. In 1939 he organised the voyage of the Winnipeg, the ship that took some 2,000 Spanish refugees to Chile. He received the Nobel Prize in Literature in 1971. He died in Santiago on 23 September 1973, twelve days after the military coup.",
+    "libre": ["Sus poemas tienen derechos: serán libres en Chile en 2044 (vida del autor más 70 años) y en México en 2074 (más 100).", "His poems are under copyright: they will be free in Chile in 2044 (life of the author plus 70 years) and in Mexico in 2074 (plus 100)."],
+    "enlaces": [["Fundación Pablo Neruda", "https://fundacionneruda.org/"], ["Wikipedia (es)", "https://es.wikipedia.org/w/index.php?oldid=176880094"]],
+}}
+
 
 def filas(nombre):
     for f in sorted(WD.glob(f"{nombre}_*.json")):
@@ -201,6 +210,12 @@ def main():
     from urllib.parse import unquote
     for w in datos["wikisource"]:
         w[2] = unquote(w[2])
+    datos["aparte"] = {}
+    for q, x in APARTE.items():
+        datos["lugares"].append(list(x["lugar"]))
+        for k, v in zip("qnoabpl", (q, x["nombre"], 0, *x["vida"], len(datos["lugares"]), next(i for i, y in enumerate(datos["lenguas"]) if y[0] == x["lengua"]))):
+            datos[k].append(v)
+        datos["aparte"][q] = {k: x[k] for k in ("es", "en", "libre", "enlaces")}
     t = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     (RAIZ / "public/datos/explorar.json").write_text(t, encoding="utf8", newline="")
     print(len(gente), "bajados;", len(salen), "salen;", dict(fuera))

@@ -21,6 +21,10 @@ export function culturaDe(p: Poema, a: Autor): Cultura {
   if (p.l === 'fa' || p.l === 'az') return 'persa';
   if (p.l === 'tr') return 'otomana';
   if (p.l === 'hy' || p.l === 'ka') return 'caucaso';
+  // Casa de tablas y torre en Hawai y en el sur de Africa; en la costa suajili, casas de piedra y azotea como las de Arabia
+  if (p.l === 'haw' || p.l === 'mi' || p.l === 'af' || p.l === 'xh' || /Sudáfrica/.test(pais)) return 'us';
+  if (p.l === 'sw') return 'arabe';
+  if (p.l === 'grc' || p.l === 'la') return 'it';
   return p.l;
 }
 export const epocaDe = (a: Autor): Epoca => (/Song/.test(a.pais ?? '') ? 'media' : a.muerte < 1700 ? 'antigua' : a.muerte < 1905 ? 'media' : 'moderna');

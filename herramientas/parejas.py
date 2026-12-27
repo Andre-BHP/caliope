@@ -18,7 +18,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SEMILLA = 20261212
 NOMBRE = {"es": "español", "en": "inglés", "fr": "francés", "pt": "portugués", "it": "italiano",
-          "de": "alemán", "ru": "ruso", "zh": "chino clásico", "ar": "árabe", "fa": "persa", "tr": "turco", "az": "azerí", "hy": "armenio", "ka": "georgiano"}
+          "de": "alemán", "ru": "ruso", "zh": "chino clásico", "ar": "árabe", "fa": "persa", "tr": "turco", "az": "azerí", "hy": "armenio", "ka": "georgiano",
+          "haw": "hawaiano", "af": "afrikáans", "sw": "suajili", "xh": "xhosa", "mi": "maorí", "grc": "griego antiguo", "la": "latín"}
 POR_COMBINACION = 3  # como mucho 3 parejas por combinacion de idiomas, para que salgan los ocho
 
 

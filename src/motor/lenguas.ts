@@ -16,4 +16,11 @@ export const LENGUAS = lenguas({
   az: { es: 'Azerí', en: 'Azerbaijani', color: '#d58cf0' },
   hy: { es: 'Armenio', en: 'Armenian', color: '#f0a05a' },
   ka: { es: 'Georgiano', en: 'Georgian', color: '#c4dc8c' },
+  haw: { es: 'Hawaiano', en: 'Hawaiian', color: '#7fe0b0' },
+  af: { es: 'Afrikáans', en: 'Afrikaans', color: '#e8b36a' },
+  sw: { es: 'Suajili', en: 'Swahili', color: '#6fb8ff' },
+  mi: { es: 'Maorí', en: 'Māori', color: '#9ad06a' },
+  grc: { es: 'Griego antiguo', en: 'Ancient Greek', color: '#8fb8f0' },
+  la: { es: 'Latín', en: 'Latin', color: '#e08f8f' },
+  xh: { es: 'Xhosa', en: 'Xhosa', color: '#f07fb8' },
 });

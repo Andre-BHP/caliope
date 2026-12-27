@@ -14,7 +14,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
 LENGUA = {"es": "español", "en": "inglés", "fr": "francés", "pt": "portugués", "it": "italiano", "de": "alemán", "ru": "ruso", "zh": "chino clásico",
-          "ar": "árabe", "fa": "persa", "tr": "turco", "az": "azerí", "hy": "armenio", "ka": "georgiano"}
+          "ar": "árabe", "fa": "persa", "tr": "turco", "az": "azerí", "hy": "armenio", "ka": "georgiano",
+          "haw": "hawaiano", "af": "afrikáans", "sw": "suajili", "xh": "xhosa", "mi": "maorí", "grc": "griego antiguo", "la": "latín"}
 TITULO = "## Olas del catálogo mundial"
 
 

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T20:39:59.959Z",
+ "fecha": "2026-12-27T01:27:52.032Z",
  "resultados": [
   {
    "prueba": "Zoom continuo con la rueda, ida y vuelta",
@@ -9,7 +9,7 @@
   {
    "prueba": "Ningun nombre ni titulo solo en chino o ruso (es)",
    "ok": true,
-   "dato": "636 textos"
+   "dato": "745 textos"
   },
   {
    "prueba": "Biografia antes de la lista, con sus fuentes",
@@ -77,14 +77,14 @@
    "dato": "AutorLi Bai · 李白701–762 · 19 poemas"
   },
   {
-   "prueba": "Ningun nombre ni titulo solo en chino o ruso (en)",
-   "ok": true,
-   "dato": "640 textos"
-  },
-  {
    "prueba": "Original: titulo como se escribio, autor legible",
    "ok": true,
    "dato": ""
+  },
+  {
+   "prueba": "Ningun nombre ni titulo solo en chino o ruso (en)",
+   "ok": true,
+   "dato": "726 textos"
   },
   {
    "prueba": "AA (axe) en galaxia",
@@ -95,6 +95,11 @@
    "prueba": "Busca por titulo",
    "ok": true,
    "dato": "ItalianoPurgatorioDante Alighieri"
+  },
+  {
+   "prueba": "El planeta llega a dibujarse",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "Enter abre el resultado",
@@ -112,6 +117,11 @@
    "dato": "AutorWilliam Blake1757–1827 · 12 poemas"
   },
   {
+   "prueba": "AA (axe) en planeta",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
    "prueba": "Busca una frase en los versos",
    "ok": true,
    "dato": "PortuguésNel mezzo del cammin...Nel Mezzo Del Camin...Olavo Bilac"
@@ -122,29 +132,19 @@
    "dato": "En el textoRimasRima LIII, verso 1 · Gustavo Adolfo Bécquer"
   },
   {
-   "prueba": "El planeta llega a dibujarse",
+   "prueba": "Camino de luz entre dos idiomas",
    "ok": true,
-   "dato": ""
+   "dato": "Infierno (es) > Al otro (es) > Estaba yo en un lugar alto (es) > La cruz (es) > La Pasión (es) > El paraíso perdido (es)"
   },
   {
-   "prueba": "AA (axe) en planeta",
+   "prueba": "Compartir copia un enlace con #",
    "ok": true,
-   "dato": "sin faltas"
+   "dato": "http://127.0.0.1:4316/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
   },
   {
    "prueba": "Buscar un verso abre su poema en ese verso",
    "ok": true,
    "dato": "{\"parte\":\"Rima LIII\",\"verso\":\"1Volverán las oscuras golondrinas\",\"vista\":true} #poema=es-gustavo-adolfo-rimas&linea=877"
-  },
-  {
-   "prueba": "Camino de luz entre dos idiomas",
-   "ok": true,
-   "dato": "Infierno (es) > «A pasos lentos y tardíos, solo, me paseo» (es) > En el desierto (es) > El día (es) > El paraíso perdido (es)"
-  },
-  {
-   "prueba": "Compartir copia un enlace con #",
-   "ok": true,
-   "dato": "http://127.0.0.1:4315/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
   },
   {
    "prueba": "AA (axe) en camino de luz",
@@ -154,7 +154,7 @@
   {
    "prueba": "El enlace vuelve a abrir el mismo camino",
    "ok": true,
-   "dato": "5 poemas"
+   "dato": "6 poemas"
   },
   {
    "prueba": "El enlace al verso vuelve a abrirlo",
@@ -194,7 +194,7 @@
   {
    "prueba": "Llegan las estrellas por explorar",
    "ok": true,
-   "dato": "28884"
+   "dato": "28854"
   },
   {
    "prueba": "Escape sale de la ciudad",
@@ -232,34 +232,19 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "lang en la lectura",
-   "ok": true,
-   "dato": "es,ru"
-  },
-  {
    "prueba": "El enlace a una estrella la abre",
    "ok": true,
    "dato": "#estrella=3046947"
   },
   {
-   "prueba": "Abre la galaxia Pintada y solo baja esa",
+   "prueba": "lang en la lectura",
    "ok": true,
-   "dato": "pintada"
-  },
-  {
-   "prueba": "Las tres galaxias se ven con nombre y lamina",
-   "ok": true,
-   "dato": "true,true,true"
-  },
-  {
-   "prueba": "AA (axe) en el selector de galaxia",
-   "ok": true,
-   "dato": "sin faltas"
+   "dato": "es,ru"
   },
   {
    "prueba": "Llegan las estrellas por explorar en celular",
    "ok": true,
-   "dato": "28884"
+   "dato": "28854"
   },
   {
    "prueba": "La búsqueda las encuentra y las distingue en celular",
@@ -267,9 +252,9 @@
    "dato": "0"
   },
   {
-   "prueba": "Cambiar de galaxia no recarga la página",
+   "prueba": "Abre la galaxia Pintada y solo baja esa",
    "ok": true,
-   "dato": "{\"g\":\"joya\",\"sigo\":1,\"m\":\"Joya\"} joya"
+   "dato": "pintada"
   },
   {
    "prueba": "Su tarjeta dice quién es y que faltan sus poemas en celular",
@@ -282,14 +267,34 @@
    "dato": "#estrella=3046947"
   },
   {
+   "prueba": "Las tres galaxias se ven con nombre y lamina",
+   "ok": true,
+   "dato": "true,true,true"
+  },
+  {
    "prueba": "AA (axe) en una estrella por explorar en celular",
    "ok": true,
    "dato": "sin faltas"
   },
   {
+   "prueba": "AA (axe) en el selector de galaxia",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "Cambiar de galaxia no recarga la página",
+   "ok": true,
+   "dato": "{\"g\":\"joya\",\"sigo\":1,\"m\":\"Joya\"} joya"
+  },
+  {
    "prueba": "Se recuerda la galaxia escogida",
    "ok": true,
    "dato": ""
+  },
+  {
+   "prueba": "La estrella de Neruda se ve roja",
+   "ok": true,
+   "dato": "32 puntos"
   },
   {
    "prueba": "Abre la galaxia Pintada y solo baja esa en celular",
@@ -307,14 +312,19 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
-   "ok": true,
-   "dato": "pueblo|mx|moderna"
-  },
-  {
    "prueba": "Cambiar de galaxia no recarga la página en celular",
    "ok": true,
    "dato": "{\"g\":\"joya\",\"sigo\":1,\"m\":\"Joya\"} joya"
+  },
+  {
+   "prueba": "Neruda sin versos y con su fundación",
+   "ok": true,
+   "dato": "Todavía no se puede leer aquí\n\nPablo Neruda\n\n1904 – 1973\nPar | cabe true"
+  },
+  {
+   "prueba": "AA (axe) en la estrella de Neruda",
+   "ok": true,
+   "dato": "sin faltas"
   },
   {
    "prueba": "Se recuerda la galaxia escogida en celular",
@@ -322,19 +332,34 @@
    "dato": ""
   },
   {
+   "prueba": "Neruda sin versos y con su fundación en inglés",
+   "ok": true,
+   "dato": "Cannot be read here yet\n\nPablo Neruda\n\n1904 – 1973\nParral, C | cabe true"
+  },
+  {
+   "prueba": "AA (axe) en la estrella de Neruda en inglés",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
    "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
    "ok": true,
    "dato": "pueblo|mx|moderna"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: ru-aleksandr-push-evgenii-onegin",
+   "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
    "ok": true,
-   "dato": "metrópoli|ru|media"
+   "dato": "pueblo|mx|moderna"
   },
   {
    "prueba": "AA (axe) en creditos",
    "ok": true,
    "dato": "sin faltas"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: ru-aleksandr-push-evgenii-onegin",
+   "ok": true,
+   "dato": "metrópoli|ru|media"
   },
   {
    "prueba": "Poblacion segun versos, cultura y epoca: es-jose-hernandez-el-gaucho-martin-fierr",
@@ -349,7 +374,7 @@
   {
    "prueba": "Autores por lengua, lugar, epoca y poco conocidos",
    "ok": true,
-   "dato": "137 poco conocidos; 382,14,382,48,382,8"
+   "dato": "185 poco conocidos; 454,21,454,56,454,9"
   },
   {
    "prueba": "Poblacion segun versos, cultura y epoca: en-john-milton-paradise-lost",
@@ -374,7 +399,7 @@
   {
    "prueba": "Autores por lengua, lugar, epoca y poco conocidos (celular)",
    "ok": true,
-   "dato": "137 poco conocidos; 382,14,382,48,382,8"
+   "dato": "185 poco conocidos; 454,21,454,56,454,9"
   },
   {
    "prueba": "De la lista se viaja al autor (celular)",
@@ -389,7 +414,7 @@
   {
    "prueba": "Teclado: + acerca y Enter abre",
    "ok": true,
-   "dato": "#poema=es-juana-ines-de--envia-una-rosa-a-la-vi"
+   "dato": "#poema=fr-marceline-desb-l-aumone"
   },
   {
    "prueba": "Tab recorre los controles con foco visible",
@@ -402,12 +427,17 @@
    "dato": "rtl"
   },
   {
+   "prueba": "Se lee en su lado y con su letra: hy-vahan-terian-manantial",
+   "ok": true,
+   "dato": "ltr"
+  },
+  {
    "prueba": "Movimiento reducido: la galaxia no se mueve sola",
    "ok": true,
    "dato": "capturas identicas"
   },
   {
-   "prueba": "Se lee en su lado y con su letra: hy-vahan-terian-manantial",
+   "prueba": "Se lee en su lado y con su letra: ka-ilia-chavchava-primavera",
    "ok": true,
    "dato": "ltr"
   },
@@ -425,11 +455,6 @@
    "prueba": "Botones de 24 px o mas",
    "ok": true,
    "dato": ""
-  },
-  {
-   "prueba": "Se lee en su lado y con su letra: ka-ilia-chavchava-primavera",
-   "ok": true,
-   "dato": "ltr"
   },
   {
    "prueba": "Se adapta a 320x568, galaxia",
@@ -679,7 +704,7 @@
   {
    "prueba": "Sin gráfica se ve la lista de autores",
    "ok": true,
-   "dato": "{\"n\":137,\"t\":\"382 autores\",\"vacio\":false}"
+   "dato": "{\"n\":185,\"t\":\"454 autores\",\"vacio\":false}"
   },
   {
    "prueba": "AA (axe) en la página sin gráfica",
@@ -689,7 +714,7 @@
   {
    "prueba": "Sin gráfica abre un autor con sus poemas",
    "ok": true,
-   "dato": "#autor=baltasar-del-alcazar"
+   "dato": "#autor=ada-cambridge"
   },
   {
    "prueba": "Letra al 200 % en 390x844, autor",
@@ -704,17 +729,12 @@
   {
    "prueba": "Sin gráfica se lee un poema",
    "ok": true,
-   "dato": "1153 letras, #poema=es-baltasar-del-a-preso-de-amores"
-  },
-  {
-   "prueba": "Letra al 200 % en 844x390, galaxia",
-   "ok": true,
-   "dato": "crece 2.0"
+   "dato": "1142 letras, #poema=en-ada-cambridge-desesperanza"
   },
   {
    "prueba": "Sin gráfica se ve la lista de autores en celular",
    "ok": true,
-   "dato": "{\"n\":137,\"t\":\"382 autores\",\"vacio\":false}"
+   "dato": "{\"n\":185,\"t\":\"454 autores\",\"vacio\":false}"
   },
   {
    "prueba": "AA (axe) en la página sin gráfica en celular",
@@ -724,7 +744,12 @@
   {
    "prueba": "Sin gráfica abre un autor con sus poemas en celular",
    "ok": true,
-   "dato": "#autor=baltasar-del-alcazar"
+   "dato": "#autor=ada-cambridge"
+  },
+  {
+   "prueba": "Letra al 200 % en 844x390, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
   },
   {
    "prueba": "Letra al 200 % en 844x390, autor",
@@ -732,24 +757,19 @@
    "dato": "crece 2.0"
   },
   {
-   "prueba": "Letra al 200 % en 844x390, ciudad",
-   "ok": true,
-   "dato": "crece 2.0"
-  },
-  {
    "prueba": "Sin gráfica se lee un poema en celular",
    "ok": true,
-   "dato": "1153 letras, #poema=es-baltasar-del-a-preso-de-amores"
+   "dato": "1142 letras, #poema=en-ada-cambridge-desesperanza"
   },
   {
-   "prueba": "Letra al 200 % en 1440x900, galaxia",
+   "prueba": "Letra al 200 % en 844x390, ciudad",
    "ok": true,
    "dato": "crece 2.0"
   },
   {
    "prueba": "Sin gráfica se ve la lista de autores acostado",
    "ok": true,
-   "dato": "{\"n\":137,\"t\":\"382 autores\",\"vacio\":false}"
+   "dato": "{\"n\":185,\"t\":\"454 autores\",\"vacio\":false}"
   },
   {
    "prueba": "AA (axe) en la página sin gráfica acostado",
@@ -759,7 +779,12 @@
   {
    "prueba": "Sin gráfica abre un autor con sus poemas acostado",
    "ok": true,
-   "dato": "#autor=baltasar-del-alcazar"
+   "dato": "#autor=ada-cambridge"
+  },
+  {
+   "prueba": "Letra al 200 % en 1440x900, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
   },
   {
    "prueba": "Letra al 200 % en 1440x900, autor",
@@ -767,19 +792,14 @@
    "dato": "crece 2.0"
   },
   {
+   "prueba": "Sin gráfica se lee un poema acostado",
+   "ok": true,
+   "dato": "1142 letras, #poema=en-ada-cambridge-desesperanza"
+  },
+  {
    "prueba": "Letra al 200 % en 1440x900, ciudad",
    "ok": true,
    "dato": "crece 2.0"
-  },
-  {
-   "prueba": "Sin gráfica se lee un poema acostado",
-   "ok": true,
-   "dato": "1153 letras, #poema=es-baltasar-del-a-preso-de-amores"
-  },
-  {
-   "prueba": "En un aparato lento la calidad baja sola, galaxia pintada",
-   "ok": true,
-   "dato": "pintada, nivel 4"
   },
   {
    "prueba": "Zoom 200 % sin desborde y con lectura a la vista",
@@ -792,14 +812,119 @@
    "dato": "sin faltas"
   },
   {
+   "prueba": "En un aparato lento la calidad baja sola, galaxia pintada",
+   "ok": true,
+   "dato": "pintada, nivel 4"
+  },
+  {
    "prueba": "En un aparato lento la calidad baja sola, galaxia real",
    "ok": true,
    "dato": "real, nivel 4"
   },
   {
+   "prueba": "Cada visita empieza junto a alguien distinto",
+   "ok": true,
+   "dato": "John Le Gay Brereton / Numa Pompilio Llona"
+  },
+  {
+   "prueba": "Llévame con alguien nuevo: seis sin repetir, ni dos seguidos de la misma lengua o región",
+   "ok": true,
+   "dato": "w-c-scully, misak-metsarents, john-clare, jose-hernandez, elizabeth-barrett-browning, paraire-tomoana"
+  },
+  {
+   "prueba": "Los conocidos se guardan solo en el aparato",
+   "ok": true,
+   "dato": "6"
+  },
+  {
+   "prueba": "Al terminar un poema hay con quien seguir, y por qué",
+   "ok": true,
+   "dato": "Sigue con alguien nuevo | Théophile Gautier | El banco de piedra | También nombró las flores, en francés, hace unos 150 años."
+  },
+  {
+   "prueba": "AA (axe) en poema con sugerencia",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
    "prueba": "En un aparato lento la calidad baja sola, galaxia joya",
    "ok": true,
    "dato": "joya, nivel 4"
+  },
+  {
+   "prueba": "La sugerencia abre el poema de alguien no visto",
+   "ok": true,
+   "dato": "fr-theophile-gaut-le-banc-de-pierre"
+  },
+  {
+   "prueba": "La lista de autores dice a cuántos se ha conocido",
+   "ok": true,
+   "dato": "Has conocido a 8 de 454. La lista vive solo en este aparato.Borrarla"
+  },
+  {
+   "prueba": "Se elige una región y dice cuántos hay",
+   "ok": true,
+   "dato": "Todo el mundo 454, África 36, Oceanía 43, Asia 138, América 71, Europa 166"
+  },
+  {
+   "prueba": "AA (axe) en autores por región",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "La lista de conocidos se puede borrar",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Cada visita empieza junto a alguien distinto (celular)",
+   "ok": true,
+   "dato": "Juan Ramón Molina / Medardo Ángel Silva"
+  },
+  {
+   "prueba": "Llévame con alguien nuevo: seis sin repetir, ni dos seguidos de la misma lengua o región (celular)",
+   "ok": true,
+   "dato": "jorge-manrique, habibi, evariste-de-parny, ali-al-husri-al-qayrawani, jose-hernandez, hranush-arshagian"
+  },
+  {
+   "prueba": "Los conocidos se guardan solo en el aparato (celular)",
+   "ok": true,
+   "dato": "6"
+  },
+  {
+   "prueba": "Al terminar un poema hay con quien seguir, y por qué (celular)",
+   "ok": true,
+   "dato": "Sigue con alguien nuevo | Karolina Pavlova | Aúlla el viento en la estepa inmensa | También nombró la nieve, en ruso, hace unos 130 años."
+  },
+  {
+   "prueba": "AA (axe) en poema con sugerencia (celular)",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "La sugerencia abre el poema de alguien no visto (celular)",
+   "ok": true,
+   "dato": "ru-karolina-pavlo-voet-vetr-v-stepi-ogro"
+  },
+  {
+   "prueba": "La lista de autores dice a cuántos se ha conocido (celular)",
+   "ok": true,
+   "dato": "Has conocido a 8 de 454. La lista vive solo en este aparato.Borrarla"
+  },
+  {
+   "prueba": "Se elige una región y dice cuántos hay (celular)",
+   "ok": true,
+   "dato": "Todo el mundo 454, África 36, Oceanía 43, Asia 138, América 71, Europa 166"
+  },
+  {
+   "prueba": "AA (axe) en autores por región (celular)",
+   "ok": true,
+   "dato": "sin faltas"
+  },
+  {
+   "prueba": "La lista de conocidos se puede borrar (celular)",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "Sin peticiones fuera del sitio",

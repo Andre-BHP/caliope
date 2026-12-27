@@ -69,7 +69,8 @@ def explorar():
     if len(set(e["q"])) != len(e["q"]):
         malas.append("explorar: alguien se repite")
     fin = lambda f: f if isinstance(f, int) else f[0] + 9 if f[1] == 8 else f[0] * 100
-    malas += [f"explorar: {n} muere en {b}" for n, b in zip(e["n"], e["b"]) if fin(b) > 1925]
+    malas += [f"explorar: {n} muere en {b}" for q, n, b in zip(e["q"], e["n"], e["b"]) if fin(b) > 1925 and str(q) not in e["aparte"]]
+    malas += [f"explorar: Q{q} es aparte y tiene poemas o le falta algo" for q, x in e["aparte"].items() if f"Q{q}" in {(a.get("wikidata") or "").rsplit("/", 1)[-1] for a in json.loads((RAIZ / "datos/poemas.json").read_text(encoding="utf8"))["autores"]} or not (x["es"] and x["en"] and len(x["libre"]) == 2 and x["enlaces"])]
     con = {a["wikidata"].rsplit("/", 1)[1] for a in json.loads((RAIZ / "datos/poemas.json").read_text(encoding="utf8"))["autores"] if a.get("wikidata")}
     malas += [f"explorar: Q{q} ya tiene poemas" for q in e["q"] if f"Q{q}" in con]
     malas += [f"explorar: {n} sin lugar valido" for n, p in zip(e["n"], e["p"]) if not 0 <= p <= len(e["lugares"])]
@@ -111,6 +112,8 @@ def main() -> int:
     fallas += [f"falso Bécquer: {p['id']}" for p in poemas if p["autor"] == "gustavo-adolfo-becquer" and clave(p["texto"].split("\n")[0]) in falsas]
     fallas += idiomas(poemas)
     fallas += explorar()
+    cuantas = json.loads((RAIZ / "datos/idiomas/wikipedias.json").read_text(encoding="utf-8"))["autores"]
+    fallas += [f"sin contar en cuántas Wikipedias está: {a}" for a in por_autor if a not in cuantas]  # sin eso no se sabe si es poco conocido
     print("\n".join(fallas) or f"{len(poemas)} poemas, {len(por_autor)} autores: sin copias, sin restos, sin pasar de 40 por autor; nombres, títulos y biografías en español e inglés; traducciones verso con verso")
     return bool(fallas)
 

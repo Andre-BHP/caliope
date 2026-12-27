@@ -1,11 +1,13 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { GALAXIAS, type NombreVersion, recordarVersion, versionPedida } from '../motor/versiones';
 import { ahorrarDatos } from '../motor/calidad';
 import { Explorar, TarjetaEstrella, vida, type FichaEstrella } from './explorar';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, OnDestroy, signal, viewChild, afterNextRender, effect, HostListener, inject, linkedSignal } from '@angular/core';
 import type { Blanco, DatoEtiqueta, Escena } from '../motor/escena';
 import { NEBULOSA } from '../motor/estilos';
+import { alLlegar, alTerminar, haceCuanto, MOTIVOS, siguiente, Sugerido } from './conocer';
 import { caminoEntre, climaDe, sorteo, TEMAS, tipoCiudad, TipoCiudad, TIPO_EN } from '../motor/mundos';
-import { Autor, Galaxia, IDIOMAS, Idioma, miles, paisDeHoy, Poema, radioPlaneta, Texto } from '../motor/tipos';
+import { REGIONES, Autor, Galaxia, IDIOMAS, Idioma, miles, paisDeHoy, Poema, radioPlaneta, Texto } from '../motor/tipos';
 import { otroCuadro, porEtapas, porTandas } from './porTandas';
 import { vestir } from './vestir';
 import { Buscador, Resultado } from './buscador';
@@ -51,7 +53,7 @@ const acostado = () => { const m = matchMedia('(orientation: landscape) and (max
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Lectura, Biografia, Buscador, Autores, Creditos, TarjetaEstrella],
+  imports: [NgTemplateOutlet, Lectura, Biografia, Buscador, Autores, Creditos, TarjetaEstrella],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: { '[class.con-panel]': '!!abierto() && !enCiudad()', '[class.en-ciudad]': '!!enCiudad()', '[class.buscando]': 'buscando()', '[class.sin-grafica]': 'sinGrafica()', '[class.dos-textos]': 'dosTextos()' },
@@ -141,12 +143,18 @@ export class App implements OnDestroy {
   protected readonly conteo = computed(() => {
     const d = this.datos();
     if (!d) return '';
+    if (this.conocidos().length) return this.cuantos();
     const paises = new Set(d.autores.flatMap((a) => (a.pais ? [paisDeHoy(a.pais)] : []))).size;
     const mas = this.explorar.total();
     if (mas && ancho() > 1150 && !this.abierto()) return this.L.tr(`${d.autores.length} autores con poemas · ${miles(mas)} por explorar`, `${d.autores.length} authors with poems · ${miles(mas)} to explore`);
     const corto = ancho() < 960 || !!this.abierto(); // junto a los botones solo cabe un renglon
     return this.L.tr(`${d.autores.length} autores · ${this.idiomas().length} idiomas`, `${d.autores.length} authors · ${this.idiomas().length} languages`) + (corto ? '' : this.L.tr(` · ${paises} países`, ` · ${paises} countries`));
   });
+  /** Autores que se han abierto en este aparato, del primero al mas reciente. Solo vive aqui: no se manda a ningun lado. */
+  protected readonly conocidos = signal<string[]>([]);
+  protected readonly cuantos = computed(() => this.L.tr(`Has conocido a ${this.conocidos().length} de ${this.datos()?.autores.length ?? 0}`, `You have met ${this.conocidos().length} of ${this.datos()?.autores.length ?? 0}`));
+  /** Junto a quien se abre la galaxia esta vez. */
+  protected readonly cerca = signal<Autor | null>(null);
   protected readonly caminoPoemas = computed(() => this.camino().map((id) => this.poemas.get(id)!).filter(Boolean));
   protected readonly vecinos = computed(() => {
     const a = this.abierto();
@@ -172,6 +180,8 @@ export class App implements OnDestroy {
     for (const p of datos.poemas) p.t = p.t.replace(/^([IVXLCDM]+) - /, '$1. ');
     this.autores = new Map(datos.autores.map((a) => [a.id, a]));
     this.poemas = new Map(datos.poemas.map((p) => [p.id, p]));
+    this.conocidos.set(leerConocidos().filter((id) => this.autores.has(id)));
+    if (!/(autor|poema|camino)=/.test(location.hash)) this.cerca.set(alLlegar(datos.autores, this.conocidos(), this.suerte));
     this.datos.set(datos);
     otroCuadro().then(() => this.conIdiomas.set(true));
     await grafica;
@@ -179,7 +189,6 @@ export class App implements OnDestroy {
     try { await this.montarEscena(); } catch (e) { console.info('Sin gráfica:', e); this.quedarSinGrafica(); }
     this.cargado.set(true);
     if (!conTitulos) setTimeout(() => this.L.cargarTitulos(), 700);
-    setTimeout(visitados, 1200);
     await this.leerHash();
     window.addEventListener('popstate', this.alCambiarHash);
     if (!ahorrarDatos()) setTimeout(() => this.traerExplorar(), 2600); // cuando la galaxia ya se ve
@@ -200,7 +209,7 @@ export class App implements OnDestroy {
     await document.fonts.ready.catch(() => null);
     this.escena?.destruir();
     const { Escena } = await this.motor;
-    const e = await Escena.crear(this.cielo().nativeElement, this.capaEtiquetas().nativeElement, datos, this.L, { quieto: this.quieto });
+    const e = await Escena.crear(this.cielo().nativeElement, this.capaEtiquetas().nativeElement, datos, this.L, { quieto: this.quieto, vistos: this.conocidos, cerca: this.cerca()?.id });
     this.escena = e;
     e.alTocar = (b) => this.tocar(b);
     e.alAvanzar = (d) => this.avanzar(d);
@@ -232,8 +241,8 @@ export class App implements OnDestroy {
   }
 
   /**
-   * Que nombres se leen en la portada: cambian en cada visita, sin preferir a los famosos,
-   * y siempre hay alguien de Mexico y de otros paises de lengua espanola.
+   * Que nombres se leen en la portada: cambian en cada visita, sin preferir a los famosos. Siempre hay alguien
+   * de cada region del mundo y alguien de Mexico, y el primero es el autor junto al que se abre la galaxia.
    */
   private readonly suerte = sorteo((Date.now() % 99991) + 1);
   private turnos = new Map<string, number>();
@@ -241,10 +250,12 @@ export class App implements OnDestroy {
     if (!this.turnos.size) {
       const lista = [...this.autores.values()].map((a) => ({ a, s: this.suerte() })).sort((p, q) => q.s - p.s);
       lista.forEach(({ a, s }) => this.turnos.set(a.id, s * 60));
-      const suben = (f: (a: Autor) => boolean, n: number) => lista.filter(({ a }) => f(a)).slice(0, n).forEach(({ a, s }) => this.turnos.set(a.id, 70 + s * 20));
-      suben((a) => a.idioma === 'es' && a.pais !== 'México', 2);
-      // los de Mexico quedan entre muchas estrellas: con 100 o mas, su nombre puede ir encima de alguna
-      lista.filter(({ a }) => a.pais === 'México').slice(0, 4).forEach(({ a, s }) => this.turnos.set(a.id, 100 + s * 20));
+      const suben = (f: (a: Autor) => boolean, n: number, desde: number) => lista.filter(({ a }) => f(a)).slice(0, n).forEach(({ a, s }) => this.turnos.set(a.id, desde + s * 20));
+      for (const g of Object.keys(REGIONES)) suben((a) => a.g === g, 2, 70);
+      // con 100 o mas, el nombre puede ir encima de alguna estrella: sin eso, a los que son pocos casi nunca les tocaba
+      suben((a) => a.g === 'af', 1, 100); suben((a) => a.g === 'oc', 1, 100);
+      suben((a) => a.pais === 'México', 2, 100);
+      if (this.cerca()) this.turnos.set(this.cerca()!.id, 900);
     }
     return this.turnos.get(x.id) ?? 0;
   }
@@ -262,9 +273,9 @@ export class App implements OnDestroy {
     if (a?.tipo === 'poema' && !c.some((p) => p.id === a.poema.id)) fijos.push({ texto: this.L.titulo(a.poema), clase: 'de-poema', xyz: a.poema.xyz, peso: 1000, radio: radioPlaneta(a.poema.n), lang: this.L.langTitulo(a.poema) });
     const es = !a && this.estrella(), donde = es && this.escena.dondeEstrella(es.i);
     if (es && donde) fijos.push({ texto: es.nombre, clase: 'de-autor grande por-ver', xyz: donde, peso: 1100 });
-    const vis = this.visibles(), enGalaxia = !a;
+    const vis = this.visibles(), enGalaxia = !a, ya = new Set(this.conocidos()), cerca = enGalaxia ? this.cerca()?.id : '';
     this.escena.ponerEtiquetas([
-      ...d.autores.filter((x) => vis.has(x.idioma)).map((x) => ({ texto: this.L.letrero(x), clase: x.n >= 25 ? 'de-autor grande' : 'de-autor', xyz: x.xyz, peso: (enGalaxia ? this.turno(x) : x.n) + (a?.tipo === 'autor' && a.autor.id === x.id ? 2000 : 0) + (a?.tipo === 'poema' && a.poema.a === x.id ? 400 : 0) })),
+      ...d.autores.filter((x) => vis.has(x.idioma)).map((x) => ({ texto: this.L.letrero(x), clase: 'de-autor' + (x.id === cerca ? ' grande' : '') + (ya.has(x.id) ? ' visto' : ''), xyz: x.xyz, peso: (enGalaxia ? this.turno(x) : x.n) + (a?.tipo === 'autor' && a.autor.id === x.id ? 2000 : 0) + (a?.tipo === 'poema' && a.poema.a === x.id ? 400 : 0) })),
       ...fijos,
     ]);
   }
@@ -296,6 +307,7 @@ export class App implements OnDestroy {
     this.parte.set(k > 0 && texto.partes ? k : 0);
     this.hojaGrande.set(false);
     this.visitar(poema.a);
+    this.sigue.set(alTerminar(poema, this.datos()!.autores, this.datos()!.poemas, this.conocidos(), this.autores.get(poema.a)!, this.suerte));
     if (opciones.hash !== false) this.escribirHash();
     this.verAyuda();
     // la hoja, los planetas y los nombres entran en cuadros distintos: juntos detenian el viaje
@@ -501,37 +513,53 @@ export class App implements OnDestroy {
     else if (r.tipo === 'poema') this.abrirPoema(r.poema.id, { verso: r.verso });
   }
 
-  protected alAzar() {
-    const d = this.datos();
-    if (!d) return;
-    const vis = d.poemas.filter((p) => this.visibles().has(p.l));
-    const p = vis[Math.floor(Math.random() * vis.length)];
-    if (p) this.abrirPoema(p.id);
+  private aQuien() {
+    const d = this.datos()!, previo = this.abierto()?.autor ?? this.autores.get(this.conocidos().at(-1) ?? '') ?? null;
+    return siguiente(d.autores.filter((a) => this.visibles().has(a.idioma)), this.conocidos(), previo, this.suerte);
   }
 
-  /** Viaja a un sector que no se ha visitado en esta sesion (nada se guarda fuera del navegador). */
-  /** «Viajar» carga luz antes de salir (carta dis-140: la respuesta del boton dice lo que hace). */
+  /** Un poema de alguien nuevo: primero se sortea el autor, para que no gane quien tiene mas poemas. */
+  protected alAzar() {
+    const a = this.datos() && this.aQuien();
+    if (!a) return;
+    const suyos = this.datos()!.poemas.filter((p) => p.a === a.id);
+    this.abrirPoema(suyos[Math.floor(this.suerte() * suyos.length)].id);
+  }
+
+  /** «Llévame con alguien nuevo». Viajar carga luz antes de salir (carta dis-140: la respuesta del boton dice lo que hace). */
   protected readonly cargandoLuz = signal(false);
-  protected async sectorDesconocido() {
-    const d = this.datos();
-    if (!d || this.cargandoLuz()) return;
+  protected async alguienNuevo() {
+    if (!this.datos() || this.cargandoLuz()) return;
     if (!this.quieto) { this.cargandoLuz.set(true); await new Promise((r) => setTimeout(r, 420)); this.cargandoLuz.set(false); }
-    const vistos = new Set(visitados());
-    const actual = this.abierto()?.autor.id;
-    let candidatos = d.autores.filter((a) => !vistos.has(a.id) && a.id !== actual && this.visibles().has(a.idioma));
-    if (!candidatos.length) { guardarSesion('galaxia-visitados', '[]'); candidatos = d.autores.filter((a) => a.id !== actual); }
-    // tres de cada cuatro viajes van con los poco conocidos
-    const pocos = candidatos.filter((a) => a.p);
-    if (pocos.length && Math.random() < 0.75) candidatos = pocos;
-    const a = candidatos[Math.floor(Math.random() * candidatos.length)];
-    if (a) { this.abrirAutor(a.id); this.decir(this.L.tr(`Sector ${this.L.autor(a)}: ${a.n} ${a.n === 1 ? 'planeta' : 'planetas'}.`, `${this.L.autor(a)} sector: ${a.n} ${a.n === 1 ? 'planet' : 'planets'}.`)); }
+    const a = this.aQuien();
+    if (!a) return;
+    this.abrirAutor(a.id);
+    this.decir(`${this.L.autor(a)} · ${this.L.idioma(a.idioma)} · ${this.L.tr(...REGIONES[a.g])}. ${this.cuantos()}.`);
   }
 
   private visitar(id: string) {
-    const v = visitados();
-    if (v.includes(id)) return;
-    v.push(id);
-    setTimeout(() => guardarSesion('galaxia-visitados', JSON.stringify(v)), 1500);
+    const v = this.conocidos();
+    if (v.at(-1) === id) return;
+    this.conocidos.set([...v.filter((x) => x !== id), id]);
+    if (!v.includes(id)) otroCuadro().then(() => this.escena?.encender([id]));
+    // con la pagina ya quieta: escribir en el almacenamiento puede detener un celular
+    setTimeout(() => guardar(CONOCIDOS, JSON.stringify(this.conocidos())), 1500);
+  }
+
+  protected olvidar() {
+    this.conocidos.set([]);
+    try { localStorage.removeItem(CONOCIDOS); } catch { /* sin almacenamiento */ }
+    this.escena?.apagar();
+    this.ponerEtiquetas();
+    this.decir(this.L.tr('Lista borrada de este aparato.', 'List cleared from this device.'));
+  }
+
+  /** Con quien seguir al terminar el poema abierto. Se decide una vez por poema. */
+  protected readonly sigue = signal<Sugerido<Autor> | null>(null);
+  protected razon(s: Sugerido<Autor>): string {
+    if (s.motivo === null) return this.L.tr('Nadie te lo recomendó: salió al azar.', 'Nobody recommended this one: it came up at random.');
+    const [es, en] = MOTIVOS[s.motivo], n = haceCuanto(s.autor.muerte);
+    return this.L.tr(`También nombró ${es}, en ${this.L.idioma(s.poema.l).toLowerCase()}, hace unos ${miles(n)} años.`, `Also named ${en}, in ${this.L.idioma(s.poema.l)}, some ${miles(n)} years ago.`);
   }
 
   private distSector(a: Autor) {
@@ -598,13 +626,15 @@ export class App implements OnDestroy {
     this.formar();
   }
 
+  /** Se llego al ultimo verso en la ciudad: en lugar del verso sale con quien seguir. */
+  protected readonly finDelPoema = linkedSignal<unknown, boolean>({ source: () => this.enCiudad(), computation: () => false });
   protected avanzar(d: number) {
     const c = this.enCiudad();
     if (!c) return;
     const lista = this.ciudades();
     let { ciudad, verso } = c;
     verso += d;
-    if (verso >= lista[ciudad].versos.length) { if (ciudad + 1 >= lista.length) return this.decir(this.L.tr('Fin del poema.', 'End of the poem.')); ciudad++; verso = 0; }
+    if (verso >= lista[ciudad].versos.length) { if (ciudad + 1 >= lista.length) { this.finDelPoema.set(true); return; } ciudad++; verso = 0; }
     if (verso < 0) { if (ciudad === 0) return; ciudad--; verso = lista[ciudad].versos.length - 1; }
     this.irA(ciudad, verso);
   }
@@ -875,14 +905,9 @@ function recortar(t: string) {
   return s.length > 38 ? s.slice(0, 36).replace(/\s+\S*$/, '') + '…' : s;
 }
 
-/** Se lee una vez, con la pagina ya quieta: la primera lectura del almacenamiento puede detener 100 ms en un celular. */
-let yaVisitados: string[] | null = null;
-function visitados(): string[] {
-  try { return (yaVisitados ??= JSON.parse(sessionStorage.getItem('galaxia-visitados') ?? '[]') as string[]); } catch { return (yaVisitados = []); }
-}
-
-function guardarSesion(k: string, v: string) {
-  try { sessionStorage.setItem(k, v); } catch { /* sin almacenamiento */ }
+const CONOCIDOS = 'caliope-conocidos';
+function leerConocidos(): string[] {
+  try { const v = JSON.parse(leer(CONOCIDOS) ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 
 function leer(k: string) {

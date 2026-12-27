@@ -85,7 +85,7 @@ export type Vista = 'original' | 'ambos' | 'traduccion';
       </ol>
 
       <footer class="nota">
-        <p>{{ L.tr('Fuente: ', 'Source: ') }}<a [href]="fuente()" rel="noopener" target="_blank">Wikisource</a>. {{ L.tr(texto().licencia, 'Public domain: the author ' + (autor().f ? 'lived ' + (/c\./.test(autor().f![1]) ? 'in the ' : '') + autor().f![1] : 'died in ' + autor().muerte) + ' (Mexico: life of the author plus 100 years). Wikisource transcription.') }}</p>
+        <p>{{ L.tr('Fuente: ', 'Source: ') }}<a [href]="fuente()" rel="noopener" target="_blank">{{ /wikipedia/.test(fuente()) ? 'Wikipedia' : 'Wikisource' }}</a>. {{ L.tr(texto().licencia, licenciaEn()) }}</p>
       </footer>
     </article>
   `,
@@ -113,6 +113,14 @@ export class Lectura {
   readonly parte = input(0);
   readonly cambiarParte = output<number>();
   protected readonly partes = computed(() => (this.texto().partes?.length ? this.texto().partes! : null));
+  // La licencia en ingles sale de la misma ficha: quien murio despues de 1925 lleva el año de publicacion y la regla de cada pais
+  protected readonly licenciaEn = computed(() => {
+    const a = this.autor(), l = this.texto().licencia, de = / Transcripción de (\w+)\./.exec(l)?.[1] ?? 'Wikisource';
+    if (!a.f && a.muerte > 1925) return [['Dominio público: publicado', 'Public domain: published'], [' en los libros de Visser,', ' in Visser’s books,'], ['Estados Unidos: antes de', 'United States: before'], ['murió en', 'died in'], ['México: murió antes de', 'Mexico: died before'],
+      ['Nueva Zelanda: vida más', 'New Zealand: life plus'], ['Sudáfrica: vida más', 'South Africa: life plus'], ['Egipto: vida más', 'Egypt: life plus'], ['Australia: murió antes de', 'Australia: died before'], ['Perú: vida más', 'Peru: life plus'], ['España: vida más', 'Spain: life plus'], ['Argentina: vida más', 'Argentina: life plus'], [' años', ' years'], ['published en ', 'published in '], [/ Transcripción de \w+\./, ` ${de} transcription.`]]
+      .reduce((t, [x, y]) => t.replace(x, y as string), l);
+    return `Public domain: the author ${a.f ? `lived ${/c\./.test(a.f[1]) ? 'in the ' : ''}${a.f[1]}` : `died in ${a.muerte}`} (Mexico: life of the author plus 100 years). ${de} transcription.`;
+  });
   protected readonly fuente = computed(() => this.partes()?.[this.parte()]?.fuente ?? this.texto().fuente);
   protected readonly estado = signal('');
 

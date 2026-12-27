@@ -1,6 +1,6 @@
 # Calíope
 
-Una galaxia de poemas. 2,181 poemas de dominio público de 382 autores, escritos en español, inglés, francés, portugués, italiano, alemán, ruso, chino clásico, árabe, persa, turco, azerí, armenio y georgiano, como una galaxia que se explora con zoom.
+Una galaxia de poemas. 2,332 poemas de dominio público de 454 autores, escritos en español, inglés, francés, portugués, italiano, alemán, ruso, chino clásico, árabe, persa, turco, azerí, armenio, georgiano, griego antiguo, latín, hawaiano, afrikáans, maorí, suajili y xhosa, como una galaxia que se explora con zoom.
 
 **Página: https://andre-bhp.github.io/caliope/**
 
@@ -8,23 +8,25 @@ Antes se llamaba «Cien años luz». Calíope es la musa griega de la poesía. C
 
 - **Sector = autor.** Tres brazos en espiral. Los sectores están mezclados a propósito, sin orden alfabético, por región ni por siglo: junto a un autor con muchos poemas va uno con pocos, y dos vecinos no comparten lengua si se puede.
 - **Planeta = poema.** Tamaño según la extensión (versos), aire del color de su idioma, anillos si la obra va por partes (cantos, libros).
+- **Hecha para descubrir.** Los autores están repartidos por sorteo, sin zonas de país, lengua, siglo ni fama. Cada visita empieza junto a alguien distinto y poco conocido. «Llévame con alguien nuevo» viaja sin repetir a nadie hasta agotarlos y no da dos seguidos de la misma lengua o región. Al terminar un poema hay con quien seguir, con una razón que se puede comprobar en el texto («También nombró la nieve, en persa, hace unos 800 años») o el aviso de que salió al azar. Los que ya conociste quedan encendidos; la lista vive solo en tu aparato y se puede borrar.
 - **Nueve mundos, por lo que el poema nombra.** `herramientas/climas.py` cuenta en cada poema las palabras de nueve temas (fuego, agua, noche, luz, flor, campo, hielo, piedra y viento) en su idioma. El tema que manda decide el mundo y el segundo tiñe su relieve; la hoja dice cuáles palabras fueron. Cuatro obras tienen además su propio relieve: el abismo del Inferno, la montaña del Purgatorio, las esferas del Paradiso y la sierra de La Araucana. Cada luna es un poema cercano en otro idioma.
 - **Poblaciones = partes.** Cada canto, libro o capítulo es una población en la superficie del planeta; en los poemas sin partes, cada estrofa, y si son 40 versos o más se juntan en grupos de unos 28. Tipo por extensión: caserío (menos de 18 versos), pueblo (menos de 150), ciudad (menos de 600), metrópoli. Dentro de cada tipo, el tamaño crece con los versos.
-- **Catorce arquitecturas.** México, Andes, Pampa, Caribe, España, Portugal, Brasil, Italia, Francia, Inglaterra, Estados Unidos, tierras alemanas, Rusia y China, cada una con sus casas, su traza, sus árboles y su edificio mayor, en tres épocas. Referencias en `revision/ARQUITECTURA.md`. El clima del poema pone lo de alrededor (campo, mar, lava, nieve o roca) y la hora; la toma de cámara cambia de una población a otra.
+- **Dieciocho arquitecturas.** México, Andes, Pampa, Caribe, España, Portugal, Brasil, Italia, Francia, Inglaterra, Estados Unidos, tierras alemanas, Rusia, China, árabe, persa (también para el azerí), otomana y del Cáucaso (armenio y georgiano), cada una con sus casas, su traza, sus árboles y su edificio mayor, en tres épocas. Los que llegaron después usan la más cercana, sin tener una propia: griegos y latinos antiguos, la de Italia; suajili, la árabe; Hawái, Australia, Nueva Zelanda y Sudáfrica, la de casas de tablas de Estados Unidos. Referencias en `revision/ARQUITECTURA.md`. El clima del poema pone lo de alrededor (campo, mar, lava, nieve o roca) y la hora; la toma de cámara cambia de una población a otra.
 - **Ciudad que se reacomoda.** Dentro de una ciudad, los edificios forman las palabras del verso y se reacomodan al avanzar, mientras el barrio les hace lugar (botones, flechas o rueda). Se alterna con «Lectura simple», que siempre tiene el texto real, seleccionable y con `lang`. Con `prefers-reduced-motion` empieza en lectura simple y la ciudad no se anima.
 - **Tres galaxias.** Abre la Pintada; el selector con láminas cambia a Real o a Joya sin recargar ni perder el lugar, y se recuerda.
 - **Se lee en español, en inglés o como se escribió.** «Leer en» está siempre a la vista, se recuerda y viaja en el enlace (`&lengua=en`). Ningún autor ni título queda solo en chino o en ruso: el nombre legible va primero y el original al lado, más chico. En la lectura hay traducción, original o los dos, verso con verso; en chino, también pinyin. La ciudad forma el verso en la lengua elegida, con «Ver original».
-- **Traducciones.** 719 poemas enteros en español e inglés (todos los chinos, rusos, árabes, persas, turcos, azeríes, armenios y georgianos, y el poema de entrada de 99 autores de otros idiomas; los escritos en inglés solo necesitan el español), y de Eugenio Oneguin el primer capítulo con el resumen de los ocho. **Hechas con IA desde el original, sin revisión de un especialista**, y así lo dice la página en cada una. Los títulos de los 1,845 poemas también. Los demás textos dicen «Todavía sin traducción».
-- **Autores para explorar.** El botón «Autores» los recorre por lengua, lugar y época, y abre con los poco conocidos (página en menos de 15 Wikipedias). «Viajar a un sector desconocido» también los prefiere.
-- **Biografías.** Los 382 autores, de 80 a 120 palabras (menos cuando se sabe poco) en las dos lenguas, escritas con IA a partir de Wikipedia y Wikidata, con enlace a la versión consultada, línea de vida, poema para empezar y retrato de dominio público (261 autores) o emblema (121).
+- **Traducciones.** 841 poemas enteros en español e inglés (todos los chinos, rusos, árabes, persas, turcos, azeríes, armenios, georgianos, griegos antiguos, latinos y en afrikáans, y el poema de entrada de muchos autores de otros idiomas; los escritos en inglés solo necesitan el español), y de Eugenio Oneguin el primer capítulo con el resumen de los ocho. **Hechas con IA desde el original, sin revisión de un especialista**, y así lo dice la página en cada una. Los títulos de los 1,894 poemas que no están en español, también. Los demás textos dicen «Todavía sin traducción».
+- **Autores para explorar.** El botón «Autores» los recorre por lengua, lugar y época, y abre con los poco conocidos (página en menos de 15 Wikipedias). «Llévame con alguien nuevo» también los prefiere.
+- **Biografías.** Los 454 autores, de 80 a 120 palabras (menos cuando se sabe poco) en las dos lenguas, escritas con IA a partir de Wikipedia y Wikidata, con enlace a la versión consultada, línea de vida, poema para empezar y retrato de dominio público (261 autores) o emblema (193).
 - **Para cualquier celular.** La página mide cuánto tarda cada cuadro y ajusta sola la nitidez y los efectos hasta que el movimiento sea fluido (`src/motor/calidad.ts`); nunca mira el modelo del aparato. Si no hay WebGL 2 queda la lista completa de autores con sus poemas, biografías y traducciones. Con ahorro de datos no baja las estrellas por explorar.
 - **Recomendaciones.** Los vectores del modelo solo sirven para «Poemas cercanos», las lunas y para el camino de luz; no deciden dónde queda nada.
-- **Estrellas por explorar.** 29,014 poetas de Wikidata muertos hasta 1925 que aún no tienen poemas aquí: cada uno es una estrella tenue que se puede tocar y buscar, con su nombre, sus años, su lugar, su lengua y los enlaces a Wikidata y Wikisource. Lo más antiguo queda cerca del centro. Los datos se leyeron de Wikidata el 2026-12-23 sin corregirlos uno por uno: puede haber errores de origen.
-- **Sector desconocido.** Lleva a un sector que no se ha visitado en la sesión (se guarda en `sessionStorage`; nada sale del navegador).
+- **Estrellas por explorar.** 28,854 poetas de Wikidata muertos hasta 1925 que aún no tienen poemas aquí: cada uno es una estrella tenue que se puede tocar y buscar, con su nombre, sus años, su lugar, su lengua y los enlaces a Wikidata y Wikisource. Lo más antiguo queda cerca del centro. Los datos se leyeron de Wikidata el 2026-12-23 sin corregirlos uno por uno: puede haber errores de origen.
+- **África y Oceanía.** 36 autores de África y 43 de Oceanía (antes, 4 y 7). Nueve de los africanos son antiguos, del norte, y escribieron en griego o en latín. Los poemas en hawaiano, maorí, suajili y xhosa van con su ficha y su título en español, y dicen «Todavía sin traducción»: en esas lenguas la IA no es de fiar. Quién se quedó fuera y por qué: `datos/investigacion/ola2.tsv`.
+- **Neruda, sin versos.** Su obra tiene derechos en Chile hasta fines de 2043 y en México hasta fines de 2073. Tiene una estrella roja que dice «Todavía no se puede leer aquí», con una biografía corta y el enlace a su fundación.
 
 Obras por partes (14): las Rimas de Bécquer (I a LXXVI, según el tomo impreso de 1885), La suave patria (proemio, dos actos e intermedio), Divina Commedia (tres planetas, 100 cantos), Os Lusíadas, La Araucana (tres partes), Martín Fierro (ida y vuelta), Paradise Lost, Evgeni Oneguin (8 capítulos, 5,256 versos, edición de 1977 en Wikisource) y Leaves of Grass (edición de 1855, 12 poemas, 2,315 versos).
 
-Tres estilos según la época del autor (atlas iluminado, observatorio antiguo y cabina de viaje). Las muestras «Atlas de tinta» y «Tipos móviles» están en `archivo/muestras-etapa1/` y no entran en la página. Se navega arrastrando, con la rueda (de la galaxia a la ciudad sin cortes) o con el teclado (flechas, + y -, Enter abre, Escape sube un nivel); se busca por título, autor o palabra, y una palabra lleva al verso donde está («golondrinas» abre la Rima LIII); «Trazar camino» une dos poemas de idiomas distintos saltando entre vecinos; el enlace en `#` guarda el lugar (`#poema=…&ciudad=1&verso=1`, o `&linea=877` para un verso del poema). Pruebas, medidas y capturas en `revision/ETAPA2.md`. La versión publicada es la anterior a los nueve mundos; esta espera la decisión de André.
+Tres estilos según la época del autor (atlas iluminado, observatorio antiguo y cabina de viaje). Las muestras «Atlas de tinta» y «Tipos móviles» están en `archivo/muestras-etapa1/` y no entran en la página. Se navega arrastrando, con la rueda (de la galaxia a la ciudad sin cortes) o con el teclado (flechas, + y -, Enter abre, Escape sube un nivel); se busca por título, autor o palabra, y una palabra lleva al verso donde está («golondrinas» abre la Rima LIII); «Trazar camino» une dos poemas de idiomas distintos saltando entre vecinos; el enlace en `#` guarda el lugar (`#poema=…&ciudad=1&verso=1`, o `&linea=877` para un verso del poema). Pruebas, medidas y capturas en `revision/ETAPA2.md`.
 
 ## Cómo se arma
 
@@ -44,6 +46,9 @@ python -m venv .venv
 .venv/Scripts/python herramientas/prueba_datos.py     # copias, restos de la fuente, tope por autor
 .venv/Scripts/python herramientas/posiciones.py       # modelo local y mapa de sectores -> public/datos/
 .venv/Scripts/python herramientas/climas.py           # mundo de cada poema según sus palabras (siempre después de posiciones.py)
+.venv/Scripts/python herramientas/motivos.py          # qué nombra cada poema, para decir por qué se sugiere al siguiente autor (después de climas.py)
+.venv/Scripts/python herramientas/regiones.py         # autores por región y qué tan revueltos quedaron, contra 200 sorteos
+node herramientas/descubrir.mjs                       # mil visitantes simulados: repetidos, regiones y poco conocidos
 .venv/Scripts/python herramientas/hechos.py           # datos y entradas para las biografías -> .cache/bio (no se publica)
 .venv/Scripts/python herramientas/retratos.py         # retratos de dominio público de Commons -> public/datos/retratos/
 .venv/Scripts/python herramientas/fichas.py           # revisa extensión y poema inicial de las biografías
@@ -81,7 +86,9 @@ Medido el 2026-12-26 con `herramientas/rendimiento.mjs` y `herramientas/lighthou
 | Aparato lento de verdad (6x, sin tarjeta, 4G lenta): galaxia quieta | 6 | 60 |
 | El mismo aparato, primeros nombres | 20.5 s | 9.2 s |
 
-Lo que no cumple: en una de cada cinco cargas en celular, un bloqueo de unos 0.1 s mientras se preparan los planetas; y en el aparato más lento, abrir el primer autor detiene la página cerca de un segundo. La tabla completa por aparato y tamaño está en `revision/CUALQUIER_CELULAR.md`.
+Con 454 autores: pruebas, medidas contra la versión publicada y capturas en `revision/MUNDO.md`.
+
+Lo que no cumple: en una de cada cinco cargas en celular, un bloqueo de unos 0.1 s mientras se preparan los planetas; y en el aparato más lento, abrir el primer autor detiene la página cerca de medio segundo. La tabla completa por aparato y tamaño está en `revision/CUALQUIER_CELULAR.md`.
 
 Cómo se logra:
 - Una sola escena WebGL en un solo lienzo. Galaxia: todos los poemas en una llamada de dibujo (puntos), autores en otra, polvo en otra.
@@ -106,7 +113,7 @@ Volcados y API: el límite del encargo es 2 GB de descargas. Caben los volcados 
 ## Herramientas y créditos
 
 ### Textos
-- Poemas: [Wikisource](https://wikisource.org) en español, inglés, francés, portugués, italiano, alemán, ruso, chino, árabe, persa, turco, azerí, armenio y georgiano. Cada poema guarda el enlace permanente a la revisión leída. Solo autores muertos en 1925 o antes (fecha de [Wikidata](https://www.wikidata.org), propiedad P570). Detalle en `datos/CORPUS.md`.
+- Poemas: [Wikisource](https://wikisource.org) en español, inglés, francés, portugués, italiano, alemán, ruso, chino, árabe, persa, turco, azerí, armenio, georgiano, griego, latín, hawaiano, afrikáans, maorí, suajili y xhosa, y dos textos citados en [Wikipedia](https://www.wikipedia.org). Cada poema guarda el enlace permanente a la revisión leída. Autores muertos en 1925 o antes (fecha de [Wikidata](https://www.wikidata.org), propiedad P570); los que murieron después entran poema por poema, solo si ya es libre en el país del autor, en México y en Estados Unidos (publicado antes de 1931). Detalle en `datos/CORPUS.md`.
 
 ### Traducciones, biografías y retratos
 - Traducciones, títulos, resúmenes y biografías: hechos con IA (Claude, de Anthropic), sin revisión de un especialista. No se copió ninguna traducción publicada.

@@ -9,8 +9,11 @@ type Fecha = number | [number, number]; // anio, o [anio, precision]: 8 decada, 
 interface Catalogo {
   fecha: string; q: number[]; n: string[]; o: (string | 0)[]; a: Fecha[]; b: Fecha[]; p: number[]; l: (number | number[])[];
   lugares: [string, string][]; lenguas: [string, string][]; wikisource: [number, string, string][];
+  aparte: Record<string, Aparte>;
 }
-export interface FichaEstrella { i: number; q: number; nombre: string; original: string; nac: Fecha; muerte: Fecha; lugar: [string, string] | null; lenguas: [string, string][]; wikisource: string | null }
+/** Quien no se puede leer aqui por derechos: biografia propia, desde cuando sera libre y a donde ir. Ningun verso. */
+export interface Aparte { es: string; en: string; libre: [string, string]; enlaces: [string, string][] }
+export interface FichaEstrella { i: number; q: number; nombre: string; original: string; nac: Fecha; muerte: Fecha; lugar: [string, string] | null; lenguas: [string, string][]; wikisource: string | null; aparte: Aparte | null }
 export interface Estrellas { total: number; pos: Float32Array; col: Float32Array; tam: Float32Array; fase: Float32Array }
 
 const plano = (s: string) => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -23,7 +26,7 @@ function sorteo(s: number) {
 
 function ficha(i: number): FichaEstrella {
   const l = c.l[i];
-  return { i, q: c.q[i], nombre: c.n[i], original: c.o[i] || '', nac: c.a[i], muerte: c.b[i], lugar: c.p[i] ? c.lugares[c.p[i] - 1] : null, lenguas: (Array.isArray(l) ? l : [l]).map((k) => c.lenguas[k]), wikisource: enlaces.get(i) ?? null };
+  return { i, q: c.q[i], nombre: c.n[i], original: c.o[i] || '', nac: c.a[i], muerte: c.b[i], lugar: c.p[i] ? c.lugares[c.p[i] - 1] : null, lenguas: (Array.isArray(l) ? l : [l]).map((k) => c.lenguas[k]), wikisource: enlaces.get(i) ?? null, aparte: c.aparte?.[c.q[i]] ?? null };
 }
 
 /** Del centro a la orilla van de los que murieron primero a los mas cercanos a 1925. El lugar sale de su numero: siempre es el mismo. */
@@ -46,8 +49,9 @@ function colocar(rampa: number[][], verdad: number, brillo: number, sectores: nu
     const u = Math.min(0.999, Math.max(0, t)) * (rampa.length - 1), e = Math.floor(u), f = u - e, v = verdad * (0.5 + azar() * 0.5), real = colorEstrella(0.1 + azar() * 1.2);
     for (let q = 0; q < 3; q++) col[i * 3 + q] = ((rampa[e][q] * (1 - f) + rampa[e + 1][q] * f) * (1 - v) + (real[q] / 255) * v) * k;
     tam[i] = s; fase[i] = azar() * 10;
+    if (c.aparte?.[c.q[i]]) { tam[i] = 17; col.set([1, 0.42, 0.3], i * 3); } // la que no se puede leer: roja y grande, no se confunde con las demas
   }
-  return { total: n, pos: pos.slice(), col, tam, fase };
+  return { total: n - Object.keys(c.aparte ?? {}).length, pos: pos.slice(), col, tam, fase };
 }
 
 addEventListener('message', async ({ data }: MessageEvent) => {

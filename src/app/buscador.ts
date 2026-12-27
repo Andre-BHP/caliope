@@ -64,9 +64,9 @@ function lugarDe(p: Poema, verso: number): string {
               <span class="t">{{ L.letrero(r.autor) }}</span>
               <span class="m">{{ L.vida(r.autor) }} · {{ r.autor.n }} {{ r.autor.n === 1 ? L.tr('poema', 'poem') : L.tr('poemas', 'poems') }}</span>
             } @else if (r.tipo === 'estrella') {
-              <span class="tipo">{{ L.tr('Por explorar', 'To explore') }}</span>
+              <span class="tipo">{{ r.ficha.aparte ? L.tr('Con derechos', 'Copyrighted') : L.tr('Por explorar', 'To explore') }}</span>
               <span class="t">{{ r.ficha.nombre }}@if (r.ficha.original) { <small dir="auto">{{ r.ficha.original }}</small> }</span>
-              <span class="m">{{ vida(r.ficha, L.ui() === 'en') }} · {{ L.tr('sin poemas todavía', 'no poems yet') }}</span>
+              <span class="m">{{ vida(r.ficha, L.ui() === 'en') }} · {{ r.ficha.aparte ? L.tr('todavía no se puede leer aquí', 'cannot be read here yet') : L.tr('sin poemas todavía', 'no poems yet') }}</span>
             } @else {
               <span class="tipo">{{ r.donde === 'verso' ? L.tr('En el texto', 'In the text') : L.idioma(r.poema.l) }}</span>
               <span class="t"><span [attr.lang]="L.langTitulo(r.poema)">{{ L.titulo(r.poema) }}</span>@if (L.otroTitulo(r.poema); as o) { <small [attr.lang]="o.l">{{ o.t }}</small> }</span>

@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 import epocas  # el estilo de cada autor
+from regiones import region
 import numpy as np
 
 from encabezados import separar
@@ -32,6 +33,35 @@ os.environ.setdefault("HF_HOME", str(RAIZ / ".cache" / "hf"))  # el modelo se gu
 MODELO = "BAAI/bge-m3"
 SEMILLA = 20261212
 MAX_TOKENS = 320  # titulo y primeros versos: basta para el tema y cabe en CPU
+
+
+def base(k: int, n: int, brazos: int = 3) -> tuple[float, float]:
+    """Lugar k de n en la espiral, sin el temblor: que tan afuera (0 a 1) y su angulo."""
+    t = (k // brazos + 0.5) / ((n + brazos - 1) // brazos)
+    return t, (k % brazos) * 2 * np.pi / brazos + 2.4 * t * np.pi
+
+
+def revolver(ids: list[str], idioma: dict, region_de: dict) -> list[str]:
+    """Sorteo de verdad (semilla fija) y despues miles de cambios de lugar entre dos autores, solo si asi los vecinos
+    se parecen menos en lengua y region. No mira la fama, el siglo ni cuantos poemas hay. Al crecer el catalogo se
+    sortea todo otra vez: los nuevos caen entre los demas. Los enlaces van por nombre y no cambian."""
+    azar = np.random.default_rng(SEMILLA + len(ids))
+    orden, n = [ids[i] for i in azar.permutation(len(ids))], len(ids)
+    xy = np.array([[(0.1 + 0.9 * t ** 0.85) * f(ang) for f in (np.cos, np.sin)] for t, ang in (base(k, n) for k in range(n))])
+    d = np.linalg.norm(xy[:, None] - xy[None], axis=2) + np.eye(n) * 9
+    cerca = [set() for _ in range(n)]
+    for k, fila in enumerate(np.argsort(d, axis=1)[:, :6]):
+        for j in fila:
+            cerca[k].add(int(j)); cerca[int(j)].add(k)
+    igual = lambda a, b: (idioma[a] == idioma[b]) + (region_de[a] == region_de[b])
+    costo = lambda k: sum(igual(orden[k], orden[j]) for j in cerca[k])
+    for _ in range(60 * n):
+        i, j = (int(x) for x in azar.integers(0, n, 2))
+        antes = costo(i) + costo(j)
+        orden[i], orden[j] = orden[j], orden[i]
+        if costo(i) + costo(j) > antes:
+            orden[i], orden[j] = orden[j], orden[i]
+    return orden
 
 
 def main():
@@ -88,23 +118,18 @@ def main():
     (RAIZ / "datos" / "vecinos.json").write_text(json.dumps(vecinos, ensure_ascii=False), encoding="utf-8")
 
     # Mapa: una galaxia espiral de tres brazos. Cada autor es un sector; sus poemas, planetas en orbita.
-    # El orden NO sale del tema ni del idioma, el siglo o el pais: se mezcla a proposito para que junto
-    # a un autor muy recolectado quede uno poco conocido, y que sectores vecinos sean de lenguas distintas.
+    # El orden es un sorteo: no sale del tema, el idioma, el siglo, el pais, la fama ni la cantidad de poemas.
     # Los vectores quedan para los vecinos (recomendaciones) y el camino de luz.
     rnd = np.random.default_rng(SEMILLA)
     ids_autor = np.array([p["autor"] for p in poemas])
     versos = np.array([sum(1 for l in p["texto"].split("\n") if l.strip()) for p in poemas])
     por_autor_i = {a: np.where(ids_autor == a)[0] for a in dict.fromkeys(ids_autor)}
     idioma_autor = {a["id"]: a["idioma"] for a in autores}
-    lista = sorted(por_autor_i, key=lambda a: (-len(por_autor_i[a]), a))
-    mitad = (len(lista) + 1) // 2
-    alternada = [x for par in zip(lista[:mitad], reversed(lista[mitad:])) for x in par] + ([lista[mitad - 1]] if len(lista) % 2 else [])
-    alternada = list(dict.fromkeys(alternada))
-    orden_autores = []
-    pendientes = alternada[:]
-    while pendientes:  # que dos seguidos no compartan lengua si se puede
-        k = next((k for k, a in enumerate(pendientes) if not orden_autores or idioma_autor[a] != idioma_autor[orden_autores[-1]]), 0)
-        orden_autores.append(pendientes.pop(k))
+    region_autor = {a["id"]: region(next((x for x in a["paises"] if not re.fullmatch(r"Q\d+", x)), None)) for a in autores}
+    sin = [a for a in por_autor_i if not region_autor[a]]
+    if sin:
+        raise SystemExit(f"sin region (herramientas/regiones.py): {sin}")
+    orden_autores = revolver(sorted(por_autor_i), idioma_autor, region_autor)
     n_s = len(orden_autores)
     BRAZOS, RADIO = 3, 10.0
     # Planetas de cada sector: girasol (angulo aureo), chicos adentro y grandes afuera.
@@ -144,9 +169,9 @@ def main():
         radios_s[a] = round(float(r_s + 0.03), 3)
     centros_s = {}
     for k, a in enumerate(orden_autores):
-        t = (k // BRAZOS + 0.5) / ((n_s + BRAZOS - 1) // BRAZOS)
+        t, giro = base(k, n_s, BRAZOS)
         r = RADIO * (0.1 + 0.9 * t ** 0.85) + rnd.normal(0, 0.35)
-        ang = (k % BRAZOS) * 2 * np.pi / BRAZOS + 2.4 * t * np.pi + rnd.normal(0, 0.06)
+        ang = giro + rnd.normal(0, 0.06)
         y = rnd.normal(0, 0.3 * (1.15 - t))
         centros_s[a] = np.array([r * np.cos(ang), y, r * np.sin(ang)])
     # separar sectores que se tocan (empujones en el plano)
@@ -181,7 +206,7 @@ def main():
             continue
         salida_autores.append({
             "id": a["id"], "nombre": a["nombre"], "nac": a["nacimiento"], "muerte": a["muerte"],
-            **({"f": a["vida"]} if a.get("vida") else {}), "pais": next((x for x in a["paises"] if not re.fullmatch(r"Q\d+", x)), None), "idioma": a["idioma"],
+            **({"f": a["vida"]} if a.get("vida") else {}), "pais": next((x for x in a["paises"] if not re.fullmatch(r"Q\d+", x)), None), "idioma": a["idioma"], "g": region_autor[a["id"]],
             "xyz": [round(float(v), 4) for v in c],
             "n": int((ids_autor == a["id"]).sum()), "r": round(float(radios_s[a["id"]]), 3),
             "w": a.get("wikisource"),
