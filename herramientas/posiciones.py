@@ -15,6 +15,7 @@ idioma, siglo ni pais). Los vectores sirven para los vecinos y el camino de luz.
 """
 from __future__ import annotations
 
+import collections
 import json
 import re
 import unicodedata
@@ -104,6 +105,9 @@ def main():
     # Centrar por idioma: se resta el promedio de cada idioma para que la
     # lengua pese menos que el tema. Se vuelve a normalizar.
     idiomas = np.array([p["idioma"] for p in poemas])
+    # Con menos de ocho poemas ese promedio son los poemas mismos (con uno solo queda en ceros): esas lenguas comparten uno.
+    cuantos = collections.Counter(idiomas.tolist())
+    idiomas = np.array([l if cuantos[l] >= 8 else "pocas" for l in idiomas])
     centrado = emb.copy()
     for l in np.unique(idiomas):
         m = idiomas == l

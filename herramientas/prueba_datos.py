@@ -23,7 +23,7 @@ def clave(linea: str) -> str:
 def idiomas(poemas: list) -> list[str]:
     """Lo que baja la pagina: nada que se lea solo en chino o en cirilico, y cada verso traducido en su renglon."""
     pub, fallas = RAIZ / "public" / "datos", []
-    ajeno, legible = re.compile(r"[\u0400-\u06ff\u0750-\u077f\u10a0-\u10ff\u3400-\u9fff]"), re.compile(r"[A-Za-z\u00c0-\u024f]")
+    ajeno, legible = re.compile(r"[\u0370-\u06ff\u0750-\u077f\u0900-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"), re.compile(r"[A-Za-z\u00c0-\u024f]")
 
     def leer(f: Path) -> dict:
         return json.loads(f.read_text(encoding="utf-8"))

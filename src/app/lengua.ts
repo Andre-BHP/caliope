@@ -1,6 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { LENGUAS as HABLAS } from '../motor/lenguas';
 import type { Autor, Idioma, Poema } from '../motor/tipos';
+import { miles } from '../motor/tipos';
 
 /** En que se lee la pagina: en espanol, en ingles, o cada poema como se escribio (con los botones en espanol). */
 export type Lengua = 'es' | 'en' | 'original';
@@ -92,6 +93,7 @@ export class Lenguas {
 
   // ------------------------------------------------------------ letreros y nombres
   tr = (es: string, en: string) => (this.ui() === 'en' ? en : es);
+  versos = (n: number) => `${miles(n)} ${n === 1 ? this.tr('verso', 'line') : this.tr('versos', 'lines')}`;
   idioma = (l: Idioma) => HABLAS[l][this.ui()];
   /** Anios de vida, o el siglo cuando es lo unico que se sabe. */
   vida = (a: Autor) => a.f?.[this.ui() === 'en' ? 1 : 0] ?? `${a.nac ?? '?'}–${a.muerte}`;

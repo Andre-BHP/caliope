@@ -5917,6 +5917,697 @@
    "wikidata": "https://www.wikidata.org/wiki/Q401491",
    "wikisource": "https://ar.wikisource.org/wiki/%D9%85%D8%A4%D9%84%D9%81:%D8%A3%D8%AD%D9%85%D8%AF_%D8%B4%D9%88%D9%82%D9%8A",
    "nombre_original": "أحمد شوقي"
+  },
+  {
+   "id": "ho-xuan-huong",
+   "nombre": "Hồ Xuân Hương",
+   "nacimiento": 1772,
+   "muerte": 1822,
+   "paises": [
+    "Vietnam"
+   ],
+   "idioma": "vi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q465259"
+  },
+  {
+   "id": "ba-huyen-thanh-quan",
+   "nombre": "Bà Huyện Thanh Quan",
+   "nacimiento": 1805,
+   "muerte": 1848,
+   "paises": [
+    "Vietnam"
+   ],
+   "idioma": "vi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q5004765"
+  },
+  {
+   "id": "nguyen-khuyen",
+   "nombre": "Nguyễn Khuyến",
+   "nacimiento": 1835,
+   "muerte": 1909,
+   "paises": [
+    "Vietnam"
+   ],
+   "idioma": "vi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q7022865"
+  },
+  {
+   "id": "tran-te-xuong",
+   "nombre": "Trần Tế Xương",
+   "nacimiento": 1870,
+   "muerte": 1907,
+   "paises": [
+    "Vietnam"
+   ],
+   "idioma": "vi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q7849254"
+  },
+  {
+   "id": "tan-da",
+   "nombre": "Tản Đà",
+   "nacimiento": 1889,
+   "muerte": 1939,
+   "paises": [
+    "Vietnam"
+   ],
+   "idioma": "vi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q7862839"
+  },
+  {
+   "id": "nguyen-du",
+   "nombre": "Nguyễn Du",
+   "nacimiento": 1766,
+   "muerte": 1820,
+   "paises": [
+    "Vietnam"
+   ],
+   "idioma": "vi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q313322"
+  },
+  {
+   "id": "chong-mongju",
+   "nombre": "Chŏng Mongju",
+   "nacimiento": 1337,
+   "muerte": 1392,
+   "paises": [
+    "Corea"
+   ],
+   "idioma": "ko",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q469423",
+   "nombre_original": "정몽주"
+  },
+  {
+   "id": "hwang-jini",
+   "nombre": "Hwang Jini",
+   "nacimiento": null,
+   "muerte": 1590,
+   "paises": [
+    "Corea"
+   ],
+   "idioma": "ko",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q464510",
+   "nombre_original": "황진이",
+   "vida": [
+    "s. XVI",
+    "16th c."
+   ]
+  },
+  {
+   "id": "kim-sowol",
+   "nombre": "Kim Sowol",
+   "nacimiento": 1902,
+   "muerte": 1934,
+   "paises": [
+    "Corea"
+   ],
+   "idioma": "ko",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q496828",
+   "nombre_original": "김소월"
+  },
+  {
+   "id": "han-yong-un",
+   "nombre": "Han Yong-un",
+   "nacimiento": 1879,
+   "muerte": 1944,
+   "paises": [
+    "Corea"
+   ],
+   "idioma": "ko",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q487161",
+   "nombre_original": "한용운"
+  },
+  {
+   "id": "ono-no-komachi",
+   "nombre": "Ono no Komachi",
+   "nacimiento": 825,
+   "muerte": 900,
+   "paises": [
+    "Japón"
+   ],
+   "idioma": "ja",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q198984",
+   "nombre_original": "小野小町"
+  },
+  {
+   "id": "matsuo-basho",
+   "nombre": "Matsuo Bashō",
+   "nacimiento": 1644,
+   "muerte": 1694,
+   "paises": [
+    "Japón"
+   ],
+   "idioma": "ja",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q5676",
+   "nombre_original": "松尾芭蕉"
+  },
+  {
+   "id": "takuboku-ishikawa",
+   "nombre": "Takuboku Ishikawa",
+   "nacimiento": 1886,
+   "muerte": 1912,
+   "paises": [
+    "Japón"
+   ],
+   "idioma": "ja",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q467747",
+   "nombre_original": "石川啄木"
+  },
+  {
+   "id": "toson-shimazaki",
+   "nombre": "Tōson Shimazaki",
+   "nacimiento": 1872,
+   "muerte": 1943,
+   "paises": [
+    "Japón"
+   ],
+   "idioma": "ja",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q1093783",
+   "nombre_original": "島崎藤村"
+  },
+  {
+   "id": "andal",
+   "nombre": "Andal",
+   "nacimiento": null,
+   "muerte": 790,
+   "paises": [
+    "India"
+   ],
+   "idioma": "ta",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q465030",
+   "nombre_original": "ஆண்டாள்",
+   "vida": [
+    "s. VIII",
+    "8th c."
+   ]
+  },
+  {
+   "id": "avvaiyar",
+   "nombre": "Avvaiyar",
+   "nacimiento": null,
+   "muerte": 1190,
+   "paises": [
+    "India"
+   ],
+   "idioma": "ta",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q12976026",
+   "nombre_original": "ஔவையார்",
+   "vida": [
+    "s. XII",
+    "12th c."
+   ]
+  },
+  {
+   "id": "bhartrihari",
+   "nombre": "Bhartrihari",
+   "nacimiento": null,
+   "muerte": 500,
+   "paises": [
+    "India"
+   ],
+   "idioma": "sa",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q335161",
+   "nombre_original": "भर्तृहरिः",
+   "vida": [
+    "s. V–VI",
+    "5th–6th c."
+   ]
+  },
+  {
+   "id": "kabir",
+   "nombre": "Kabir",
+   "nacimiento": null,
+   "muerte": 1490,
+   "paises": [
+    "India"
+   ],
+   "idioma": "hi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q312551",
+   "nombre_original": "कबीर",
+   "vida": [
+    "s. XV",
+    "15th c."
+   ]
+  },
+  {
+   "id": "rabindranath-tagore",
+   "nombre": "Rabindranath Tagore",
+   "nacimiento": 1861,
+   "muerte": 1941,
+   "paises": [
+    "India"
+   ],
+   "idioma": "bn",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q7241",
+   "nombre_original": "রবীন্দ্রনাথ ঠাকুর"
+  },
+  {
+   "id": "ghalib",
+   "nombre": "Ghalib",
+   "nacimiento": 1797,
+   "muerte": 1869,
+   "paises": [
+    "India"
+   ],
+   "idioma": "ur",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q107000",
+   "nombre_original": "مرزا غالب"
+  },
+  {
+   "id": "toru-dutt",
+   "nombre": "Toru Dutt",
+   "nacimiento": 1856,
+   "muerte": 1877,
+   "paises": [
+    "India"
+   ],
+   "idioma": "en",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q7827414",
+   "nombre_original": "তরু দত্ত"
+  },
+  {
+   "id": "sarojini-naidu",
+   "nombre": "Sarojini Naidu",
+   "nacimiento": 1879,
+   "muerte": 1949,
+   "paises": [
+    "India"
+   ],
+   "idioma": "en",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q250165",
+   "nombre_original": "সরোজিনী নায়ডু"
+  },
+  {
+   "id": "raja-ali-haji",
+   "nombre": "Raja Ali Haji",
+   "nacimiento": 1808,
+   "muerte": 1873,
+   "paises": [
+    "Indonesia"
+   ],
+   "idioma": "ms",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q7285389",
+   "nombre_original": "راج علي حاج"
+  },
+  {
+   "id": "francisco-balagtas",
+   "nombre": "Francisco Balagtas",
+   "nacimiento": 1788,
+   "muerte": 1862,
+   "paises": [
+    "Filipinas"
+   ],
+   "idioma": "tl",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q983125",
+   "nombre_original": "Francisco Balagtás"
+  },
+  {
+   "id": "pauline-johnson",
+   "nombre": "Pauline Johnson",
+   "nacimiento": 1861,
+   "muerte": 1913,
+   "paises": [
+    "Canadá"
+   ],
+   "idioma": "en",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q2716914",
+   "nombre_original": "Tekahionwake"
+  },
+  {
+   "id": "anonimo-cantares-mexicanos",
+   "nombre": "Anónimo (Cantares mexicanos)",
+   "nacimiento": null,
+   "muerte": 1590,
+   "paises": [
+    "México"
+   ],
+   "idioma": "nah",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q3655671",
+   "nombre_original": "Cuicatl",
+   "vida": [
+    "s. XVI",
+    "16th c."
+   ]
+  },
+  {
+   "id": "yehuda-halevi",
+   "nombre": "Yehudá Haleví",
+   "nacimiento": 1075,
+   "muerte": 1141,
+   "paises": [
+    "España"
+   ],
+   "idioma": "he",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q299200",
+   "nombre_original": "יהודה הלוי"
+  },
+  {
+   "id": "salomon-ibn-gabirol",
+   "nombre": "Salomón ibn Gabirol",
+   "nacimiento": 1021,
+   "muerte": 1058,
+   "paises": [
+    "España"
+   ],
+   "idioma": "he",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q239355",
+   "nombre_original": "שלמה אבן גבירול"
+  },
+  {
+   "id": "jaim-najman-bialik",
+   "nombre": "Jaim Najman Biálik",
+   "nacimiento": 1873,
+   "muerte": 1934,
+   "paises": [
+    "Ucrania"
+   ],
+   "idioma": "he",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q359705",
+   "nombre_original": "חיים נחמן ביאליק"
+  },
+  {
+   "id": "morris-rosenfeld",
+   "nombre": "Morris Rosenfeld",
+   "nacimiento": 1862,
+   "muerte": 1923,
+   "paises": [
+    "Polonia"
+   ],
+   "idioma": "yi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q126519",
+   "nombre_original": "מאָריס ראָזענפֿעלד"
+  },
+  {
+   "id": "constantino-cavafis",
+   "nombre": "Constantino Cavafis",
+   "nacimiento": 1863,
+   "muerte": 1933,
+   "paises": [
+    "Egipto"
+   ],
+   "idioma": "el",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q216980",
+   "nombre_original": "Κωνσταντίνος Καβάφης"
+  },
+  {
+   "id": "dionisio-solomos",
+   "nombre": "Dionisio Solomós",
+   "nacimiento": 1798,
+   "muerte": 1857,
+   "paises": [
+    "Grecia"
+   ],
+   "idioma": "el",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q166172",
+   "nombre_original": "Διονύσιος Σολωμός"
+  },
+  {
+   "id": "adam-mickiewicz",
+   "nombre": "Adam Mickiewicz",
+   "nacimiento": 1798,
+   "muerte": 1855,
+   "paises": [
+    "Polonia"
+   ],
+   "idioma": "pl",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q79822"
+  },
+  {
+   "id": "juliusz-slowacki",
+   "nombre": "Juliusz Słowacki",
+   "nacimiento": 1809,
+   "muerte": 1849,
+   "paises": [
+    "Polonia"
+   ],
+   "idioma": "pl",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q243267"
+  },
+  {
+   "id": "maria-konopnicka",
+   "nombre": "Maria Konopnicka",
+   "nacimiento": 1842,
+   "muerte": 1910,
+   "paises": [
+    "Polonia"
+   ],
+   "idioma": "pl",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q257852"
+  },
+  {
+   "id": "sandor-petofi",
+   "nombre": "Sándor Petőfi",
+   "nacimiento": 1823,
+   "muerte": 1849,
+   "paises": [
+    "Hungría"
+   ],
+   "idioma": "hu",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q81219",
+   "nombre_original": "Petőfi Sándor"
+  },
+  {
+   "id": "mihai-eminescu",
+   "nombre": "Mihai Eminescu",
+   "nacimiento": 1850,
+   "muerte": 1889,
+   "paises": [
+    "Rumania"
+   ],
+   "idioma": "ro",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q184935"
+  },
+  {
+   "id": "hristo-botev",
+   "nombre": "Hristo Botev",
+   "nacimiento": 1848,
+   "muerte": 1876,
+   "paises": [
+    "Bulgaria"
+   ],
+   "idioma": "bg",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q347118",
+   "nombre_original": "Христо Ботев"
+  },
+  {
+   "id": "taras-shevchenko",
+   "nombre": "Tarás Shevchenko",
+   "nacimiento": 1814,
+   "muerte": 1861,
+   "paises": [
+    "Ucrania"
+   ],
+   "idioma": "uk",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q134958",
+   "nombre_original": "Тарас Шевченко"
+  },
+  {
+   "id": "lesia-ukrainka",
+   "nombre": "Lesia Ukrainka",
+   "nacimiento": 1871,
+   "muerte": 1913,
+   "paises": [
+    "Ucrania"
+   ],
+   "idioma": "uk",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q298033",
+   "nombre_original": "Леся Українка"
+  },
+  {
+   "id": "france-preseren",
+   "nombre": "France Prešeren",
+   "nacimiento": 1800,
+   "muerte": 1849,
+   "paises": [
+    "Eslovenia"
+   ],
+   "idioma": "sl",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q1031"
+  },
+  {
+   "id": "vladislav-petkovic-dis",
+   "nombre": "Vladislav Petković Dis",
+   "nacimiento": 1880,
+   "muerte": 1917,
+   "paises": [
+    "Serbia"
+   ],
+   "idioma": "sr",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q1256936",
+   "nombre_original": "Владислав Петковић Дис"
+  },
+  {
+   "id": "vitezslav-halek",
+   "nombre": "Vítězslav Hálek",
+   "nacimiento": 1835,
+   "muerte": 1874,
+   "paises": [
+    "Chequia"
+   ],
+   "idioma": "cs",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q594896"
+  },
+  {
+   "id": "edith-sodergran",
+   "nombre": "Edith Södergran",
+   "nacimiento": 1892,
+   "muerte": 1923,
+   "paises": [
+    "Finlandia"
+   ],
+   "idioma": "sv",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q466595"
+  },
+  {
+   "id": "gustaf-froding",
+   "nombre": "Gustaf Fröding",
+   "nacimiento": 1860,
+   "muerte": 1911,
+   "paises": [
+    "Suecia"
+   ],
+   "idioma": "sv",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q366801"
+  },
+  {
+   "id": "henrik-wergeland",
+   "nombre": "Henrik Wergeland",
+   "nacimiento": 1808,
+   "muerte": 1845,
+   "paises": [
+    "Noruega"
+   ],
+   "idioma": "no",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q351705"
+  },
+  {
+   "id": "sigbjorn-obstfelder",
+   "nombre": "Sigbjørn Obstfelder",
+   "nacimiento": 1866,
+   "muerte": 1900,
+   "paises": [
+    "Noruega"
+   ],
+   "idioma": "no",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q539525"
+  },
+  {
+   "id": "jens-peter-jacobsen",
+   "nombre": "Jens Peter Jacobsen",
+   "nacimiento": 1847,
+   "muerte": 1885,
+   "paises": [
+    "Dinamarca"
+   ],
+   "idioma": "da",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q370246"
+  },
+  {
+   "id": "rosa-gudmundsdottir",
+   "nombre": "Rósa Guðmundsdóttir",
+   "nacimiento": 1795,
+   "muerte": 1855,
+   "paises": [
+    "Islandia"
+   ],
+   "idioma": "is",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q1652684"
+  },
+  {
+   "id": "jonas-hallgrimsson",
+   "nombre": "Jónas Hallgrímsson",
+   "nacimiento": 1807,
+   "muerte": 1845,
+   "paises": [
+    "Islandia"
+   ],
+   "idioma": "is",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q559098"
+  },
+  {
+   "id": "lydia-koidula",
+   "nombre": "Lydia Koidula",
+   "nacimiento": 1843,
+   "muerte": 1886,
+   "paises": [
+    "Estonia"
+   ],
+   "idioma": "et",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q237056"
+  },
+  {
+   "id": "maironis",
+   "nombre": "Maironis",
+   "nacimiento": 1862,
+   "muerte": 1932,
+   "paises": [
+    "Lituania"
+   ],
+   "idioma": "lt",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q738888"
+  },
+  {
+   "id": "eino-leino",
+   "nombre": "Eino Leino",
+   "nacimiento": 1878,
+   "muerte": 1926,
+   "paises": [
+    "Finlandia"
+   ],
+   "idioma": "fi",
+   "ola": 2,
+   "wikidata": "https://www.wikidata.org/wiki/Q360079"
   }
  ],
  "excluidos": [
@@ -36304,6 +36995,396 @@
    "ola": 2
   },
   {
+   "id": "vi-ho-xuan-huong-pastel-de-arroz-que-fl",
+   "titulo": "Bánh trôi nước",
+   "autor": "ho-xuan-huong",
+   "idioma": "vi",
+   "anio": null,
+   "texto": "Thân em vừa trắng lại vừa tròn,\nBảy nổi ba chìm với nước non.\nRắn nát mặc dầu tay kẻ nặn.\nMà em vẫn giữ tấm lòng son.",
+   "fuente": "https://vi.wikisource.org/w/index.php?title=B%C3%A1nh_tr%C3%B4i_n%C6%B0%E1%BB%9Bc&oldid=76694",
+   "pagina_wikisource": "Bánh trôi nước",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1822 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "vi-ba-huyen-thanh-el-paso-de-ngang",
+   "titulo": "Qua đèo Ngang",
+   "autor": "ba-huyen-thanh-quan",
+   "idioma": "vi",
+   "anio": null,
+   "texto": "Bước tới Đèo Ngang, bóng xế tà,\nCỏ cây chen đá, lá chen hoa.\nLom khom dưới núi, tiều vài chú,\nLác đác bên sông, chợ mấy nhà.\nNhớ nước đau lòng con quốc quốc,\nThương nhà mỏi miệng cái gia gia.\nDừng chân đứng lại trời, non, nước,\nMột mảnh tình riêng ta với ta.",
+   "fuente": "https://vi.wikisource.org/w/index.php?title=Qua_%C4%91%C3%A8o_Ngang_%28B%C3%A0_Huy%E1%BB%87n_Thanh_Quan%29&oldid=206450",
+   "pagina_wikisource": "Qua đèo Ngang (Bà Huyện Thanh Quan)",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1848 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "vi-nguyen-khuyen-pesca-de-otono",
+   "titulo": "Thu điếu",
+   "autor": "nguyen-khuyen",
+   "idioma": "vi",
+   "anio": null,
+   "texto": "Ao thu lạnh lẽo nước trong veo,\nMột chiếc thuyền câu bé tẻo teo.\nSóng biếc theo làn hơi gợn tí,\nLá vàng trước gió khẽ đưa vèo.\nTầng mây lơ lửng trời xanh ngắt,\nNgõ trúc quanh co khách vắng teo.\nTựa gối buông cần lâu chẳng được,\nCá đâu đớp động dưới chân bèo.",
+   "fuente": "https://vi.wikisource.org/w/index.php?title=Thu_%C4%91i%E1%BA%BFu&oldid=202422",
+   "pagina_wikisource": "Thu điếu",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1909 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "vi-tran-te-xuong-el-rio-rellenado",
+   "titulo": "Sông Lấp",
+   "autor": "tran-te-xuong",
+   "idioma": "vi",
+   "anio": null,
+   "texto": "Sông kia rày đã nên đồng\nChỗ làm nhà cửa chỗ trồng ngô khoai\nVẳng nghe tiếng ếch bên tai\nGiật mình còn tưởng tiếng ai gọi đò",
+   "fuente": "https://vi.wikisource.org/w/index.php?title=S%C3%B4ng_L%E1%BA%A5p&oldid=50659",
+   "pagina_wikisource": "Sông Lấp",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1907 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "vi-tan-da-la-promesa-del-monte-y",
+   "titulo": "Thề non nước",
+   "autor": "tan-da",
+   "idioma": "vi",
+   "anio": 1920,
+   "texto": "Nước non nặng một nhời thề,\nNước đi đi mãi không về cùng non.\nNhớ nhời nguyện nước thề non,\nNước đi chưa lại, non còn đứng không\nNon cao những ngóng cùng trông,\nSuối khô dòng lệ chờ mong tháng ngày.\nSương mai một nắm hao gầy,\nTóc mây một mái đã đầy tuyết sương!\nGiời tây chiếu bóng tà dương,\nCàng phơi vẻ ngọc nét vàng phôi pha.\nNon cao tuổi vẫn chưa già,\nNon thời nhớ nước, nước mà quên non?\nDẫu rằng sông cạn đá mòn,\nCòn non còn nước hãy còn thề xưa.\nNon xanh đã biết hay chưa?\nNước đi ra bể lại mưa về nguồn.\nNước non hội ngộ còn luôn,\nBảo cho non chớ có buồn làm chi.\nNước kia dù hãy còn đi,\nNgàn dâu xanh biếc non thì cứ vui\nNghìn năm giao ước kết đôi,\nNon non nước nước chưa nguôi nhời thề.",
+   "fuente": "https://vi.wikisource.org/w/index.php?title=Th%E1%BB%81_non_n%C6%B0%E1%BB%9Bc_%28th%C6%A1%29&oldid=99130",
+   "pagina_wikisource": "Thề non nước (thơ)",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1920 (Estados Unidos: antes de 1931); murió en 1939 (México: murió antes de 1952; Vietnam: vida más 50 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "vi-nguyen-du-la-historia-de-kieu-co",
+   "titulo": "Truyện Kiều (mở đầu)",
+   "autor": "nguyen-du",
+   "idioma": "vi",
+   "anio": null,
+   "texto": "Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo là ghét nhau.\nTrải qua một cuộc bể dâu,\nNhững điều trông thấy mà đau đớn lòng.\nLạ gì bỉ sắc tư phong,\nTrời xanh quen thói má hồng đánh ghen.\nCảo thơm lần giở trước đèn,\nPhong tình cổ lục còn truyền sử xanh.",
+   "fuente": "https://vi.wikisource.org/w/index.php?title=Truy%E1%BB%87n_Ki%E1%BB%81u&oldid=206607",
+   "pagina_wikisource": "Truyện Kiều",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1820 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ko-chong-mongju-un-corazon-leal",
+   "titulo": "단심가",
+   "autor": "chong-mongju",
+   "idioma": "ko",
+   "anio": null,
+   "texto": "이 몸이 주거주거 一百番 고쳐 주거\n白骨이 塵土ㅣ 되여 넉시라도 잇고 업고\n님 向ᄒᆞᆫ 一片丹心이야 가싈 줄이 이시랴",
+   "fuente": "https://ko.wikisource.org/w/index.php?title=%EB%8B%A8%EC%8B%AC%EA%B0%80&oldid=430428",
+   "pagina_wikisource": "단심가",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1392 (México: vida del autor más 100 años); Cheonggu yeongeon, 1728. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ko-hwang-jini-la-noche-mas-larga",
+   "titulo": "동짓달 기나긴 밤을",
+   "autor": "hwang-jini",
+   "idioma": "ko",
+   "anio": null,
+   "texto": "冬至ㅅᄃᆞᆯ 기나긴 밤을 한허리를 버혀 내여\n春風 니불 아레 서리서리 너헛다가\n어론 님 오신 날 밤이여든 구뷔구뷔 펴리라",
+   "fuente": "https://ko.wikisource.org/w/index.php?title=%EB%8F%99%EC%A7%93%EB%8B%AC_%EA%B8%B0%EB%82%98%EA%B8%B4_%EB%B0%A4%EC%9D%84&oldid=459956",
+   "pagina_wikisource": "동짓달 기나긴 밤을",
+   "escaneo": null,
+   "licencia": "Dominio público: el autor vivió en el siglo XVI (México: vida del autor más 100 años); Cheonggu yeongeon, 1728. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ko-kim-sowol-azaleas",
+   "titulo": "진달래꽃",
+   "autor": "kim-sowol",
+   "idioma": "ko",
+   "anio": 1925,
+   "texto": "나 보기가 역겨워\n가실 때에는\n말없이 고이 보내드리오리다.\n\n영변(寧邊)에 약산(藥山)\n진달래꽃\n아름따다 가실 길에 뿌리오리다.\n\n가시는 걸음 걸음\n놓인 그 꽃을\n사뿐히 즈려밟고 가시옵소서.\n\n나 보기가 역겨워\n가실 때에는\n죽어도 아니 눈물 흘리오리다.",
+   "fuente": "https://ko.wikisource.org/w/index.php?title=%EC%A7%84%EB%8B%AC%EB%9E%98%EA%BD%83_%28%EC%8B%9C%EC%A7%91%29/%EC%A7%84%EB%8B%AC%EB%9E%98%EA%BD%83&oldid=430575",
+   "pagina_wikisource": "진달래꽃 (시집)/진달래꽃",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1925 (Estados Unidos: antes de 1931); murió en 1934 (México: murió antes de 1952; Corea: murió antes de 1963). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ko-kim-sowol-mama-hermana",
+   "titulo": "엄마야 누나야",
+   "autor": "kim-sowol",
+   "idioma": "ko",
+   "anio": 1922,
+   "texto": "엄마야 누나야 강변 살자,\n뜰에는 반짝는 금모래빛,\n뒷문 밖에는 갈잎의 노래\n엄마야 누나야 강변 살자.",
+   "fuente": "https://ko.wikisource.org/w/index.php?title=%EC%A7%84%EB%8B%AC%EB%9E%98%EA%BD%83_%28%EC%8B%9C%EC%A7%91%29/%EC%97%84%EB%A7%88%EC%95%BC_%EB%88%84%EB%82%98%EC%95%BC&oldid=203761",
+   "pagina_wikisource": "진달래꽃 (시집)/엄마야 누나야",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1922 (Estados Unidos: antes de 1931); murió en 1934 (México: murió antes de 1952; Corea: murió antes de 1963). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ko-han-yong-un-el-silencio-de-mi-amor",
+   "titulo": "님의 침묵",
+   "autor": "han-yong-un",
+   "idioma": "ko",
+   "anio": 1926,
+   "texto": "임은 갔습니다. 아아, 사랑하는 나의 임은 갔습니다.\n푸른 산빛을 깨치고 단풍나무 숲을 향하여 난 작은 길을 걸어서 차마 떨치고 갔습니다.\n황금의 꽃같이 굳고 빛나던 옛 맹세는 차디찬 티끌이 되어서 한숨의 미풍에 날아갔습니다.\n날카로운 첫키스의 추억은 나의 운명의 지침을 돌려 놓고 뒷걸음쳐서 사라졌습니다.\n나는 향기로운 임의 말소리에 귀먹고 꽃다운 임의 얼굴에 눈멀었습니다.\n사랑도 사람의 일이라 만날 때에 미리 떠날 것을 염려하고 경계하지 않는 것은 아니지만 이별은 뜻밖의 일이 되고 놀란 가슴은 새로운 슬픔에 터집니다.\n그러나 이별을 쓸데없는 눈물의 원천을 만들고 마는 것은 스스로 사랑을 깨치는 것인줄 아는 까닭에 걷잡을 수 없는 슬픔의 힘을 옮겨서 새 희망의 정수박이에 들이부었습니다.\n우리는 만날 때에 떠날 것을 염려하는 것과 같이 떠날 때에 다시 만날 것을 믿습니다. 아아, 임은 갔지만은 나는 임을 보내지 아니하였습니다.\n제 곡조를 못 이기는 사랑의 노래는 임의 침묵을 휩싸고 돕니다.",
+   "fuente": "https://ko.wikisource.org/w/index.php?title=%EB%8B%98%EC%9D%98_%EC%B9%A8%EB%AC%B5/%EB%8B%98%EC%9D%98_%EC%B9%A8%EB%AC%B5&oldid=430576",
+   "pagina_wikisource": "님의 침묵/님의 침묵",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1926 (Estados Unidos: antes de 1931); murió en 1944 (México: murió antes de 1952; Corea: murió antes de 1963). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ja-ono-no-komachi-el-color-de-las-flores",
+   "titulo": "花の色は",
+   "autor": "ono-no-komachi",
+   "idioma": "ja",
+   "anio": null,
+   "texto": "花の色は\nうつりにけりな\nいたつらに\nわか身世にふる\nなかめせしまに",
+   "fuente": "https://ja.wikisource.org/w/index.php?title=%E5%8F%A4%E4%BB%8A%E5%92%8C%E6%AD%8C%E9%9B%86/%E5%B7%BB%E4%BA%8C&oldid=132761",
+   "pagina_wikisource": "古今和歌集/巻二",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 900 (México: vida del autor más 100 años); Kokin wakashu, libro II, 113. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ja-matsuo-basho-cuatro-haikus-del-cami",
+   "titulo": "おくのほそ道 四句",
+   "autor": "matsuo-basho",
+   "idioma": "ja",
+   "anio": null,
+   "texto": "行春や\n鳥は啼き\n魚の目は泪\n\n夏草や\n兵どもが\n夢の跡\n\n五月雨を\nあつめて早し\n最上川\n\nあら海や\n佐渡に橫たふ\n天河",
+   "fuente": "https://ja.wikisource.org/w/index.php?title=%E3%81%8A%E3%81%8F%E3%81%AE%E3%81%BB%E3%81%9D%E9%81%93&oldid=249504",
+   "pagina_wikisource": "おくのほそ道",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1694 (México: vida del autor más 100 años); Oku no hosomichi, 1702. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ja-takuboku-ishik-cuatro-tankas-de-un-pu",
+   "titulo": "一握の砂 四首",
+   "autor": "takuboku-ishikawa",
+   "idioma": "ja",
+   "anio": null,
+   "texto": "東海の小島の磯の白砂に\nわれ泣きぬれて\n蟹とたはむる\n\n砂山の砂に腹這ひ\n初恋の\nいたみを遠くおもひ出づる日\n\nいのちなき砂のかなしさよ\nさらさらと\n握れば指のあひだより落つ\n\nたはむれに母を背負ひて\nそのあまり軽きに泣きて\n三歩あゆまず",
+   "fuente": "https://ja.wikisource.org/w/index.php?title=%E4%B8%80%E6%8F%A1%E3%81%AE%E7%A0%82&oldid=184104",
+   "pagina_wikisource": "一握の砂",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1912 (México: vida del autor más 100 años); Ichiaku no suna, 1910. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ja-toson-shimazak-primer-amor",
+   "titulo": "初恋",
+   "autor": "toson-shimazaki",
+   "idioma": "ja",
+   "anio": 1897,
+   "texto": "まだあげ初めし前髪の\n林檎のもとに見えしとき\n前にさしたる花櫛の\n花ある君と思ひけり\n\nやさしく白き手をのべて\n林檎をわれにあたへしは\n薄紅の秋の実に\n人こひ初めしはじめなり\n\nわがこゝろなきためいきの\nその髪の毛にかゝるとき\nたのしき恋の盃を\n君が情に酌みしかな\n\n林檎畑の樹の下に\nおのづからなる細道は\n誰が踏みそめしかたみぞと\n問ひたまふこそこひしけれ",
+   "fuente": "https://ja.wikisource.org/w/index.php?title=%E8%8B%A5%E8%8F%9C%E9%9B%86&oldid=144157",
+   "pagina_wikisource": "若菜集",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1897 (Estados Unidos: antes de 1931); murió en 1943 (México: murió antes de 1952; Japón: murió antes de 1968). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ta-andal-tiruppavai-primer-dia",
+   "titulo": "திருப்பாவை 1",
+   "autor": "andal",
+   "idioma": "ta",
+   "anio": null,
+   "texto": "மார்கழித் திங்கள் மதிநிறைந்த நன்னாளால்\nநீராடப் போதுவீர்! போதுமினோ ,நேரிழையீர்!\nசீர்மல்கும் ஆய்ப்பாடிச் செல்வச் சிறுமீர்காள்!\nகூர்வேல் கொடுந்தொழிலன் நந்தகோ பன்குமரன்\nஏரார்ந்த கண்ணி யசோதை இளஞ்சிங்கம்\nகார்மேனிச் செங்கண் கதிர்மதியம் போல்முகத்தான்\nநாரா யணனே நமக்கே பறைதருவான்\nபாரோர் புகழப் படிந்தேலோர் எம்பாவாய்!",
+   "fuente": "https://ta.wikisource.org/w/index.php?title=%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B5%E0%AF%88&oldid=1526476",
+   "pagina_wikisource": "திருப்பாவை",
+   "escaneo": null,
+   "licencia": "Dominio público: el autor vivió en el siglo VIII (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ta-avvaiyar-el-abecedario-de-avvai",
+   "titulo": "ஆத்திசூடி (தொடக்கம்)",
+   "autor": "avvaiyar",
+   "idioma": "ta",
+   "anio": null,
+   "texto": "அறம் செய விரும்பு\nஆறுவது சினம்\nஇயல்வது கரவேல்\nஈவது விலக்கேல்\nஉடையது விளம்பேல்\nஊக்கமது கைவிடேல்\nஎண் எழுத்து இகழேல்\nஏற்பது இகழ்ச்சி\nஐயம் இட்டு உண்\nஒப்புரவு ஒழுகு\nஓதுவது ஒழியேல்\nஔவியம் பேசேல்\nஅஃகம் சுருக்கேல்",
+   "fuente": "https://ta.wikisource.org/w/index.php?title=%E0%AE%86%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%9A%E0%AF%82%E0%AE%9F%E0%AE%BF&oldid=1731286",
+   "pagina_wikisource": "ஆத்திசூடி",
+   "escaneo": null,
+   "licencia": "Dominio público: el autor vivió en el siglo XII (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "sa-bhartrihari-dos-estrofas-del-nitis",
+   "titulo": "नीतिशतकम् (द्वौ श्लोकौ)",
+   "autor": "bhartrihari",
+   "idioma": "sa",
+   "anio": null,
+   "texto": "यां चिन्तयामि सततं मयि सा विरक्ता\nसाऽप्यन्यमिच्छति जनं स जनोऽन्यसक्तः ।\nअस्मत्कृते तु परिशुष्यति काचिदन्या\nधिक्ताञ्च तञ्चमदनञ्च इमाञ्च माञ्च ॥\n\nलभेत सिकतासुतैलमपि यत्नतः पीडयन्\nपिबेच्च मृगतृष्णिकासु सलिलं पिपासार्दितः ।\nकदाचिदपि पर्यटन् शशविषाणमासादयेत्\nन तु प्रतिनिविष्टमूर्खजनचित्तमाराधयेत् ॥४॥",
+   "fuente": "https://sa.wikisource.org/w/index.php?title=%E0%A4%A8%E0%A5%80%E0%A4%A4%E0%A4%BF%E0%A4%B6%E0%A4%A4%E0%A4%95%E0%A4%AE%E0%A5%8D&oldid=417785",
+   "pagina_wikisource": "नीतिशतकम्",
+   "escaneo": null,
+   "licencia": "Dominio público: el autor vivió en el siglo V–VI (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "hi-kabir-maya-la-ilusion-tres-d",
+   "titulo": "माया कौ अंग (तीन साखी)",
+   "autor": "kabir",
+   "idioma": "hi",
+   "anio": null,
+   "texto": "कबीर माया पापणीं, फंध ले बैठी हाटि।\nसब जग तौ फंधै पड्या, गया कबीरा काटि॥२॥\n\nकबीर माया मोहनी, मोहे जांण सुजांण।\nभागां ही छूटै नहीं, भरि भरि मारै बांण॥६॥\n\nकबीर माया मोहनी, सब जग घाल्या घाँणि।\nकोई एक जन ऊबरै, जिन तोड़ी कुल की कांणि॥८॥",
+   "fuente": "https://hi.wikisource.org/w/index.php?title=%E0%A4%95%E0%A4%AC%E0%A5%80%E0%A4%B0_%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%82%E0%A4%A5%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80/%28%E0%A5%A7%E0%A5%AC%29_%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A5%8C_%E0%A4%85%E0%A4%82%E0%A4%97&oldid=640279",
+   "pagina_wikisource": "कबीर ग्रंथावली/(१६) माया कौ अंग",
+   "escaneo": null,
+   "licencia": "Dominio público: el autor vivió en el siglo XV (México: vida del autor más 100 años); Kabir Granthavali. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "bn-rabindranath-t-donde-la-mente-no-tien",
+   "titulo": "চিত্ত যেথা ভয়শূন্য",
+   "autor": "rabindranath-tagore",
+   "idioma": "bn",
+   "anio": 1901,
+   "texto": "চিত্ত যেথা ভয়শূন্য, উচ্চ যেথা শির,\nজ্ঞান যেথা মুক্ত, যেথা গৃহের প্রাচীর\nআপন প্রাঙ্গণতলে দিবসশর্বরী\nবসুধারে রাখে নাই খণ্ড ক্ষুদ্র করি,\nযেথা বাক্য হৃদয়ের উৎসমুখ হতে\nউচ্ছ্বসিয়া উঠে, যেথা নির্বারিত স্রোতে\nদেশে দেশে দিশে দিশে কর্মধারা ধায়\nঅজস্র সহস্রবিধ চরিতার্থতায়—\n\nযেথা তুচ্ছ আচারের মরুবালুরাশি\nবিচারের স্রোতঃপথ ফেলে নাই গ্রাসি,\nপৌরুষেরে করে নি শতধা; নিত্য যেথা\nতুমি সর্ব কর্ম চিন্তা আনন্দের নেতা—\n\nনিজ হস্তে নির্দয় আঘাত করি, পিতঃ,\nভারতেরে সেই স্বর্গে করো জাগরিত।",
+   "fuente": "https://bn.wikisource.org/w/index.php?title=%E0%A6%A8%E0%A7%88%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%8D%E0%A6%AF_%28%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%29/%E0%A7%AD%E0%A7%A8&oldid=2004854",
+   "pagina_wikisource": "নৈবেদ্য (রবীন্দ্রনাথ ঠাকুর)/৭২",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1901 (Estados Unidos: antes de 1931); murió en 1941 (México: murió antes de 1952; India: vida más 60 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ur-ghalib-es-un-corazon-no-ladri",
+   "titulo": "دل ہی تو ہے نہ سنگ و خشت (انتخاب)",
+   "autor": "ghalib",
+   "idioma": "ur",
+   "anio": null,
+   "texto": "دل ہی تو ہے نہ سنگ و خشت، درد سے بھر نہ آئے کیوں؟\nروئیں گے ہم ہزار بار، کوئی ہمیں ستائے کیوں؟\n\nدَیر نہیں، حرم نہیں، در نہیں، آستاں نہیں\nبیٹھے ہیں رہ گزر پہ ہم، غیر ہمیں اُٹھائے کیوں؟\n\nقیدِ حیات و بندِ غم اصل میں دونوں ایک ہیں\nموت سے پہلے آدمی غم سے نجات پائے کیوں؟\n\nغالبؔ خستہ کے بغیر کون سے کام بند ہیں\nروئیے زار زار کیا؟ کیجیے ہائے ہائے کیوں؟",
+   "fuente": "https://ur.wikisource.org/w/index.php?title=%D8%AF%D9%84_%DB%81%DB%8C_%D8%AA%D9%88_%DB%81%DB%92_%D9%86%DB%81_%D8%B3%D9%86%DA%AF_%D9%88_%D8%AE%D8%B4%D8%AA_%D8%AF%D8%B1%D8%AF_%D8%B3%DB%92_%D8%A8%DA%BE%D8%B1_%D9%86%DB%81_%D8%A2%D8%A6%DB%92_%DA%A9%DB%8C%D9%88%DA%BA&oldid=10491",
+   "pagina_wikisource": "دل ہی تو ہے نہ سنگ و خشت درد سے بھر نہ آئے کیوں",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1869 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ms-raja-ali-haji-gurindam-de-los-doce-p",
+   "titulo": "Gurindam Dua Belas, pasal I",
+   "autor": "raja-ali-haji",
+   "idioma": "ms",
+   "anio": null,
+   "texto": "Barang siapa tiada memegang agama,\nsekali-kali tiada boleh dibilangkan nama.\nBarang siapa mengenal yang empat,\nmaka ia itulah orang yang ma'rifat.\nBarang siapa mengenal Allah,\nsuruh dan tegahnya tiada ia menyalah.\nBarang siapa mengenal diri,\nmaka telah mengenal akan Tuhan yang bahri.\nBarang siapa mengenal dunia,\ntahulah ia barang yang teperdaya.\nBarang siapa mengenal akhirat,\ntahulah Ia dunia mudarat.",
+   "fuente": "https://id.wikisource.org/w/index.php?title=Gurindam_Dua_Belas&oldid=331329",
+   "pagina_wikisource": "Gurindam Dua Belas",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1873 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "tl-francisco-bala-florante-y-laura-comie",
+   "titulo": "Florante at Laura (pasimula)",
+   "autor": "francisco-balagtas",
+   "idioma": "tl",
+   "anio": null,
+   "texto": "Sa isang madilím gúbat na mapanglao\ndauag na matinic, ay ualáng pag-itan,\nhalos naghihirap ang cay Febong silang\ndumalao sa loob na lubhang masucal.\n\nMalalaquing cahoy ang inihahandóg\npauang dalamhati, cahapisa,t, lungcót\nhuni pa ng̃ ibon, ay nacalulunos\nsa lalong matimpi,t, nagsasayáng loob.\n\nTanáng mga baguing, na namimilipit\nsa sangá ng cahoy, ay balót ng̃ tinic\nmay bulo ang bung̃a,t, nagbibigay sáquit\nsa cangino pa máng sumagi,t, málapit.\n\nAng mg̃a bulaclac ng̃ nag tayong cahoy\npinaca-pamuting nag ungós sa dahon\npauang culay lucsa, at naquiqui ayon\nsa nacaliliong masangsang na amoy.",
+   "fuente": "https://tl.wikisource.org/w/index.php?title=Florante_at_Laura/Pun%C3%B2_Nang_Salit%C3%A2&oldid=2471",
+   "pagina_wikisource": "Florante at Laura/Punò Nang Salitâ",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1862 (México: vida del autor más 100 años); edición de 1853. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "he-yehuda-halevi-mi-corazon-esta-en-ori",
+   "titulo": "לבי במזרח",
+   "autor": "yehuda-halevi",
+   "idioma": "he",
+   "anio": null,
+   "texto": "לִבִּי בְמִזְרָח וְאָנֹכִי בְּסוֹף מַעֲרָב\nאֵיךְ אֶטְעֲמָה אֵת אֲשֶׁר אֹכַל וְאֵיךְ יֶעֱרָב\nאֵיכָה אֲשַׁלֵּם נְדָרַי וָאֱסָרַי, בְּעוֹד\nצִיּוֹן בְּחֶבֶל אֱדוֹם וַאֲנִי בְּכֶבֶל עֲרָב\nיֵקַל בְּעֵינַי עֲזֹב כָּל טוּב סְפָרַד, כְּמוֹ\nיֵקַר בְּעֵינַי רְאוֹת עַפְרוֹת דְּבִיר נֶחֱרָב.",
+   "fuente": "https://he.wikisource.org/w/index.php?title=%D7%9C%D7%91%D7%99_%D7%91%D7%9E%D7%96%D7%A8%D7%97&oldid=2949288",
+   "pagina_wikisource": "לבי במזרח",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1141 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "he-salomon-ibn-ga-al-alba-te-busco",
+   "titulo": "שחר אבקשך",
+   "autor": "salomon-ibn-gabirol",
+   "idioma": "he",
+   "anio": null,
+   "texto": "שַׁחַר אֲבַקֶּשְׁךָ צוּרִי וּמִשְׂגַּבִּי\nאֶעְרֹךְ לְפָנֶיךָ שַׁחְרִי וְגַם עַרְבִי\n\nלִפְנֵי גְדֻלָּתְךָ אֶעְמֹד וְאֶבָּהֵל\nכִּי עֵינְךָ תִרְאֶה כָּל מַחְשְׁבוֹת לִבִּי\n\nמַה זֶּה אֲשֶׁר יוּכַל הַלֵּב וְהַלָּשׁוֹן\nלַעְשׂוֹת, וּמַה כֹּחַ רוּחִי בְּתוֹךְ קִרְבִּי\n\nהִנֵּה לְךָ תִּיטַב זִמְרַת אֱנוֹשׁ, עַל כֵּן\nאוֹדְךָ, בְּעוֹד תִּהְיֶה נִשְׁמַת אֱלוֹהַּ בִּי.",
+   "fuente": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%97%D7%A8_%D7%90%D7%91%D7%A7%D7%A9%D7%9A&oldid=3103104",
+   "pagina_wikisource": "שחר אבקשך",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1058 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "he-jaim-najman-bi-meteme-bajo-tu-ala",
+   "titulo": "הכניסיני תחת כנפך",
+   "autor": "jaim-najman-bialik",
+   "idioma": "he",
+   "anio": 1905,
+   "texto": "הַכְנִיסִינִי תַּחַת כְּנָפֵךְ,\nוַהֲיִי לִי אֵם וְאָחוֹת,\nוִיהִי חֵיקֵךְ מִקְלַט רֹאשִׁי,\nקַן־תְּפִלּוֹתַי הַנִּדָּחוֹת.\n\nוּבְעֵת רַחֲמִים, בֵּין־הַשְּׁמָשׁוֹת,\nשְׁחִי וַאֲגַל לָךְ סוֹד יִסּוּרָי:\nאוֹמְרִים, יֵשׁ בָּעוֹלָם נְעוּרִים –\nהֵיכָן נְעוּרָי?\n\nוְעוֹד רָז אֶחָד לָךְ אֶתְוַדֶּה:\nנַפְשִׁי נִשְׂרְפָה בְלַהֲבָהּ;\nאוֹמְרִים, אַהֲבָה יֵשׁ בָּעוֹלָם –\nמַה־זֹּאת אַהֲבָה?\n\nהַכּוֹכָבִים רִמּוּ אוֹתִי,\nהָיָה חֲלוֹם – אַךְ גַּם הוּא עָבָר;\nעַתָּה אֵין לִי כְלוּם בָּעוֹלָם –\nאֵין לִי דָבָר.\n\nהַכְנִיסִינִי תַּחַת כְּנָפֵךְ,\nוַהֲיִי לִי אֵם וְאָחוֹת,\nוִיהִי חֵיקֵךְ מִקְלַט רֹאשִׁי,\nקַן־תְּפִלּוֹתַי הַנִּדָּחוֹת.",
+   "fuente": "https://he.wikisource.org/w/index.php?title=%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%99%D7%A0%D7%99_%D7%AA%D7%97%D7%AA_%D7%9B%D7%A0%D7%A4%D7%9A&oldid=479330",
+   "pagina_wikisource": "הכניסיני תחת כנפך",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1905 (Estados Unidos: antes de 1931); murió en 1934 (México: murió antes de 1952; vida más 70 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "yi-morris-rosenfe-mi-nino-fragmento",
+   "titulo": "מיין יינגעלע (פראגמענט)",
+   "autor": "morris-rosenfeld",
+   "idioma": "yi",
+   "anio": null,
+   "texto": "איך האב א קליינעם יינגעלע,\nא זונעלע גאר פיין.\nווען איך דערזע אים, דאכט זיך מיר,\nדי גאנצע וועלט איז מיין.\n\nנאר זעלטן, זעלטן, זע איך אים,\nמיין שיינעם, ווען ער וואכט.\nאיך טרעף אים תמיד שלאפענדיק,\nאיך זע אים נאר ביינאכט.\n\nדי ארבעט טרייבט מיך פרי ארויס,\nאון לאזט מיך שפעט צוריק.\nאָ, פרעמד איז מיר מיין אייגן לייב,\nאָ, פרעמד מיין קינדס א בליק!\n\nאיך קום צעקלעמטערהייט אהיים,\nאין פינצערנישט געהילט.\nמיין בלייכע פרוי דערציילט מיר באלד,\nווי פיין דאס קינד זיך שפילט.\n\nאיך בלייב צעווייטיקט און צעקלעמט,\nפארביטערט, און איך קלער:\nווען דו וואכסט אויף א מאל, מיין קינד,\nגעפינסטו מיך נישט מער.",
+   "fuente": "https://yi.wikisource.org/w/index.php?title=%D7%9E%D7%99%D7%99%D7%9F_%D7%99%D7%99%D7%A0%D7%92%D7%A2%D7%9C%D7%A2&oldid=20231",
+   "pagina_wikisource": "מיין יינגעלע",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1923 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "el-constantino-ca-murallas",
+   "titulo": "Τείχη",
+   "autor": "constantino-cavafis",
+   "idioma": "el",
+   "anio": 1926,
+   "texto": "Χωρὶς περίσκεψιν, χωρὶς λύπην, χωρὶς αἰδὼ\nμεγάλα κ’ ὑψηλὰ τριγύρω μου ἔκτισαν τείχη.\n\nΚαὶ κάθομαι καὶ ἀπελπίζομαι τώρα ἐδῶ.\nἌλλο δὲν σκέπτομαι: τὸν νοῦν μου τρώγει αὐτὴ ἡ τύχη.\n\nδιότι πράγματα πολλὰ ἔξω νὰ κάμω εἶχον.\nἊ ὅταν ἔκτιζαν τὰ τείχη πῶς νὰ μὴν προσέξω.\n\nἈλλὰ δὲν ἄκουσα ποτὲ κρότον κτιστῶν ἢ ἦχον.\nἈνεπαισθήτως μ’ ἔκλεισαν ἀπὸ τὸν κόσμον ἔξω.",
+   "fuente": "https://el.wikisource.org/w/index.php?title=%CE%A4%CE%B5%CE%AF%CF%87%CE%B7&oldid=107073",
+   "pagina_wikisource": "Τείχη",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1926 (Estados Unidos: antes de 1931); murió en 1933 (México: murió antes de 1952; Egipto: vida más 50 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "el-constantino-ca-velas",
+   "titulo": "Κεριά",
+   "autor": "constantino-cavafis",
+   "idioma": "el",
+   "anio": 1926,
+   "texto": "Τοῦ μέλλοντος ἡ μέρες στέκοντ’ ἐμπροστά μας\nσὰν μιὰ σειρὰ κεράκια ἀναμένα —\nχρυσᾶ, ζεστὰ, καὶ ζωηρὰ κεράκια.\n\nἩ περασμένες μέρες πίσω μένουν,\nμιὰ θλιβερὴ σειρὰ κεριῶν σβυσμένων·\nτὰ πιὸ κοντὰ βγάζουν καπνὸν ἀκόμη,\nκρύα κεριά, λυωμένα, καὶ κυρτά.\n\nΔὲν θέλω νὰ τὰ βλέπω· μὲ λυπεῖ ἡ μορφή των,\nκαὶ μὲ λυπεῖ τὸ πρῶτο φῶς των νὰ θυμοῦμαι.\nἘμπρὸς κυττάζω τ’ ἀναμένα μου κεριά.\nΔὲν θέλω νὰ γυρίσω νὰ μὴ δῶ καὶ φρίξω\nτί γρήγορα ποῦ ἡ σκοτεινὴ γραμμὴ μακραίνει,\nτί γρήγορα ποῦ τὰ σβυστὰ κεριὰ πληθαίνουν.",
+   "fuente": "https://el.wikisource.org/w/index.php?title=%CE%9A%CE%B5%CF%81%CE%B9%CE%AC&oldid=107070",
+   "pagina_wikisource": "Κεριά",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1926 (Estados Unidos: antes de 1931); murió en 1933 (México: murió antes de 1952; Egipto: vida más 50 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "el-dionisio-solom-la-destruccion-de-psar",
+   "titulo": "Η καταστροφή των Ψαρών",
+   "autor": "dionisio-solomos",
+   "idioma": "el",
+   "anio": null,
+   "texto": "Στῶν Ψαρῶν τὴν ὁλόμαυρη ράχη\nπερπατώντας ἡ Δόξα μονάχη,\nμελετᾶ τὰ λαμπρὰ παλληκάρια,\nκαὶ στὴν κόμη στεφάνη φορεῖ,\nκαμωμένο ἀπὸ λίγα χορτάρια,\nποὺ εἶχαν μείνει στὴν ἔρημη γῆ.",
+   "fuente": "https://el.wikisource.org/w/index.php?title=%CE%97_%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CF%84%CF%81%CE%BF%CF%86%CE%AE_%CF%84%CF%89%CE%BD_%CE%A8%CE%B1%CF%81%CF%8E%CE%BD&oldid=157438",
+   "pagina_wikisource": "Η καταστροφή των Ψαρών",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1857 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
    "id": "en-anne-glenny-wi-el-amor",
    "titulo": "L'Amour",
    "autor": "anne-glenny-wilson",
@@ -36967,6 +38048,45 @@
    "ola": 2
   },
   {
+   "id": "en-toru-dutt-nuestra-casuarina-frag",
+   "titulo": "Our Casuarina Tree (excerpt)",
+   "autor": "toru-dutt",
+   "idioma": "en",
+   "anio": null,
+   "texto": "Like a huge Python, winding round and round\nThe rugged trunk, indented deep with scars,\nUp to its very summit near the stars,\nA creeper climbs, in whose embraces bound\nNo other tree could live. But gallantly\nThe giant wears the scarf, and flowers are hung\nIn crimson clusters all the boughs among,\nWhereon all day are gathered bird and bee;\nAnd oft at nights the garden overflows\nWith one sweet song that seems to have no close,\nSung darkling from our tree, while men repose.\n\nBut not because of its magnificence\nDear is the Casuarina to my soul:\nBeneath it we have played; though years may roll,\nO sweet companions, loved with love intense.\nFor your sakes, shall the tree be ever dear!\nBlent with your images, it shall arise\nIn memory, till the hot tears blind mine eyes!\nWhat is that dirge-like murmur that I hear\nLike the sea breaking on a shingle-beach?\nIt is the tree's lament, an eerie speech\nThat haply to the unknown land may reach.",
+   "fuente": "https://en.wikisource.org/w/index.php?title=Ancient_Ballads_and_Legends_of_Hindustan/Our_Casuarina_Tree&oldid=15486102",
+   "pagina_wikisource": "Ancient Ballads and Legends of Hindustan/Our Casuarina Tree",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1877 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "en-sarojini-naidu-los-tejedores-de-la-in",
+   "titulo": "Indian Weavers",
+   "autor": "sarojini-naidu",
+   "idioma": "en",
+   "anio": 1905,
+   "texto": "Weavers, weaving at break of day,\nWhy do you weave a garment so gay? . . .\nBlue as the wing of a halcyon wild,\nWe weave the robes of a new-born child.\n\nWeavers, weaving at fall of night,\nWhy do you weave a garment so bright? . . .\nLike the plumes of a peacock, purple and green,\nWe weave the marriage-veils of a queen.\n\nWeavers, weaving solemn and still.\nWhat do you weave in the moonlight chill? . . .\nWhite as a feather and white as a cloud,\nWe weave a dead man's funeral shroud.",
+   "fuente": "https://en.wikisource.org/w/index.php?title=The_Golden_Threshold/Folk_Songs/Indian_Weavers&oldid=4846648",
+   "pagina_wikisource": "The Golden Threshold/Folk Songs/Indian Weavers",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1905 (Estados Unidos: antes de 1931); murió en 1949 (México: murió antes de 1952; India: vida más 60 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "en-pauline-johnso-la-cancion-que-canta-m",
+   "titulo": "The Song My Paddle Sings (excerpt)",
+   "autor": "pauline-johnson",
+   "idioma": "en",
+   "anio": null,
+   "texto": "West wind, blow from your prairie nest,\nBlow from the mountains, blow from the west.\nThe sail is idle, the sailor too;\nO! wind of the west, we wait for you.\nBlow, blow!\nI have wooed you so,\nBut never a favour you bestow.\nYou rock your cradle the hills between,\nBut scorn to notice my white lateen.\n\nI stow the sail, unship the mast:\nI wooed you long but my wooing's past;\nMy paddle will lull you into rest.\nO! drowsy wind of the drowsy west,\nSleep, sleep,\nBy your mountain steep,\nOr down where the prairie grasses sweep!\nNow fold in slumber your laggard wings,\nFor soft is the song my paddle sings.\n\nAugust is laughing across the sky,\nLaughing while paddle, canoe and I,\nDrift, drift,\nWhere the hills uplift\nOn either side of the current swift.",
+   "fuente": "https://en.wikisource.org/w/index.php?title=Flint_and_Feather_%281914%29/Part_1/The_Song_my_Paddle_Sings&oldid=14491296",
+   "pagina_wikisource": "Flint and Feather (1914)/Part 1/The Song my Paddle Sings",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1913 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
    "id": "es-cesar-vallejo-los-heraldos-negros",
    "titulo": "Los heraldos negros",
    "autor": "cesar-vallejo",
@@ -37370,6 +38490,149 @@
    "ola": 2
   },
   {
+   "id": "pl-adam-mickiewic-las-estepas-de-akerman",
+   "titulo": "Stepy akermańskie",
+   "autor": "adam-mickiewicz",
+   "idioma": "pl",
+   "anio": null,
+   "texto": "Wpłynąłem na suchego przestwór Oceanu,\nWóz nurza się w zieloność i jak łódka brodzi,\nŚród fali łąk szumiących, śród kwiatów powodzi,\nOmijam koralowe ostrowy burzanu.\n\nJuż mrok zapada, nigdzie drogi ni kurhanu;\nPatrzę w niebo, gwiazd szukam przewodniczek łodzi;\nTam zdala błyszczy obłok? tam jutrzenka wschodzi?\nTo błyszczy Dniestr, to weszła lampa Akermanu.\n\nStójmy! — jak cicho! — słyszę ciągnące żórawie,\nKtórychby nie dościgły źrenice sokoła;\nSłyszę kędy się motyl kołysa na trawie,\n\nKędy wąż śliską piersią dotyka się zioła.\nW takiéj ciszy! — tak ucho natężam ciekawie,\nŻe słyszałbym głos z Litwy, — jedźmy, nikt nie woła.",
+   "fuente": "https://pl.wikisource.org/w/index.php?title=Sonety_Adama_Mickiewicza/Stepy_akerma%C5%84skie&oldid=3287599",
+   "pagina_wikisource": "Sonety Adama Mickiewicza/Stepy akermańskie",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1855 (México: vida del autor más 100 años); Moscú, 1826. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "pl-juliusz-slowac-separacion",
+   "titulo": "Rozłączenie",
+   "autor": "juliusz-slowacki",
+   "idioma": "pl",
+   "anio": null,
+   "texto": "Rozłączeni — lecz jedno o drugim pamięta;\nPomiędzy nami lata biały gołąb smutku\nI nosi ciągłe wieści. Wiem, kiedy w ogródku,\nWiem, kiedy płaczesz w cichej komnacie zamknięta;\n\nWiem, o jakiej godzinie wraca bolu fala,\nWiem, jaka ci rozmowa ludzi łzę wyciska.\nTyś mi widna jak gwiazda, co się tam zapala\nI łzą różową leje i skrą siną błyska.\n\nA choć mi teraz ciebie oczyma nie dostać,\nZnając twój dom — i drzewa ogrodu i kwiaty,\nWiem, gdzie malować myślą twe oczy i postać,\nMiędzy jakiemi drzewy szukać białej szaty.\n\nAle ty próżno będziesz krajobrazy tworzyć,\nOsrebrzać je księżycem i promienić switem:\nNie wiesz, że trzeba niebo zwalić i położyć\nPod oknami i nazwać jeziora błękitem.\n\nPotem jezioro z niebem dzielić na połowę,\nW dzień zasłoną gór jasnych, w nocy skał szafirem;\nNie wiesz, jak włosem deszczu skałom wieńczyć głowę,\nJak je widzieć w księżycu odkreślone kirem.\n\nNie wiesz, nad jaką górą wschodzi ta perełka,\nKtórąm wybrał dla ciebie za gwiazdeczkę-stróża;\nNie wiesz, że gdzieś daleko, aż u gór podnóża,\nZa jeziorem, — dojrzałem dwa z okien swiatełka.\n\nPrzywykłem do nich, kocham te gwiazdy jeziora,\nCiemne mgłą oddalenia, od gwiazd nieba krwawsze,\nDziś je widzę, widziałem zapalone wczora,\nZawsze mi swiecą — smutno i blado — lecz zawsze...\n\nA ty — wiecznie zagasłaś nad biednym tułaczem;\nLecz choć się nigdy, nigdzie połączyć nie mamy,\nZamilkniemy na chwilę i znów się wołamy,\nJak dwa smutne słowiki, co się wabią płaczem.",
+   "fuente": "https://pl.wikisource.org/w/index.php?title=Roz%C5%82%C4%85czenie_%28S%C5%82owacki%29&oldid=3285687",
+   "pagina_wikisource": "Rozłączenie (Słowacki)",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1849 (México: vida del autor más 100 años); Leópolis, 1909. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "pl-maria-konopnic-el-juramento",
+   "titulo": "Rota",
+   "autor": "maria-konopnicka",
+   "idioma": "pl",
+   "anio": null,
+   "texto": "Nie rzucim ziemi, skąd nasz ród,\nNie damy pogrześć mowy!\nPolski my naród, polski lud,\nKrólewski szczep piastowy,\nNie damy, by nas zniemczył wróg…\n— Tak nam dopomóż Bóg!\n\nDo krwi ostatniej kropli z żył\nBronić będziemy Ducha,\nAż się rozpadnie w proch i w pył\nKrzyżacka zawierucha.\nTwierdzą nam będzie każdy próg…\n— Tak nam dopomóż Bóg!\n\nNie będzie Niemiec pluł nam w twarz,\nNi dzieci nam germanił.\nOrężny wstanie hufiec nasz,\nDuch będzie nam hetmanił,\nPójdziem, gdy zabrzmi złoty róg…\n— Tak nam dopomóż Bóg!",
+   "fuente": "https://pl.wikisource.org/w/index.php?title=Rota_%28Konopnicka%29&oldid=3285394",
+   "pagina_wikisource": "Rota (Konopnicka)",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1910 (México: vida del autor más 100 años); Varsovia, 1915. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "hu-sandor-petofi-a-fines-de-septiembre",
+   "titulo": "Szeptember végén",
+   "autor": "sandor-petofi",
+   "idioma": "hu",
+   "anio": null,
+   "texto": "Még nyílnak a völgyben a kerti virágok,\nMég zöldel a nyárfa az ablak előtt,\nDe látod amottan a téli világot?\nMár hó takará el a bérczi tetőt.\nMég ifju szivemben a lángsugarú nyár\nS még benne virít az egész kikelet,\nDe íme sötét hajam őszbe vegyűl már,\nA tél dere már megüté fejemet.\n\nElhull a virág, eliramlik az élet...\nŰlj, hitvesem, űlj az ölembe ide!\nKi most fejedet kebelemre tevéd le,\nHolnap nem omolsz-e sirom fölibe?\nOh mondd: ha előbb halok el, tetemimre\nKönnyezve borítasz-e szemfödelet?\nS rábírhat-e majdan egy ifju szerelme,\nHogy elhagyod érte az én nevemet?\n\nHa eldobod egykor az özvegyi fátyolt,\nFejfámra sötét lobogóul akaszd,\nÉn feljövök érte a síri világból\nAz éj közepén, s oda leviszem azt,\nLetörleni véle könyűimet érted,\nKi könnyeden elfeledéd hivedet,\nS e szív sebeit bekötözni, ki téged\nMég akkor is, ott is, örökre szeret!",
+   "fuente": "https://hu.wikisource.org/w/index.php?title=Szeptember_v%C3%A9g%C3%A9n&oldid=83356",
+   "pagina_wikisource": "Szeptember végén",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1849 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "ro-mihai-eminescu-pajaritos-sonolientos",
+   "titulo": "Somnoroase păsărele...",
+   "autor": "mihai-eminescu",
+   "idioma": "ro",
+   "anio": null,
+   "texto": "Somnoroase păsărele\nPe la cuiburi se adună,\nSe ascund în rămurele -\nNoapte bună!\n\nDoar isvoarele suspină,\nPe când codrul negru tace;\nDorm și florile-n grădină -\nDormi în pace!\n\nTrece lebăda pe ape\nÎntre trestii să se culce -\nFie-ți îngerii aproape,\nSomnul dulce!\n\nPeste-a nopții feerie\nSe ridică mândra lună,\nTotu-i vis și armonie -\nNoapte bună!",
+   "fuente": "https://ro.wikisource.org/w/index.php?title=Somnoroase_p%C4%83s%C4%83rele...&oldid=119139",
+   "pagina_wikisource": "Somnoroase păsărele...",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1889 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "bg-hristo-botev-a-mi-madre-fragmento",
+   "titulo": "Майце си (откъс)",
+   "autor": "hristo-botev",
+   "idioma": "bg",
+   "anio": null,
+   "texto": "Ти ли си, мале, тъй жално пела,\nти ли си мене три годин клела,\nта скитник ходя злочестен ази\nи срещам това, що душа мрази?\n\nБащино ли съм пропил имане,\nтебе ли покрих с дълбоки рани,\nта мойта младост, мале, зелена\nсъхне и вехне люто язвена?!\n\nВесел ме гледат мили другари,\nче с тях наедно и аз се смея,\nно те не знаят, че аз веч тлея,\nче мойта младост слана попари!\n\nОтде да знаят? Приятел нямам\nда му разкрия що в душа тая;\nкого аз любя и в какво вярвам -\nмечти и мисли - от що страдая.",
+   "fuente": "https://bg.wikisource.org/w/index.php?title=%D0%9C%D0%B0%D0%B9%D1%86%D0%B5_%D1%81%D0%B8&oldid=3179",
+   "pagina_wikisource": "Майце си",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1876 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "uk-taras-shevchen-testamento",
+   "titulo": "Заповіт",
+   "autor": "taras-shevchenko",
+   "idioma": "uk",
+   "anio": null,
+   "texto": "Як умру, то поховайте\nМене на могилі,\nСеред степу широкого,\nНа Вкраїні милій:\nЩоб лани широкополі\nІ Дніпро, і кручі\nБуло видно, — було чути,\nЯк реве ревучий!\nЯк понесе з України\nУ синєє море\nКров ворожу, — отоді я\nІ лани і гори —\nВсе покину і полину\nДо самого Бога\nМолитися. А до того —\nЯ не знаю Бога!\nПоховайте та вставайте,\nКайдани порвіте,\nІ вражою злою кровю\nВолю окропіте!\nІ мене в семї великій,\nВ семї вольній, новій,\nНе забудьте помянути\nНезлим, тихим словом!",
+   "fuente": "https://uk.wikisource.org/w/index.php?title=%D0%A1%D1%82%D1%80%D1%83%D0%BD%D0%B8/1/%D0%97%D0%B0%D0%BF%D0%BE%D0%B2%D1%96%D1%82&oldid=1119659",
+   "pagina_wikisource": "Струни/1/Заповіт",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1861 (México: vida del autor más 100 años); antología Struny, tomo I. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "uk-lesia-ukrainka-contra-spem-spero",
+   "titulo": "Contra spem spero!",
+   "autor": "lesia-ukrainka",
+   "idioma": "uk",
+   "anio": null,
+   "texto": "Гетьте, думи, ви, хмари осінні!\nТож тепера весна золота!\nЧі то так у жалю, в голосінні\nПроминуть молодії літа?\n\nНі, я хочу крізь сльози сміятись,\nСеред лиха співати пісні́,\nБез надії таки сподіватись,\nЖити хочу! Геть думи сумні!\n\nЯ на вбогім, сумнім перелозі\nБуду сіять барвисті квітки,\nБуду сіять квітки на морозі,\nБуду лить на них сльози гіркі.\n\nІ від сліз тих горячих розтане\nТа кора льодовая, міцна,\nМоже, квіти зійдуть, і настане\nЩе й для мене весела весна.\n\nЯ на гору круту кремьяную\nБуду камінь важкий підіймать,\nІ, несу́чи вагу ту страшную,\nБуду пісню веселу співать.\n\nВ довгу, темную нічку неви́дну\nНе стулю́ ні на хвильку очей.\nВсе шукатиму зірку прові́дну,\nЯсну вла́дарку темних ночей.\n\nЯ не дам сьому серденьку спати,\nХоч кругом буде тьма та нудьга,\nХоч я буду сама почувати,\nЩо на груди вже смерть наляга.\n\nСмерть наляже на груди важенько,\nСвіт застеле суворая мгла,\nАле дужче забьється серде́нько, —\nМоже, лютую смерть подола.\n\nТак! я буду крізь сльози сміятись,\nСеред лиха співати пісні,\nБез надії таки сподіватись,\nБуду жити! — Геть думи сумні!",
+   "fuente": "https://uk.wikisource.org/w/index.php?title=%D0%9D%D0%B0_%D0%BA%D1%80%D0%B8%D0%BB%D0%B0%D1%85_%D0%BF%D1%96%D1%81%D0%B5%D0%BD%D1%8C/Contra_spem_spero%21&oldid=560119",
+   "pagina_wikisource": "На крилах пісень/Contra spem spero!",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1913 (México: vida del autor más 100 años); Leópolis, 1892. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "sl-france-presere-oh-vrba",
+   "titulo": "O Vrba! srečna, draga vas domača",
+   "autor": "france-preseren",
+   "idioma": "sl",
+   "anio": null,
+   "texto": "O Vrba! srečna, draga vas domača,\nkjer hiša mojega stoji očeta;\nde b' uka žeja me iz tvojga svéta\nspeljala ne bila, goljfiva kača!\n\nNe vedel bi, kako se v strup prebrača\nvse, kar srce si sladkega obeta;\nmi ne bila bi vera v sebe vzeta,\nne bil viharjov nótranjih b' igrača!\n\nZvestó srce in delavno ročico\nza doto, ki je nima miljonarka,\nbi bil dobil z izvoljeno devico;\n\nmi mirno plavala bi moja barka,\npred ognjam dom, pred točo mi pšenico\nbi bližnji sosed vároval - svet' Marka.",
+   "fuente": "https://sl.wikisource.org/w/index.php?title=O_Vrba%21_sre%C4%8Dna%2C_draga_vas_doma%C4%8Da&oldid=183186",
+   "pagina_wikisource": "O Vrba! srečna, draga vas domača",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1849 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "sr-vladislav-petk-quiza-duerme-fragmento",
+   "titulo": "Можда спава (одломак)",
+   "autor": "vladislav-petkovic-dis",
+   "idioma": "sr",
+   "anio": null,
+   "texto": "Заборавио сам јутрос песму једну ја.\nПесму једну у сну што сам сву ноћ слушао:\nДа је чујем узалуд сам данас кушао,\nКао да је песма била срећа моја сва.\nЗаборавио сам јутрос песму једну ја.\n\nУ сну своме нисам знао за буђења моћ,\nИ да земљи треба сунца, јутра и зоре;\nДа у дану губе звезде беле одоре;\nБледи месец да се креће у умрлу ноћ.\nУ сну своме нисам знао за буђења моћ.\n\nМожда спава са очима изван сваког зла,\nИзван ствари, илузија, изван живота,\nИ с њом спава, невиђена, њена лепота;\nМожда живи и доћи ће после овог сна.\nМожда спава са очима изван сваког зла.",
+   "fuente": "https://sr.wikisource.org/w/index.php?title=%D0%9C%D0%BE%D0%B6%D0%B4%D0%B0_%D1%81%D0%BF%D0%B0%D0%B2%D0%B0&oldid=142939",
+   "pagina_wikisource": "Можда спава",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1917 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "cs-vitezslav-hale-llego-volando-la-prima",
+   "titulo": "Přilítlo jaro z daleka",
+   "autor": "vitezslav-halek",
+   "idioma": "cs",
+   "anio": null,
+   "texto": "Přilítlo jaro z daleka,\na všude plno touhy,\nvše tlačilo se k slunci ven,\nže snilo sen tak dlouhý.\n\nVylítly z hnízda pěnkavy\na drobné děti z chýše,\na pestré kvítí na lukách\npřesladkou vůni dýše.\n\nZ větví se lístek tlačí ven\na ptáčkům z hrdla hlásky,\na v ňadrech v srdci mlaďounkém —\ntam klíčí poupě lásky.",
+   "fuente": "https://cs.wikisource.org/w/index.php?title=Ve%C4%8Dern%C3%AD_p%C3%ADsn%C4%9B/1&oldid=295890",
+   "pagina_wikisource": "Večerní písně/1",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1874 (México: vida del autor más 100 años); Praga, 1923. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
    "id": "fr-auguste-lacaus-a-la-isla-natal",
    "titulo": "À l’île natale",
    "autor": "auguste-lacaussade",
@@ -37562,6 +38825,136 @@
    "pagina_wikisource": "ريم على القاع",
    "escaneo": null,
    "licencia": "Dominio público: publicado en Nahj al-Burda, con el comentario de Salim al-Bishri, El Cairo, 1910 (Estados Unidos: antes de 1931); murió en 1932 (México: murió antes de 1952; Egipto: vida más 50 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "sv-edith-sodergra-el-dia-refresca-i-y-iv",
+   "titulo": "Dagen svalnar... (I, IV)",
+   "autor": "edith-sodergran",
+   "idioma": "sv",
+   "anio": null,
+   "texto": "Dagen svalnar mot kvällen ...\nDrick värmen ur min hand,\nmin hand har samma blod som våren.\nTag min hand, tag min vita arm,\ntag mina smala axlars längtan ...\nDet vore underligt att känna,\nen enda natt, en natt som denna\nditt tunga huvud mot mitt bröst.\n\nDu sökte en blomma\noch fann en frukt.\nDu sökte en källa\noch fann ett hav.\nDu sökte en kvinna\noch fann en själ —\ndu är besviken.",
+   "fuente": "https://sv.wikisource.org/w/index.php?title=Dikter_%28S%C3%B6dergran%29/Dagen_svalnar_...&oldid=484297",
+   "pagina_wikisource": "Dikter (Södergran)/Dagen svalnar ...",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1923 (México: vida del autor más 100 años); Dikter, 1916. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "sv-gustaf-froding-un-viejo-trol-de-la-mo",
+   "titulo": "Ett gammalt bergtroll (utdrag)",
+   "autor": "gustaf-froding",
+   "idioma": "sv",
+   "anio": null,
+   "texto": "Det lider allt emot kvälls nu,\noch det är allt mörk svart natt snart,\njag skulle allt dra till fjälls nu,\nmen här i daln är det allt bra rart.\n\nPå fjällets vidd där all storm snor\när det så ödsligt och tomt och kallt,\ndet är så trevsamt där folk bor,\noch i en dal är så skönt grönt allt.\n\nOch tänk den fagra prinsessan,\nsom gick förbi här i jåns\noch hade lengult om hjässan,\nhon vore allt mat för måns.\n\nDet andra småbyket viker\noch pekar finger från långt tryggt håll,\ndet flyr ur vägen och skriker:\ntvi vale för stort styggt troll!\n\nMen hon var vänögd och mildögd\noch såg milt på mig, gamle klumpkloss.\nfast jag är ondögd och vildögd\noch allt vänt flyktar bort från oss.",
+   "fuente": "https://sv.wikisource.org/w/index.php?title=Ett_gammalt_bergtroll&oldid=206517",
+   "pagina_wikisource": "Ett gammalt bergtroll",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1911 (México: vida del autor más 100 años); Stänk och flikar, 1896. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "no-henrik-wergela-a-mi-alheli",
+   "titulo": "Til min Gyldenlak",
+   "autor": "henrik-wergeland",
+   "idioma": "no",
+   "anio": null,
+   "texto": "Gyldenlak, før du din Glands har tabt,\nda er jeg Det, hvoraf Alt er skabt;\nja før du mister din Krones Guld,\nda er jeg Muld.\n\nIdet jeg raaber: med Vindvet op!\nmit sidste Blik faaer din Gyldentop.\nMin Sjel dig kysser, idet forbi\nden flyver fri.\n\nTogange jeg kysser din søde Mund.\nDit er det første med Rettens Grund.\nDet andet give du, Kjære husk,\nmin Rosenbusk!\n\nUdsprungen faaer jeg den ei at see;\nthi bring min Hilsen, naar det vil skee;\nog siig, jeg ønsker, at paa min Grav\nden blomstred’ af.\n\nJa siig, jeg ønsker, at paa mit Bryst\nden Rose laae, Du fra mig har kyst;\nog, Gyldenlak, vær i Dødens Huus\ndens Brudeblus!",
+   "fuente": "https://no.wikisource.org/w/index.php?title=Til_min_Gyldenlak&oldid=294582",
+   "pagina_wikisource": "Til min Gyldenlak",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1845 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "no-sigbjorn-obstf-miro",
+   "titulo": "Jeg ser",
+   "autor": "sigbjorn-obstfelder",
+   "idioma": "no",
+   "anio": null,
+   "texto": "Jeg ser paa den hvide himmel,\njeg ser paa de graablaa skyer,\njeg ser paa den blodige sol.\nDette er altsaa verden.\nDette er altsaa klodernes hjem.\n\nEn regndraabe!\n\nJeg ser paa de høie huse,\njeg ser paa de tusende vinduer,\njeg ser paa det fjerne kirketaarn.\n\nDette er altsaa jorden.\nDette er altsaa menneskenes hjem.\n\nDe graablaa skyer samler sig. Solen blev borte.\n\nJeg ser paa de velklædte herrer,\njeg ser paa de smilende damer,\njeg ser paa de ludende heste.\n\nHvor de graablaa skyer blir tunge.\n\nJeg ser, jeg ser . . . .\nJeg er vist kommet paa en feil klode!\nHer er saa underligt . . . .",
+   "fuente": "https://no.wikisource.org/w/index.php?title=Jeg_ser&oldid=66473",
+   "pagina_wikisource": "Jeg ser",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1900 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "da-jens-peter-jac-irmelin-rosa",
+   "titulo": "Irmelin Rose",
+   "autor": "jens-peter-jacobsen",
+   "idioma": "da",
+   "anio": null,
+   "texto": "Se, der var en Gang en Konge,\nMangen Skat han kaldte sin,\nNavnet paa den allerbedste\nVidste hver var Irmelin,\nIrmelin Rose,\nIrmelin Sol,\nIrmelin Alt, hvad der var dejligt.\n\nAlle Ridderhjelme spejled\nHendes Farvers muntre Pragt,\nOg med alle Rim og Rytmer\nHavde Navnet sluttet Pagt:\nIrmelin Rose,\nIrmelin Sol,\nIrmelin Alt, hvad der var dejligt.\n\nHele store Bejlerflokke\nDer til Kongens Gaarde foer,\nBejlede med ømme Lader\nOg med blomsterfagre Ord:\nIrmelin Rose,\nIrmelin Sol,\nIrmelin Alt, hvad der er dejligt!\n\nMen Prindsessen jog dem fra sig\n(Hjertet var saa koldt som Staal),\nLastede den Enes Holdning,\nVrænged ad den Andens Maal.\nIrmelin Rose,\nIrmelin Sol,\nIrmelin Alt, hvad der er dejligt!",
+   "fuente": "https://da.wikisource.org/w/index.php?title=Irmelin_Rose&oldid=431341",
+   "pagina_wikisource": "Irmelin Rose",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1885 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "is-rosa-gudmundsd-versos-de-rosa-de-vatn",
+   "titulo": "Vísur Vatnsenda-Rósu (brot)",
+   "autor": "rosa-gudmundsdottir",
+   "idioma": "is",
+   "anio": null,
+   "texto": "Augað mitt og augað þitt,\nog þá fögru steina\nmitt er þitt og þitt er mitt,\nþú veizt, hvað eg meina.\n\nTrega eg þig manna mest\nmædd af tára flóði,\nó, að við hefðum aldrei sést,\nelsku vinurinn góði.\n\nLangt er síðan sá eg hann,\nsannlega fríður var hann,\nallt, sem prýða mátti einn mann,\nmest af lýðum bar hann.\n\nÞó að kali heitan hver,\nhylji dali jökull ber,\nsteinar tali og allt, hvað er,\naldrei skal eg gleyma þér.",
+   "fuente": "https://is.wikisource.org/w/index.php?title=V%C3%ADsur_Vatnsenda-R%C3%B3su&oldid=26192",
+   "pagina_wikisource": "Vísur Vatnsenda-Rósu",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1855 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "is-jonas-hallgrim-islandia-fragmento",
+   "titulo": "Ísland (brot)",
+   "autor": "jonas-hallgrimsson",
+   "idioma": "is",
+   "anio": null,
+   "texto": "Ísland, farsældafrón\nog hagsælda, hrímhvíta móðir!\nHvar er þín fornaldarfrægð,\nfrelsið og manndáðin bezt?\nAllt er í heiminum hverfult,\nog stund þíns fegursta frama\nlýsir sem leiftur um nótt\nlangt fram á horfinni öld.\nLandið var fagurt og frítt\nog fannhvítir jöklanna tindar,\nhiminninn heiður og blár,\nhafið var skínandi bjart.",
+   "fuente": "https://is.wikisource.org/w/index.php?title=%C3%8Dsland_%28J%C3%B3nas_Hallgr%C3%ADmsson%29&oldid=26204",
+   "pagina_wikisource": "Ísland (Jónas Hallgrímsson)",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1845 (México: vida del autor más 100 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "et-lydia-koidula-mi-patria-es-mi-amor",
+   "titulo": "Mo issama on minno arm",
+   "autor": "lydia-koidula",
+   "idioma": "et",
+   "anio": null,
+   "texto": "Mo issama on minno arm,\nKel süddant annud ma,\nSull' laulan ma, mo üllem õn,\nMo õitsew Eestima!\nSo wallo süddames mul keeb,\nSo ön ja rõõm mind rõõmsaks teeb,\nMo issama!\n\nMo issama on minno arm.\nEi tedda jätta ma,\nJa peaks sadda surma ma\nSepärrast surrema!\nKas laimab wõera kaddedus,\nSa siiski ellad süddames,\nMo issama!\n\nMo issama on minno arm,\nJa tahhan puhkada,\nSo rüppe heidan unnele,\nMo pühha Eestima!\nSo linnud und mull' laulawad,\nMo põrmust lilled õitsetad,\nMo issama!",
+   "fuente": "https://et.wikisource.org/w/index.php?title=Emmaj%C3%B6e_%C3%96pik/Mo_issama_on_minno_arm%21&oldid=37031",
+   "pagina_wikisource": "Emmajöe Öpik/Mo issama on minno arm!",
+   "escaneo": null,
+   "licencia": "Dominio público: murió en 1886 (México: vida del autor más 100 años); Emmajöe Öpik, 1867. Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "lt-maironis-el-castillo-de-trakai",
+   "titulo": "Trakų pilis (ištrauka)",
+   "autor": "maironis",
+   "idioma": "lt",
+   "anio": 1892,
+   "texto": "Pelėsiais ir kerpėm apaugus aukštai\nTrakų štai garbinga pilis!\nJos aukštus valdovus užmigdė kapai,\nO ji tebestovi dar vis.\nBet amžiai bėga, ir griūvančios sienos\nKas dieną nyksta, apleistos ir vienos!..\n\nKai vėjas pakyla ir drumsčias vanduo,\nIr ežeras veržias platyn, –\nBanga gena bangą, ir bokšto akmuo\nPaplautas nuvirsta žemyn.\nTaip griūva sienos, liūdnesnės kas dieną,\nGraudindamos jautrią širdį ne vieną.",
+   "fuente": "https://lt.wikisource.org/w/index.php?title=Trak%C5%B3_pilis&oldid=10127",
+   "pagina_wikisource": "Trakų pilis",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1892 (Estados Unidos: antes de 1931); murió en 1932 (México: murió antes de 1952; Lituania: vida más 70 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "fi-eino-leino-nocturno",
+   "titulo": "Nocturne",
+   "autor": "eino-leino",
+   "idioma": "fi",
+   "anio": 1905,
+   "texto": "Ruislinnun laulu korvissani\ntähkäpäiden päällä täysi kuu;\nkesä-yön on onni omanani,\nkaskisavuun laaksot verhouu.\nEn ma iloitse, en sure, huokaa;\nmutta metsän tummuus mulle tuokaa,\npuunto pilven, johon päivä hukkuu,\nsiinto vaaran tuulisen, mi nukkuu,\ntuoksut vanamon ja varjot veen;\nniistä sydämeni laulun teen.\n\nMiksi metsän tummuus sävelehen?\nKosk' on mustaa murhe ylpeäin.\nMiksi juovat päivän laskenehen?\nKoska monta nuorta unta näin.\nMiksi etäisien vuorten siinto?\nKoska sinne on silmäin kiinto.\nMiksi vanamoiden valjut lemut?\nKoska päättyneet on päivän kemut.\nMiksi varjot virran veen?\nKosk' on mieli mulla siimekseen.\n\nSulle laulan neiti, kesäheinä,\nsydämeni suuri hiljaisuus,\nuskontoni, soipa säveleinä,\ntammenlehvä-seppel vehryt, uus.\nEn ma enää aja virvatulta,\nonpa kädessäni onnen kulta;\npienentyy mun ympär' elon piiri;\naika seisoo, nukkuu tuuliviiri;\nedessäni hämäräinen tie\ntuntemattomahan tupaan vie.",
+   "fuente": "https://fi.wikisource.org/w/index.php?title=Nocturne&oldid=19694",
+   "pagina_wikisource": "Nocturne",
+   "escaneo": null,
+   "licencia": "Dominio público: publicado en 1905 (Estados Unidos: antes de 1931); murió en 1926 (México: murió antes de 1952; Finlandia: vida más 70 años). Transcripción de Wikisource.",
    "ola": 2
   },
   {
@@ -38004,6 +39397,19 @@
    "pagina_wikisource": "Hokihoki Tonu Mai",
    "escaneo": null,
    "licencia": "Dominio público: publicado en 1918 (Estados Unidos: antes de 1931); murió en 1946 (México: murió antes de 1952; Nueva Zelanda: vida más 50 años). Transcripción de Wikisource.",
+   "ola": 2
+  },
+  {
+   "id": "nah-anonimo-cantar-canto-otomi-de-los-mex",
+   "titulo": "Mexica otoncuicatl",
+   "autor": "anonimo-cantares-mexicanos",
+   "idioma": "nah",
+   "anio": null,
+   "texto": "Nicchalchiuhtonameyopetlahuaya,\nnictzinitzcanihuicaloaya,\nniquilnamiquia nelhuayocuicatla,\nnic zacuanhuipanaya yectli yancuicatl nicuicani,\nnicchalchiuhtlazonenelo ic nichualnextia in xochicueponallotl ic nicellelquixtia in tloque in nahuaque.\n\nZacuantlazoihuiticaya tzinitzcan tlauquechol ic nicyaimatia,\nnocuicatzin teocuitlatzitzilini nocuic nitoz;\nmiahuatototl nocuica cahuantimania,\nnicehuaya xochitzetzelolpá ixpan in tloque nahuaque.",
+   "fuente": "https://www.gutenberg.org/ebooks/12219",
+   "pagina_wikisource": "x",
+   "escaneo": null,
+   "licencia": "Dominio público: canto de autor anónimo, publicado en D. G. Brinton, Ancient Nahuatl Poetry, Filadelfia, 1890, canto IV; en el libro va corrido y aquí se corta en sus comas. Texto del Proyecto Gutenberg.",
    "ola": 2
   }
  ]

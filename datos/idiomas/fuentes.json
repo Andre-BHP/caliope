@@ -5594,5 +5594,539 @@
 "t": "Wikidata",
 "u": "https://www.wikidata.org/wiki/Q401491"
 }
+],
+"ho-xuan-huong": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391503499"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q465259"
+}
+],
+"ba-huyen-thanh-quan": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1381159149"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q5004765"
+}
+],
+"nguyen-khuyen": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1361350856"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q7022865"
+}
+],
+"tran-te-xuong": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1259165351"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q7849254"
+}
+],
+"tan-da": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1339338202"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q7862839"
+}
+],
+"nguyen-du": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1384598019"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q313322"
+}
+],
+"chong-mongju": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1376874065"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q469423"
+}
+],
+"hwang-jini": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1390180830"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q464510"
+}
+],
+"kim-sowol": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1372432038"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q496828"
+}
+],
+"han-yong-un": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1371697011"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q487161"
+}
+],
+"ono-no-komachi": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1392922607"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q198984"
+}
+],
+"matsuo-basho": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1393032940"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q5676"
+}
+],
+"takuboku-ishikawa": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1389172395"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q467747"
+}
+],
+"toson-shimazaki": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1381490869"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q1093783"
+}
+],
+"andal": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391293942"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q465030"
+}
+],
+"avvaiyar": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391369850"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q12976026"
+}
+],
+"bhartrihari": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1392357138"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q335161"
+}
+],
+"kabir": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1389212465"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q312551"
+}
+],
+"rabindranath-tagore": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1392972625"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q7241"
+}
+],
+"ghalib": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1390857958"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q107000"
+}
+],
+"toru-dutt": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1392341803"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q7827414"
+}
+],
+"sarojini-naidu": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1393277242"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q250165"
+}
+],
+"raja-ali-haji": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1387812171"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q7285389"
+}
+],
+"francisco-balagtas": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1384139774"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q983125"
+}
+],
+"pauline-johnson": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1378549960"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q2716914"
+}
+],
+"anonimo-cantares-mexicanos": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1392550014"
+},
+{
+"t": "D. G. Brinton, Ancient Nahuatl Poetry, 1890",
+"u": "https://www.gutenberg.org/ebooks/12219"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q3655671"
+}
+],
+"yehuda-halevi": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1390623928"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q299200"
+}
+],
+"salomon-ibn-gabirol": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1384430682"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q239355"
+}
+],
+"jaim-najman-bialik": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1393333876"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q359705"
+}
+],
+"morris-rosenfeld": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1392052389"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q126519"
+}
+],
+"constantino-cavafis": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1371376643"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q216980"
+}
+],
+"dionisio-solomos": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1371539724"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q166172"
+}
+],
+"adam-mickiewicz": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1388167622"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q79822"
+}
+],
+"juliusz-slowacki": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1379200118"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q243267"
+}
+],
+"maria-konopnicka": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391762400"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q257852"
+}
+],
+"sandor-petofi": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1388744734"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q81219"
+}
+],
+"mihai-eminescu": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1390590744"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q184935"
+}
+],
+"hristo-botev": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1383404237"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q347118"
+}
+],
+"taras-shevchenko": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1393142981"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q134958"
+}
+],
+"lesia-ukrainka": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1393148362"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q298033"
+}
+],
+"france-preseren": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1383269717"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q1031"
+}
+],
+"vladislav-petkovic-dis": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1372560430"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q1256936"
+}
+],
+"vitezslav-halek": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1371713853"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q594896"
+}
+],
+"edith-sodergran": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1371544693"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q466595"
+}
+],
+"gustaf-froding": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1381292030"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q366801"
+}
+],
+"henrik-wergeland": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391616659"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q351705"
+}
+],
+"sigbjorn-obstfelder": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391625832"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q539525"
+}
+],
+"jens-peter-jacobsen": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1389598885"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q370246"
+}
+],
+"rosa-gudmundsdottir": [
+{
+"t": "Wikipedia (is)",
+"u": "https://is.wikipedia.org/w/index.php?oldid=1858836"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q1652684"
+}
+],
+"jonas-hallgrimsson": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1374541172"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q559098"
+}
+],
+"lydia-koidula": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1385015865"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q237056"
+}
+],
+"maironis": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1375163881"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q738888"
+}
+],
+"eino-leino": [
+{
+"t": "Wikipedia (en)",
+"u": "https://en.wikipedia.org/w/index.php?oldid=1391775498"
+},
+{
+"t": "Wikidata",
+"u": "https://www.wikidata.org/wiki/Q360079"
+}
 ]
 }

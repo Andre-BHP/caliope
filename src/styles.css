@@ -29,8 +29,8 @@ html.vistiendo .panel, html.vistiendo .lector-ciudad { visibility: hidden; anima
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; color: var(--tinta); }
 body { font-family: var(--letra-ui); font-size: var(--letra-3); line-height: 1.4; -webkit-font-smoothing: antialiased; }
-/* arabe y persa, de derecha a izquierda donde aparezcan; sin separar letras, que van enlazadas */
-[lang='ar'], [lang='fa'] { direction: rtl; unicode-bidi: isolate; letter-spacing: 0 !important; font-style: normal; }
+/* arabe, persa, urdu, hebreo y yidis, de derecha a izquierda donde aparezcan; sin separar letras, que van enlazadas */
+:is([lang='ar'], [lang='fa'], [lang='ur'], [lang='he'], [lang='yi']) { direction: rtl; unicode-bidi: isolate; letter-spacing: 0 !important; font-style: normal; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
@@ -41,11 +41,19 @@ a { color: inherit; text-underline-offset: 3px; }
 /* chino: las letras de la pagina no lo traen; se usa la serif del sistema */
 :lang(zh) { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; }
 
+/* japones y coreano: un recorte propio con los signos del corpus, y si falta uno, la serif del sistema */
+:lang(ja) { font-family: 'Letra Japonesa', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif; }
+:lang(ko) { font-family: 'Letra Coreana', 'Cormorant Garamond', 'AppleMyungjo', 'Batang', 'Noto Serif KR', serif; word-break: keep-all; }
+/* las letras de la India se juntan por arriba: separarlas las rompe */
+:lang(hi), :lang(sa), :lang(bn), :lang(ta) { letter-spacing: 0 !important; }
+
 /* en chico, sin remates: los trazos finos de la serif se rompen */
 small:lang(zh), .otro-titulo:lang(zh), .lc-otro :lang(zh) { font-family: var(--letra-han); }
 
-/* el chino no tiene cursiva: el navegador solo la finge inclinando los trazos */
-:lang(zh) { font-style: normal !important; }
+/* ni el chino ni estas escrituras tienen cursiva: el navegador solo la finge inclinando los trazos */
+:is(:lang(zh), :lang(ja), :lang(ko), :lang(he), :lang(yi), :lang(ur), :lang(hi), :lang(sa), :lang(bn), :lang(ta)) { font-style: normal !important; }
 
 html[data-galaxia='pintada'] { --cielo-1: rgba(56, 70, 168, 0.28); --cielo-2: rgba(178, 70, 96, 0.18); --cielo-3: rgba(30, 130, 140, 0.16); }
 html[data-galaxia='joya'] { --cielo-1: rgba(40, 46, 74, 0.14); --cielo-2: rgba(96, 62, 30, 0.1); --cielo-3: rgba(20, 60, 70, 0.1); }
+/* el dibujo del logo vive en index.html, fuera de los componentes */
+.brazo { fill: var(--sello, #f2799b); stroke: none; }

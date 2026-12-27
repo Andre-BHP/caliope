@@ -1,37 +1,47 @@
-# África, Oceanía y cuatro del español (rama `mundo-1`, 2026-12-26)
+# El mundo que faltaba (rama `mundo-1`, 2026-12-26)
 
 ## Por región
 
 | Región | Autores antes | Autores ahora | Poemas antes | Poemas ahora |
 |---|---|---|---|---|
-| África | 4 | 36 | 10 | 60 |
+| África | 4 | 37 | 10 | 62 |
 | Oceanía | 7 | 43 | 42 | 112 |
-| Asia | 138 | 138 | 450 | 450 |
-| América | 69 | 71 | 528 | 544 |
-| Europa | 164 | 166 | 1,151 | 1,166 |
-| Total | 382 | 454 | 2,181 | 2,332 |
+| Asia | 138 | 162 | 450 | 475 |
+| América | 69 | 73 | 528 | 546 |
+| Europa | 164 | 192 | 1,151 | 1,192 |
+| Total | 382 | 507 | 2,181 | 2,387 |
 
-Lenguas: de 14 a 21. Nueve de los 36 africanos son antiguos, de Egipto, Libia y Túnez, y escribieron en griego o latín; sin ellos África tiene 27.
+Lenguas: de 14 a 50. Nueve de los 37 africanos son antiguos, de Egipto, Libia y Túnez, y escribieron en griego o latín; sin ellos África tiene 28. El número 37 es Cavafis, griego de Alejandría.
 
 ## Pruebas y medidas
 
-187 de 187 pruebas (Edge, escritorio y celular, español e inglés, axe sin faltas). `prueba_datos.py` en verde. No se probó en Firefox ni en un celular de verdad.
+200 de 200 pruebas (Edge, escritorio y celular, español e inglés, axe sin faltas); trece son nuevas y miran que cada letra nueva cargue la suya y se lea en su lado. `prueba_datos.py` en verde. No se probó en Firefox ni en un celular de verdad.
 
-Contra la versión publicada (382 autores), alternadas, celular con el procesador 4 veces más lento, equipo ocupado por otros programas:
+Contra la versión publicada (382 autores, 2,181 poemas), alternadas el 2026-12-26, celular con el procesador 4 veces más lento:
 
-| Medida | Publicada | Esta |
+| Medida | Publicada | Esta (507 autores) |
 |---|---|---|
-| Lighthouse, rendimiento (cinco corridas) | 98, 86, 75, 82, 78 | 89, 98, 74, 99, 83 |
-| Primera pintura grande, mediana | 1.39 s | 0.76 s |
-| Galaxia, cuadros por segundo (tres rondas) | 54.2, 35.2, 42.9 | 43.3, 50.1, 28.8 |
-| Mayor bloqueo al arrancar, mediana de siete | 278 ms | 171 ms |
-| Mayor bloqueo al abrir autor | 155 ms | 153 ms |
-| Mayor bloqueo al abrir poema, seis parejas | 121 a 394 ms | 189 a 355 ms |
-| Aparato lento (6x, sin tarjeta), mayor bloqueo al abrir el primer autor, cinco corridas | 485 a 947 ms | 441 a 692 ms |
+| Lighthouse, rendimiento (tres corridas) | 73, 78, 94 | 97, 84, 73 |
+| Lighthouse, tiempo de bloqueo | 1403, 856, 225 ms | 72, 551, 1326 ms |
+| Primera pintura grande, mediana | 1.44 s | 1.45 s |
+| Mayor bloqueo al arrancar, mediana de siete | 195 ms | 156 ms |
+| Peor de las siete | 279 ms | 1348 ms (una; las otras seis, de 139 a 161) |
+| Suma de bloqueos al arrancar, mediana | 1047 ms | 1166 ms |
+| Mayor bloqueo al abrir autor | 163 ms | 156 ms |
+| Mayor bloqueo al abrir poema | 200 ms | 212 ms |
+| Mayor bloqueo al entrar a la ciudad | 64 ms | 62 ms |
+| Galaxia, cuadros por segundo (tres rondas) | 49.2, 47.0, 50.2 | 47.9, 50.4, 51.0 |
+| Planeta | 55.7, 55.1, 58.6 | 54.5, 57.5, 55.2 |
+| Ciudad | 60.3, 59.7, 60.2 | 60.2, 60.1, 60.4 |
+| Viaje | 52.3, 51.9, 51.4 | 51.7, 53.4, 50.0 |
+
+Lectura: 125 autores más no la hicieron más lenta. El arranque se partió en tres tareas y la más larga bajó un quinto en la mediana, pero la suma no bajó. El tiempo de bloqueo de Lighthouse varía tanto entre corridas, en las dos versiones, que no dice cuál es mejor. El bloqueo ocasional al cargar sigue: salió uno de 1.3 s en siete cargas y no se encontró su causa.
+
+La medida anterior, con 454 autores y sin partir el arranque: aparato lento (6x, sin tarjeta), mayor bloqueo al abrir el primer autor, de 441 a 692 ms contra 485 a 947 de la publicada. No se repitió con 507.
 
 Recorrido de cinco minutos como visitante nuevo, sin buscador: 10 autores, 10 distintos, 5 regiones, 7 lenguas, 3 poco conocidos.
 
-Capturas: `mundo/celular.jpg` y `mundo/escritorio.jpg`.
+Capturas: `mundo/celular.jpg` y `mundo/escritorio.jpg`; letras nuevas en `mundo/letras-celular.jpg` y `mundo/letras-escritorio.jpg`.
 
 ## Vallejo, Lorca, Machado y Storni, poema por poema
 
@@ -147,12 +157,65 @@ Regla: libre en el país del autor, en México (murió antes de 1952) y en Estad
 | Nemesiano | s. III | Cartago, Túnez | latín | 19 | 1 |
 | Draconcio | 455-505 | Cartago, Túnez | latín | 17 | 1 |
 | Ahmed Shawqi | 1868-1932 | El Cairo, Egipto | árabe | 35 | 1 |
+| Hồ Xuân Hương | 1772-1822 | lugar en duda, Vietnam | vietnamita | 19 | 1 |
+| Nguyễn Khuyến | 1835-1909 | Ý Yên, Vietnam | vietnamita | 3 | 1 |
+| Trần Tế Xương | 1870-1907 | Nam Định, Vietnam | vietnamita | 2 | 1 |
+| Bà Huyện Thanh Quan | 1805-1848 | Hanói, Vietnam | vietnamita | 4 | 1 |
+| Tản Đà | 1889-1939 | Hanói, Vietnam | vietnamita | 5 | 1 |
+| Nguyễn Du | 1766-1820 | Hà Tĩnh, Vietnam | vietnamita | 32 | 1 |
+| Chŏng Mongju | 1337-1392 | Pohang, Corea | coreano | 22 | 1 |
+| Hwang Jini | s. XVI | Kaesong, Corea | coreano | 29 | 1 |
+| Kim Sowol | 1902-1934 | Kusong, Corea | coreano | 17 | 2 |
+| Han Yong-un | 1879-1944 | Chungcheong del Sur, Corea | coreano | 15 | 1 |
+| Ono no Komachi | 825-900 | lugar desconocido, Japón | japonés | 34 | 1 |
+| Matsuo Bashō | 1644-1694 | Ueno, en Iga, Japón | japonés | 172 | 1 |
+| Takuboku Ishikawa | 1886-1912 | Morioka, Japón | japonés | 27 | 1 |
+| Tōson Shimazaki | 1872-1943 | Magome, Japón | japonés | 22 | 1 |
+| Andal | s. VIII | Srivilliputhur, India | tamil | 23 | 1 |
+| Avvaiyar | s. XII | lugar desconocido, India | tamil | 3 | 1 |
+| Bhartrihari | s. V-VI | Ujjain, India | sánscrito | 32 | 1 |
+| Rabindranath Tagore | 1861-1941 | Calcuta, India | bengalí | 171 | 1 |
+| Ghalib | 1797-1869 | Agra, India | urdu | 68 | 1 |
+| Toru Dutt | 1856-1877 | Calcuta, India | inglés | 19 | 1 |
+| Sarojini Naidu | 1879-1949 | Hyderabad, India | inglés | 58 | 1 |
+| Pauline Johnson | 1861-1913 | Seis Naciones, Ontario, Canadá | inglés | 18 | 1 |
+| Raja Ali Haji | 1808-1873 | isla de Penyengat, Indonesia | malayo | 11 | 1 |
+| Francisco Balagtas | 1788-1862 | Bigaa, Bulacán, Filipinas | tagalo | 20 | 1 |
+| Anónimo (Cantares mexicanos) | s. XVI | Valle de México, México | náhuatl | 5 | 1 |
+| Yehudá Haleví | 1075-1141 | Tudela, España | hebreo | 39 | 1 |
+| Jaim Najman Biálik | 1873-1934 | Ivnytsia, Ucrania | hebreo | 32 | 1 |
+| Salomón ibn Gabirol | 1021-1058 | Málaga, España | hebreo | 46 | 1 |
+| Morris Rosenfeld | 1862-1923 | Stare Boksze, Polonia | yidis | 11 | 1 |
+| Constantino Cavafis | 1863-1933 | Alejandría, Egipto | griego moderno | 57 | 2 |
+| Dionisio Solomós | 1798-1857 | Zante, Grecia | griego moderno | 33 | 1 |
+| Adam Mickiewicz | 1798-1855 | Zaosie, hoy Bielorrusia, Polonia | polaco | 93 | 1 |
+| Juliusz Słowacki | 1809-1849 | Kremenets, hoy Ucrania, Polonia | polaco | 47 | 1 |
+| Maria Konopnicka | 1842-1910 | Suwałki, Polonia | polaco | 45 | 1 |
+| Sándor Petőfi | 1823-1849 | Kiskőrös, Hungría | húngaro | 69 | 1 |
+| Mihai Eminescu | 1850-1889 | Botoșani, Rumania | rumano | 69 | 1 |
+| Hristo Botev | 1848-1876 | Kalofer, Bulgaria | búlgaro | 41 | 1 |
+| Tarás Shevchenko | 1814-1861 | Moryntsi, Ucrania | ucraniano | 111 | 1 |
+| Lesia Ukrainka | 1871-1913 | Zviáhel, Ucrania | ucraniano | 82 | 1 |
+| France Prešeren | 1800-1849 | Vrba, Eslovenia | esloveno | 67 | 1 |
+| Vladislav Petković Dis | 1880-1917 | Zablaće, Serbia | serbio | 10 | 1 |
+| Vítězslav Hálek | 1835-1874 | Dolínek, Chequia | checo | 16 | 1 |
+| Edith Södergran | 1892-1923 | San Petersburgo, Finlandia | sueco | 39 | 1 |
+| Gustaf Fröding | 1860-1911 | Alster, Värmland, Suecia | sueco | 25 | 1 |
+| Henrik Wergeland | 1808-1845 | Kristiansand, Noruega | noruego | 37 | 1 |
+| Sigbjørn Obstfelder | 1866-1900 | Stavanger, Noruega | noruego | 22 | 1 |
+| Jens Peter Jacobsen | 1847-1885 | Thisted, Dinamarca | danés | 35 | 1 |
+| Rósa Guðmundsdóttir | 1795-1855 | Ásgerðarstaðir, Islandia | islandés | 5 | 1 |
+| Jónas Hallgrímsson | 1807-1845 | valle de Öxnadalur, Islandia | islandés | 24 | 1 |
+| Lydia Koidula | 1843-1886 | Vändra, Estonia | estonio | 48 | 1 |
+| Maironis | 1862-1932 | Pasandravys, Lituania | lituano | 23 | 1 |
+| Eino Leino | 1878-1926 | Paltamo, Finlandia | finés | 47 | 1 |
+| Kabir | s. XV | Benarés, India | hindi | 70 | 1 |
 
 ## No entraron
 
 | Autor | Años | Lugar | Motivo |
 |---|---|---|---|
-| Jennings Carmichael | 1868-1904 | Australia | Wikisource solo trae un poema largo suyo, sin traducir todavía |
+| Jennings Carmichael | 1867-1904 | Australia | Wikisource solo trae un poema largo suyo, sin traducir todavía |
 | Lunalilo | 1835-1874 | Hawái | la canción que se le da, «ʻAlekoki», también se le da a Kalākaua |
 | Kamehameha II | 1797-1824 | Hawái | el único canto que trae Wikisource se le atribuye por tradición, sin edición |
 | Kekupuohi | 1729-1782 | Hawái | fechas y atribución dudosas |
@@ -162,15 +225,15 @@ Regla: libre en el país del autor, en México (murió antes de 1952) y en Estad
 | Joseph Kapaeau ʻAeʻa | ?-1911 | Hawái | hay una canción; no se encontró una fuente para su vida |
 | Dora Wilcox | 1873-1953 | Nueva Zelanda | murió en 1953; en México sigue protegida |
 | Mary Gilmore | 1865-1962 | Australia | murió en 1962; sigue protegida en México y en Australia |
-| Hafez Ibrahim | 1872-1932 | Egipto | murió en 1932; falta probar, poema por poema, la edición anterior a 1931 |
+| Hafez Ibrahim | 1871-1932 | Egipto | murió en 1932; falta probar, poema por poema, la edición anterior a 1931 |
 | Mostafa Saadeq al-Rafei | 1880-1937 | Egipto | falta comprobar cada poema en su Diwan de 1903-1906 |
 | Abu al-Qasim al-Shabbi | 1909-1934 | Túnez | su libro es póstumo (1955); falta probar la revista donde salió cada poema |
 | Al-Tijani Yusuf Bashir | 1912-1937 | Sudán | su libro se publicó en 1942; en Estados Unidos sigue protegido |
-| Tamim ibn al-Muizz | 948-985 | Túnez y Egipto | Wikisource no trae poemas suyos con texto usable |
+| Tamim ibn al-Muizz | s. X | Túnez y Egipto | Wikisource no trae poemas suyos con texto usable |
 | Abdullahi dan Fodio | 1766-1828 | Nigeria | no se encontró un texto libre con edición |
 | Nana Asma'u | 1793-1864 | Nigeria | los textos localizados están en ediciones modernas protegidas |
-| Mwana Kupona | 1810-1860 | Kenia | no se encontró una transcripción libre con edición |
-| Muyaka bin Haji | 1776-1840 | Kenia | la edición localizada es de 1940 |
+| Mwana Kupona | ?-c. 1860 | Kenia | no se encontró una transcripción libre con edición |
+| Muyaka bin Haji | s. XVIII-XIX | Kenia | la edición localizada es de 1940 |
 | Mzee bin Ali bin Kidogo | s. XIX | Tanzania | poema de 1898 que celebra una campaña colonial alemana; pide una nota histórica antes de mostrarse |
 | Mohammed Abdullah Hassan | 1856-1920 | Somalia | tradición oral; las transcripciones localizadas son modernas |
 | Eugène Marais | 1871-1936 | Sudáfrica | «Winternag» es de 1905, pero no se encontró una transcripción con edición citada |
@@ -183,15 +246,21 @@ Regla: libre en el país del autor, en México (murió antes de 1952) y en Estad
 | Cullen Gouldsbury | 1881-1916 | Zambia y Zimbabue | no se encontró una fuente para su vida |
 | Alda Lara | 1930-1962 | Angola | murió en 1962; sigue protegida |
 | Costa Alegre | 1864-1890 | Santo Tomé y Príncipe | Wikisource no trae sus Versos |
-| Cordeiro da Matta | 1857-1894 | Angola | no se encontró una transcripción libre con edición |
+| Cordeiro da Matta | s. XIX | Angola | no se encontró una transcripción libre con edición |
 | Eugénio Tavares | 1867-1930 | Cabo Verde | sus mornas se editaron en 1932; falta probar una edición anterior |
 | Rui de Noronha | 1909-1943 | Mozambique | sus Sonetos son póstumos, de 1943 |
 | Jean-Joseph Rabearivelo | 1901-1937 | Madagascar | sus primeros libros son anteriores a 1931, pero no se encontró una transcripción |
 | Te Kooti | 1832-1893 | Nueva Zelanda | canto ligado a una iglesia maorí viva; hay que preguntar antes |
-| Mihi-ki-te-kapua | 1790-1872 | Nueva Zelanda | canto de un iwi concreto; en duda, fuera hasta tener permiso o una edición que lo aclare |
+| Mihi-ki-te-kapua | ?-c. 1872 | Nueva Zelanda | canto de un iwi concreto; en duda, fuera hasta tener permiso o una edición que lo aclare |
 | Rangiamoa | s. XIX | Nueva Zelanda | lamento de un iwi concreto; en duda, fuera hasta tener permiso o una edición que lo aclare |
 | Pablo Neruda | 1904-1973 | Chile | murió en 1973; sigue protegido en Chile hasta fines de 2043 y en México hasta fines de 2073. Tiene su estrella, sin versos |
 | Luxorio | s. VI | Túnez | el texto de Wikisource sigue la edición crítica de Rosenblum, 1961 |
 | Coripo | s. VI | Túnez | el texto de Wikisource sigue la edición crítica de Diggle y Goodyear, 1970 |
 | Terenciano Mauro | s. II-III | África romana | no se sabe en qué lugar de África nació |
 | Juliano de Egipto | s. VI | Egipto | la transcripción de Wikisource tiene erratas |
+| Keshavsut | 1866-1905 | India | la transcripción de Wikisource no dice de qué edición sale |
+| Rachel Bluwstein | 1890-1931 | Israel | la fuente no da el año de publicación, y murió en 1931 |
+| Yosano Akiko | 1878-1942 | Japón | no se halló el poema transcrito con su edición |
+| Mirabai | s. XVI | India | solo se hallaron versos sueltos dentro de otros libros |
+| Nezahualcóyotl | 1402-1472 | México | no hay prueba de que los cantos que llevan su nombre sean suyos; entra un canto anónimo |
+| Anónimo quechua |  | Perú | no se halló texto libre con edición y enlace fijo |

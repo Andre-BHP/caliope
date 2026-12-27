@@ -184,16 +184,17 @@ for (const movil of [false, true]) {
 };
 
 BLOQUES.derecha = async ({ pagina }) => {
-for (const [id, letra] of [['ar-al-jansa', 0x628], ['fa-hafez', 0x628], ['hy-vahan-terian', 0x561], ['ka-ilia-chavch', 0x10d0]]) {
+for (const [id, letra] of [['ar-al-jansa', 0x628], ['fa-hafez', 0x628], ['hy-vahan-terian', 0x561], ['ka-ilia-chavch', 0x10d0],
+  ['ur-ghalib', 0x679], ['he-yehuda', 0x5d1], ['yi-morris', 0x5d1], ['hi-kabir', 0x915], ['sa-bhartri', 0x915], ['bn-rabindra', 0x995], ['ta-andal', 0xb95], ['el-constantino', 0x3b1], ['ja-matsuo', 'Letra Japonesa'], ['ko-chong', 'Letra Coreana'], ['vi-nguyen-khuyen', 0x1ec7], ['pl-adam', 0x142], ['uk-taras', 0x456]]) {
   const p = await pagina(), poema = await p.evaluate((id) => fetch('datos/galaxia.json').then((r) => r.json()).then((d) => d.poemas.find((x) => x.id.startsWith(id))?.id), id);
   await p.evaluate((h) => (location.hash = h), 'poema=' + poema + '&lengua=original'); await espera(4500);
-  const v = await p.evaluate(() => { const l = document.querySelector('app-lectura ol [lang]') ?? document.querySelector('app-lectura ol'), s = getComputedStyle(l); return { dir: s.direction, letra: s.fontFamily, cargada: [...document.fonts].filter((f) => f.status === 'loaded').flatMap((f) => f.unicodeRange.split(',').map((r) => r.replace(/[^0-9a-f-]/gi, '').split('-').map((x) => parseInt(x, 16)))) }; });
-  anota('Se lee en su lado y con su letra: ' + poema, v.dir === (/^(ar|fa)/.test(id) ? 'rtl' : 'ltr') && v.cargada.some(([a, b = a]) => a > 0 && a <= letra && letra <= b), v.dir); await p.close();
+  const v = await p.evaluate(() => { const l = document.querySelector('app-lectura ol [lang]') ?? document.querySelector('app-lectura ol'), s = getComputedStyle(l); return { dir: s.direction, letra: s.fontFamily, bajadas: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')), cargada: [...document.fonts].filter((f) => f.status === 'loaded').flatMap((f) => f.unicodeRange.split(',').map((r) => r.replace(/[^0-9a-f-]/gi, '').split('-').map((x) => parseInt(x, 16)))) }; });
+  anota('Se lee en su lado y con su letra: ' + poema, v.dir === (/^(ar|fa|ur|he|yi)/.test(id) ? 'rtl' : 'ltr') && (typeof letra === 'string' ? v.bajadas.includes(letra) : v.cargada.some(([a, b = a]) => a > 0 && a <= letra && letra <= b)), v.dir); await p.close();
 }
 };
 
 // nadie que lea en espanol o en ingles se topa con un nombre o un titulo que solo esta en chino o en cirilico
-const LEGIBLE = /[A-Za-z\u00c0-\u024f]/, AJENO = /[\u0400-\u06ff\u10a0-\u10ff\u3400-\u9fff]/;
+const LEGIBLE = /[A-Za-z\u00c0-\u024f]/, AJENO = /[\u0370-\u06ff\u0900-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 for (const lengua of ['es', 'en'])
   BLOQUES['nombres-' + lengua] = async ({ pagina }) => {
     const p = await pagina('#autor=li-bai&lengua=' + lengua), malos = [], vistos = new Set();
@@ -201,7 +202,7 @@ for (const lengua of ['es', 'en'])
       const textos = await p.$$eval(sel, (l) => l.map((x) => { const c = x.cloneNode(true); c.querySelectorAll('small').forEach((s) => (s.textContent = '')); return c.textContent.trim(); }).filter(Boolean));
       for (const t of textos) { vistos.add(t); if (AJENO.test(t) && !LEGIBLE.test(t)) malos.push(`${lengua} ${sitio}: ${t}`); }
     };
-    for (const h of ['autor=li-bai', 'autor=aleksandr-pushkin', 'autor=velimir-jlebnikov', 'autor=hafez', 'autor=vahan-terian', 'autor=ilia-chavchavadze', 'poema=zh-li-bai-t75f6444e', 'poema=ru-aleksandr-push-evgenii-onegin']) {
+    for (const h of ['autor=li-bai', 'autor=aleksandr-pushkin', 'autor=velimir-jlebnikov', 'autor=hafez', 'autor=vahan-terian', 'autor=ilia-chavchavadze', 'autor=matsuo-basho', 'autor=kim-sowol', 'autor=ghalib', 'poema=zh-li-bai-t75f6444e', 'poema=ru-aleksandr-push-evgenii-onegin']) {
       await p.evaluate((h) => (location.hash = '#' + h), h + '&lengua=' + lengua); await espera(3000);
       for (const [s, sel] of [['etiqueta', '.etiqueta'], ['titulo', '.panel h2'], ['obra', '.obras b'], ['vecino', '.vecinos .t'], ['ciudad', '.ciudades .t'], ['pariente', '.parientes button'], ['muestra', '.muestra span'], ['autor', '.enlace']]) await revisa(s, sel);
     }

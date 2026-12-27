@@ -1,6 +1,6 @@
 # Corpus
 
-2332 poemas, 454 autores, 21 idiomas, 82 países. Generado por `herramientas/preparar_corpus.py` a partir de `datos/crudo/recolectado.json`.
+2387 poemas, 507 autores, 50 idiomas, 103 países. Generado por `herramientas/preparar_corpus.py` a partir de `datos/crudo/recolectado.json`.
 
 ## Reglas que se aplicaron
 
@@ -545,24 +545,53 @@ Cuando no hay año de muerte sino siglo, la página muestra el siglo; el año ap
 | georgiano | 10 | 19 |
 | turco | 8 | 16 |
 
-### Ola 2: África, Oceanía y cuatro del español
+### Ola 2: África, Oceanía, Asia, Europa y pueblos originarios
 
-72 autores de 115 revisados y 151 poemas. 18 mujeres (25 %). 48 autores (67 %) tienen página en menos de 15 Wikipedias.
+125 autores de 174 revisados y 206 poemas. 32 mujeres (26 %). 58 autores (46 %) tienen página en menos de 15 Wikipedias.
 
 | Lengua | Autores | Poemas |
 |---|---:|---:|
-| inglés | 28 | 51 |
+| inglés | 31 | 54 |
 | hawaiano | 10 | 22 |
 | árabe | 9 | 16 |
 | griego antiguo | 6 | 9 |
+| vietnamita | 6 | 6 |
 | español | 4 | 31 |
+| coreano | 4 | 5 |
+| japonés | 4 | 4 |
 | afrikáans | 3 | 5 |
 | latín | 3 | 3 |
+| hebreo | 3 | 3 |
+| polaco | 3 | 3 |
 | portugués | 2 | 4 |
 | suajili | 2 | 3 |
 | xhosa | 2 | 2 |
 | maorí | 2 | 3 |
+| tamil | 2 | 2 |
+| griego moderno | 2 | 3 |
+| ucraniano | 2 | 2 |
+| sueco | 2 | 2 |
+| noruego | 2 | 2 |
+| islandés | 2 | 2 |
 | francés | 1 | 2 |
+| sánscrito | 1 | 1 |
+| hindi | 1 | 1 |
+| bengalí | 1 | 1 |
+| urdu | 1 | 1 |
+| malayo | 1 | 1 |
+| tagalo | 1 | 1 |
+| náhuatl | 1 | 1 |
+| yidis | 1 | 1 |
+| húngaro | 1 | 1 |
+| rumano | 1 | 1 |
+| búlgaro | 1 | 1 |
+| esloveno | 1 | 1 |
+| serbio | 1 | 1 |
+| checo | 1 | 1 |
+| danés | 1 | 1 |
+| estonio | 1 | 1 |
+| lituano | 1 | 1 |
+| finés | 1 | 1 |
 
 ## Licencia de los textos
 

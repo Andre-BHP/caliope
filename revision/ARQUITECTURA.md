@@ -45,3 +45,19 @@ Quién decide qué se ve:
 ## Sin comprobar
 
 Formas dibujadas de conocimiento general, sin fuente leída para este documento: detalles de Santa Prisca, la escalinata de Quito, la planta de los cabildos, el número de cúpulas de Vladímir, la espadaña española y los árboles sin enlace.
+
+## Préstamos (2026-12-26)
+
+Las lenguas que entraron al final no tienen modelos propios. Toman los más cercanos de esta lista (`PRESTADA` en `src/motor/culturas.ts`), y no son retratos de su lugar:
+
+| Lenguas | Toman | Por qué |
+|---|---|---|
+| Japonés, coreano, vietnamita | China | pagoda y techo de teja sobre madera |
+| Tamil, sánscrito, hindi, bengalí, urdu, y el inglés de la India | Persia | cúpula y patio, que llegaron con los mogoles; para el sur tamil y para antes del siglo XVI no corresponde |
+| Malayo | Otomana | mezquita con cúpula y alminares |
+| Hebreo de al-Ándalus | Arabia | casas de azotea |
+| Griego moderno | Italia | teja mediterránea |
+| Polaco, checo, esloveno, húngaro, lituano, estonio, danés | Alemania | ladrillo y aguja |
+| Rumano, búlgaro, serbio, ucraniano, y el hebreo de Biálik | Rusia | cúpulas ortodoxas |
+| Sueco, noruego, finés, islandés | Norteamérica | casas de tabla con torre |
+| Yidis de Nueva York | Norteamérica | es su ciudad |

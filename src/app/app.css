@@ -44,7 +44,6 @@
 .punto { width: 7px; height: 7px; border-radius: 50%; flex: none; display: inline-block; }
 /* cada boton tiene la forma de lo que hace; el material lo pone el estilo de la epoca (public/estilos) */
 .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.iconos { position: absolute; }
 .boton { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: 44px; padding: 0 var(--e-4); border: 1px solid var(--borde); border-radius: var(--radio); background: var(--hoja); color: var(--suave); font: 500 var(--letra-2) / 1.1 var(--letra-ui); cursor: pointer; white-space: nowrap; transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.12s var(--curva); }
 .boton:hover { color: var(--tinta); border-color: var(--acento); }
 .boton:active { transform: translateY(1px); }
@@ -83,7 +82,6 @@
 .marca::before { content: ''; position: absolute; z-index: -1; left: -17vw; top: -19vh; width: calc(100% + 34vw); height: calc(100% + 38vh); background: radial-gradient(closest-side, color-mix(in srgb, var(--fondo) 82%, transparent), transparent); pointer-events: none; }
 .antetitulo { font: 500 0.6875rem/1.3 var(--letra-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento); margin-bottom: var(--e-3); }
 .sello { flex: none; width: 0.82em; height: 0.82em; margin-right: 0.16em; vertical-align: -0.1em; }
-.brazo { fill: var(--sello, #f2799b); stroke: none; }
 .nucleo { fill: var(--tinta); stroke: none; }
 .lema { margin-top: var(--e-2); font: italic var(--letra-4) / 1.2 var(--letra-texto); color: var(--suave); }
 .marca h1 { font-family: var(--letra-titulo); font-weight: var(--peso-titulo); font-size: var(--letra-7); line-height: 0.95; letter-spacing: -0.01em; }

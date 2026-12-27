@@ -1,6 +1,6 @@
 # Calíope
 
-Una galaxia de poemas. 2,332 poemas de dominio público de 454 autores, escritos en español, inglés, francés, portugués, italiano, alemán, ruso, chino clásico, árabe, persa, turco, azerí, armenio, georgiano, griego antiguo, latín, hawaiano, afrikáans, maorí, suajili y xhosa, como una galaxia que se explora con zoom.
+Una galaxia de poemas. 2,387 poemas de dominio público de 507 autores en 50 lenguas, del náhuatl al japonés y del islandés al xhosa, como una galaxia que se explora con zoom.
 
 **Página: https://andre-bhp.github.io/caliope/**
 
@@ -17,7 +17,7 @@ Antes se llamaba «Cien años luz». Calíope es la musa griega de la poesía. C
 - **Se lee en español, en inglés o como se escribió.** «Leer en» está siempre a la vista, se recuerda y viaja en el enlace (`&lengua=en`). Ningún autor ni título queda solo en chino o en ruso: el nombre legible va primero y el original al lado, más chico. En la lectura hay traducción, original o los dos, verso con verso; en chino, también pinyin. La ciudad forma el verso en la lengua elegida, con «Ver original».
 - **Traducciones.** 841 poemas enteros en español e inglés (todos los chinos, rusos, árabes, persas, turcos, azeríes, armenios, georgianos, griegos antiguos, latinos y en afrikáans, y el poema de entrada de muchos autores de otros idiomas; los escritos en inglés solo necesitan el español), y de Eugenio Oneguin el primer capítulo con el resumen de los ocho. **Hechas con IA desde el original, sin revisión de un especialista**, y así lo dice la página en cada una. Los títulos de los 1,894 poemas que no están en español, también. Los demás textos dicen «Todavía sin traducción».
 - **Autores para explorar.** El botón «Autores» los recorre por lengua, lugar y época, y abre con los poco conocidos (página en menos de 15 Wikipedias). «Llévame con alguien nuevo» también los prefiere.
-- **Biografías.** Los 454 autores, de 80 a 120 palabras (menos cuando se sabe poco) en las dos lenguas, escritas con IA a partir de Wikipedia y Wikidata, con enlace a la versión consultada, línea de vida, poema para empezar y retrato de dominio público (261 autores) o emblema (193).
+- **Biografías.** Los 507 autores, de 50 a 120 palabras (menos cuando se sabe poco) en las dos lenguas, escritas con IA a partir de Wikipedia y Wikidata, con enlace a la versión consultada, línea de vida, poema para empezar y retrato de dominio público (261 autores) o emblema (193).
 - **Para cualquier celular.** La página mide cuánto tarda cada cuadro y ajusta sola la nitidez y los efectos hasta que el movimiento sea fluido (`src/motor/calidad.ts`); nunca mira el modelo del aparato. Si no hay WebGL 2 queda la lista completa de autores con sus poemas, biografías y traducciones. Con ahorro de datos no baja las estrellas por explorar.
 - **Recomendaciones.** Los vectores del modelo solo sirven para «Poemas cercanos», las lunas y para el camino de luz; no deciden dónde queda nada.
 - **Estrellas por explorar.** 28,854 poetas de Wikidata muertos hasta 1925 que aún no tienen poemas aquí: cada uno es una estrella tenue que se puede tocar y buscar, con su nombre, sus años, su lugar, su lengua y los enlaces a Wikidata y Wikisource. Lo más antiguo queda cerca del centro. Los datos se leyeron de Wikidata el 2026-12-23 sin corregirlos uno por uno: puede haber errores de origen.
@@ -86,9 +86,9 @@ Medido el 2026-12-26 con `herramientas/rendimiento.mjs` y `herramientas/lighthou
 | Aparato lento de verdad (6x, sin tarjeta, 4G lenta): galaxia quieta | 6 | 60 |
 | El mismo aparato, primeros nombres | 20.5 s | 9.2 s |
 
-Con 454 autores: pruebas, medidas contra la versión publicada y capturas en `revision/MUNDO.md`.
+Con 507 autores: pruebas, medidas contra la versión publicada y capturas en `revision/MUNDO.md`.
 
-Lo que no cumple: en una de cada cinco cargas en celular, un bloqueo de unos 0.1 s mientras se preparan los planetas; y en el aparato más lento, abrir el primer autor detiene la página cerca de medio segundo. La tabla completa por aparato y tamaño está en `revision/CUALQUIER_CELULAR.md`.
+Lo que no cumple: al cargar en celular siempre hay una tarea de unos 0.16 s, y de vez en cuando una mucho más larga (una de 1.3 s en siete cargas) cuya causa no se encontró; y en el aparato más lento, abrir el primer autor detiene la página cerca de medio segundo. La tabla completa por aparato y tamaño está en `revision/CUALQUIER_CELULAR.md`.
 
 Cómo se logra:
 - Una sola escena WebGL en un solo lienzo. Galaxia: todos los poemas en una llamada de dibujo (puntos), autores en otra, polvo en otra.
@@ -113,7 +113,7 @@ Volcados y API: el límite del encargo es 2 GB de descargas. Caben los volcados 
 ## Herramientas y créditos
 
 ### Textos
-- Poemas: [Wikisource](https://wikisource.org) en español, inglés, francés, portugués, italiano, alemán, ruso, chino, árabe, persa, turco, azerí, armenio, georgiano, griego, latín, hawaiano, afrikáans, maorí, suajili y xhosa, y dos textos citados en [Wikipedia](https://www.wikipedia.org). Cada poema guarda el enlace permanente a la revisión leída. Autores muertos en 1925 o antes (fecha de [Wikidata](https://www.wikidata.org), propiedad P570); los que murieron después entran poema por poema, solo si ya es libre en el país del autor, en México y en Estados Unidos (publicado antes de 1931). Detalle en `datos/CORPUS.md`.
+- Poemas: [Wikisource](https://wikisource.org) en español, inglés, francés, portugués, italiano, alemán, ruso, chino, árabe, persa, turco, azerí, armenio, georgiano, griego, latín, hawaiano, afrikáans, maorí, suajili, xhosa, vietnamita, coreano, japonés, tamil, sánscrito, hindi, bengalí, urdu, malayo, tagalo, hebreo, yidis, polaco, húngaro, rumano, búlgaro, ucraniano, esloveno, serbio, checo, sueco, noruego, danés, islandés, estonio, lituano y finés; dos textos citados en [Wikipedia](https://www.wikipedia.org), y el canto náhuatl de la edición de D. G. Brinton (1890) en el [Proyecto Gutenberg](https://www.gutenberg.org/ebooks/12219). Cada poema guarda el enlace permanente a la revisión leída. Autores muertos en 1925 o antes (fecha de [Wikidata](https://www.wikidata.org), propiedad P570); los que murieron después entran poema por poema, solo si ya es libre en el país del autor, en México y en Estados Unidos (publicado antes de 1931). Detalle en `datos/CORPUS.md`.
 
 ### Traducciones, biografías y retratos
 - Traducciones, títulos, resúmenes y biografías: hechos con IA (Claude, de Anthropic), sin revisión de un especialista. No se copió ninguna traducción publicada.
@@ -130,7 +130,7 @@ Volcados y API: el límite del encargo es 2 GB de descargas. Caben los volcados 
 
 ### Página
 - [Angular](https://angular.dev) (MIT) y [Three.js](https://threejs.org) (MIT). Sin bibliotecas nuevas para la galaxia por zoom: mallas instanciadas, sombreadores y lienzo 2D son de Three.js y del navegador.
-- Letras (SIL Open Font License, archivos `public/fuentes/OFL-*.txt`): Cormorant Garamond, IBM Plex Mono (vía [Fontsource](https://fontsource.org)) y Alegreya Sans, en latino y cirílico; Amiri para árabe y persa, y Noto Serif Armenian y Noto Serif Georgian, partidas a lo que usan los poemas y bajadas solo al abrir a esos autores. El chino usa la letra del sistema.
+- Letras (SIL Open Font License, archivos `public/fuentes/OFL-*.txt`): Cormorant Garamond, IBM Plex Mono (vía [Fontsource](https://fontsource.org)) y Alegreya Sans, en latino y cirílico; Amiri para árabe, persa y urdu; EB Garamond para griego; [Noto Serif](https://fonts.google.com/noto) para armenio, georgiano, hebreo, devanagari, bengalí, tamil, japonés y coreano, partidas a lo que usan los poemas (`herramientas/letras.py`, con [fontTools](https://github.com/fonttools/fonttools), MIT) y bajadas solo al abrir a esos autores. El chino usa la letra del sistema.
 
 ### Piezas reutilizadas
 - **iroFactory**, de [RemiH06](https://github.com/RemiH06) (MIT). Se tomaron ideas y se reescribieron en Angular y Three.js:

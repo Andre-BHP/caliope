@@ -59,8 +59,11 @@ p.otro-titulo { margin: calc(var(--e-1) * -1) 0 var(--e-2); font: var(--letra-3)
 .pinyin { display: block; font: 0.8125rem/1.35 'Segoe UI', system-ui, sans-serif; color: var(--tenue); letter-spacing: 0; }
 
 /* escrituras que no traen las letras de la pagina */
+/* hangul, kana e indias llenan todo el alto del renglon: sin aire pisan el rotulo de arriba */
+:is(:lang(ko), :lang(ja), :lang(hi), :lang(sa), :lang(bn), :lang(ta), :lang(vi)).otro-titulo { margin-top: 0; line-height: 1.6; }
+[lang='ja']:not(.otro-titulo) { letter-spacing: 0.06em; }
 [lang='zh']:not(.otro-titulo) { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; letter-spacing: 0.08em; }
-.src [lang='zh'] { line-height: 1.8; }
+.src :is([lang='zh'], [lang='ja'], [lang='ko'], [lang='hi'], [lang='sa'], [lang='bn'], [lang='ta']) { line-height: 1.8; }
 
 /* partes de una obra larga: se lee una a la vez */
 .partes { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-4); padding: var(--e-2) 0; border-block: 1px solid var(--borde); font-family: var(--letra-ui); }
@@ -74,7 +77,7 @@ p.otro-titulo { margin: calc(var(--e-1) * -1) 0 var(--e-2); font: var(--letra-3)
 
 /* un verso que no cabe sigue con sangria: no parece otro verso */
 .versos .src { padding-inline-start: 1.1em; text-indent: -1.1em; }
-/* arabe y persa: cada hemistiquio arranca a la derecha de su columna; la letra enlazada pide mas cuerpo */
-.src:has(> :lang(ar)), .src:has(> :lang(fa)) { direction: rtl; font-size: 1.12em; line-height: 1.75; }
-[data-modo='ambos'] .src:has(> :lang(ar)), [data-modo='ambos'] .src:has(> :lang(fa)) { font-size: 1em; }
+/* arabe, persa, urdu, hebreo y yidis: cada hemistiquio arranca a la derecha de su columna; la letra enlazada pide mas cuerpo */
+.src:has(> :is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(yi))) { direction: rtl; font-size: 1.12em; line-height: 1.75; }
+[data-modo='ambos'] .src:has(> :is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(yi))) { font-size: 1em; }
 .mundo .menor { margin-left: 6px; font-size: 0.92em; opacity: 0.85; }

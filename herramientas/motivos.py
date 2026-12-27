@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-from climas import VOCALES, plano
+from climas import VOCALES, en_espanol, plano
 
 RAIZ = Path(__file__).resolve().parent.parent
 MOTIVOS = ["mar", "luna", "estrellas", "sol", "nieve", "viento", "fuego", "flores", "lluvia", "vino"]
@@ -69,10 +69,11 @@ def main() -> None:
     pub = RAIZ / "public" / "datos"
     g = json.loads((pub / "galaxia.json").read_text(encoding="utf-8"))
     texto = {t["id"]: t["texto"] for a in g["autores"] for t in json.loads((pub / "textos" / f"{a['id']}.json").read_text(encoding="utf-8"))}
+    traducido = en_espanol()
     cuenta, autores = collections.Counter(), collections.defaultdict(set)
     for p in g["poemas"]:
         p.pop("m", None)
-        m = nombra(texto[p["id"]], p["l"])
+        m = nombra(texto[p["id"]], p["l"]) if p["l"] in LISTAS else nombra(traducido.get(p["id"], ""), "es")
         if m:
             p["m"] = m
         for k in m:

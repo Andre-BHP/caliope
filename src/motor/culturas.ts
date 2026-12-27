@@ -1,4 +1,4 @@
-import { Autor, Poema } from './tipos';
+import { Autor, Idioma, Poema } from './tipos';
 
 /**
  * De donde es la arquitectura de un poema: sale del pais y la lengua de su autor.
@@ -8,6 +8,11 @@ export type Cultura = 'mx' | 'andes' | 'pampa' | 'caribe' | 'es' | 'pt' | 'br' |
 /** Sale de cuando murio el autor: antes de 1700, el siglo XVIII y XIX, o ya con autos en la calle. En China, Tang es antigua y Song es media. */
 export type Epoca = 'antigua' | 'media' | 'moderna';
 
+/** Teja y madera de Asia del este; cupula mogola, hermana de la persa; tablas del norte; ladrillo de Europa central; cupulas ortodoxas. */
+const PRESTADA: Partial<Record<Idioma, Cultura>> = {
+  vi: 'zh', ko: 'zh', ja: 'zh', ta: 'persa', sa: 'persa', hi: 'persa', bn: 'persa', ur: 'persa', ms: 'otomana', el: 'it',
+  pl: 'de', cs: 'de', sl: 'de', hu: 'de', lt: 'de', et: 'de', da: 'de', ro: 'ru', bg: 'ru', uk: 'ru', sr: 'ru', sv: 'us', no: 'us', fi: 'us', is: 'us', yi: 'us',
+};
 export function culturaDe(p: Poema, a: Autor): Cultura {
   const pais = a.pais ?? '';
   if (/México/.test(pais)) return 'mx';
@@ -17,6 +22,7 @@ export function culturaDe(p: Poema, a: Autor): Cultura {
   if (/Brasil/.test(pais)) return 'br';
   if (/Estados Unidos|Canadá|Australia|Nueva Zelanda/.test(pais)) return p.l === 'fr' ? 'fr' : 'us';
   if (/^(Suiza|Bélgica)/.test(pais)) return p.l === 'fr' ? 'fr' : 'de';
+  if (p.l === 'he') return /España/.test(pais) ? 'arabe' : 'ru'; // al-Andalus; Bialik, el Imperio ruso
   if (p.l === 'ar') return 'arabe';
   if (p.l === 'fa' || p.l === 'az') return 'persa';
   if (p.l === 'tr') return 'otomana';
@@ -25,7 +31,8 @@ export function culturaDe(p: Poema, a: Autor): Cultura {
   if (p.l === 'haw' || p.l === 'mi' || p.l === 'af' || p.l === 'xh' || /Sudáfrica/.test(pais)) return 'us';
   if (p.l === 'sw') return 'arabe';
   if (p.l === 'grc' || p.l === 'la') return 'it';
-  return p.l;
+  // Las lenguas que siguen toman la arquitectura mas cercana de las que hay: es un prestamo y asi se dice en DECISIONES.md
+  return PRESTADA[p.l] ?? (/^India/.test(pais) ? 'persa' : p.l as Cultura);
 }
 export const epocaDe = (a: Autor): Epoca => (/Song/.test(a.pais ?? '') ? 'media' : a.muerte < 1700 ? 'antigua' : a.muerte < 1905 ? 'media' : 'moderna');
 

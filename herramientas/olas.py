@@ -15,7 +15,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
 LENGUA = {"es": "español", "en": "inglés", "fr": "francés", "pt": "portugués", "it": "italiano", "de": "alemán", "ru": "ruso", "zh": "chino clásico",
           "ar": "árabe", "fa": "persa", "tr": "turco", "az": "azerí", "hy": "armenio", "ka": "georgiano",
-          "haw": "hawaiano", "af": "afrikáans", "sw": "suajili", "xh": "xhosa", "mi": "maorí", "grc": "griego antiguo", "la": "latín"}
+          "haw": "hawaiano", "af": "afrikáans", "sw": "suajili", "xh": "xhosa", "mi": "maorí", "grc": "griego antiguo", "la": "latín",
+          "vi": "vietnamita", "ko": "coreano", "ja": "japonés", "ta": "tamil", "sa": "sánscrito", "hi": "hindi", "bn": "bengalí", "ur": "urdu", "mr": "maratí", "ms": "malayo", "tl": "tagalo", "nah": "náhuatl", "quy": "quechua", "he": "hebreo", "yi": "yidis", "el": "griego moderno", "pl": "polaco", "hu": "húngaro", "ro": "rumano", "bg": "búlgaro", "uk": "ucraniano", "sl": "esloveno", "sr": "serbio", "cs": "checo", "sv": "sueco", "no": "noruego", "da": "danés", "is": "islandés", "et": "estonio", "lt": "lituano", "fi": "finés"}
 TITULO = "## Olas del catálogo mundial"
 
 

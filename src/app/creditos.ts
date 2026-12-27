@@ -37,7 +37,7 @@ const wikiDe = (l: Idioma) => `${l}.wikisource.org`;
       <section>
         <h3>Traducciones y biografías</h3>
         <ul class="lista">
-          <li>{{ L.traducidos().enteros }} poemas están traducidos enteros al español: todos los chinos, los rusos, los árabes, los persas, los turcos, los azeríes, los armenios, los georgianos, los griegos antiguos, los latinos y los escritos en afrikáans, y el poema de entrada de varios autores de otros idiomas. De Eugenio Oneguin va el primer capítulo, con un resumen de los ocho. Los otros {{ faltan() }} siguen en su idioma, con el título traducido. En hawaiano, maorí, suajili y xhosa la IA no es de fiar: esos poemas esperan a alguien que sepa la lengua.</li>
+          <li>{{ L.traducidos().enteros }} poemas están traducidos enteros al español: todos los chinos, los rusos, los árabes, los persas, los turcos, los azeríes, los armenios, los georgianos, los griegos, los latinos y los escritos en afrikáans; los de Japón, Corea, Vietnam, la India, Indonesia y Filipinas; los hebreos, los yidis y los de las lenguas del norte y del este de Europa; y el poema de entrada de varios autores de otros idiomas. De Eugenio Oneguin va el primer capítulo, con un resumen de los ocho. Los otros {{ faltan() }} siguen en su idioma, con el título traducido. En hawaiano, maorí, suajili, xhosa y náhuatl la IA no es de fiar: esos poemas esperan a alguien que sepa la lengua.</li>
           <li>Las traducciones, los títulos y los resúmenes se hicieron con IA (Claude, de Anthropic) desde el original y ningún especialista los ha revisado. No copian ninguna traducción publicada. Pueden tener errores: el original está siempre a un toque.</li>
           <li>Las biografías se escribieron con IA a partir de Wikipedia y Wikidata; cada una enlaza la versión consultada.</li>
           <li>Los retratos vienen de Wikimedia Commons, todos marcados como dominio público; el crédito de cada uno está en la ficha del autor.</li>
@@ -47,7 +47,7 @@ const wikiDe = (l: Idioma) => `${l}.wikisource.org`;
       <section>
         <h3>Textos</h3>
         <ul class="lista">
-          <li>Poemas: Wikisource en {{ nombresIdiomas() }}, y unos pocos textos citados en Wikipedia. Cada poema enlaza a la revisión exacta que se leyó.</li>
+          <li>Poemas: Wikisource en {{ nombresIdiomas() }}, unos pocos textos citados en Wikipedia y el canto náhuatl del Proyecto Gutenberg. Cada poema enlaza a la revisión exacta que se leyó.</li>
           <li>Fechas y países de los autores: Wikidata (fecha de muerte, propiedad P570; nacionalidad, P27), corregidos con Wikipedia donde no coincidían.</li>
           <li>Estrellas por explorar: Wikidata (CC0), poetas muertos hasta 1925. Son datos sin revisar uno por uno. Pablo Neruda aparece como estrella roja, sin versos: su obra todavía tiene derechos.</li>
           <li>Las transcripciones de Wikisource se publican con CC BY-SA 4.0; los poemas, por su edad, son de dominio público.</li>
@@ -75,7 +75,7 @@ const wikiDe = (l: Idioma) => `${l}.wikisource.org`;
       <section>
         <h3>Translations and biographies</h3>
         <ul class="lista">
-          <li>{{ L.traducidos().enteros }} poems are fully translated into English: all the Chinese, Russian, Arabic, Persian, Turkish, Azerbaijani, Armenian, Georgian, Ancient Greek, Latin and Afrikaans ones, and the opening poem of several authors in other languages. Eugene Onegin has its first chapter, with a summary of all eight. The other {{ faltan() }} remain in their own language, with a translated title. In Hawaiian, Māori, Swahili and Xhosa the AI cannot be trusted: those poems wait for someone who knows the language.</li>
+          <li>{{ L.traducidos().enteros }} poems are fully translated into English: all the Chinese, Russian, Arabic, Persian, Turkish, Azerbaijani, Armenian, Georgian, Greek, Latin and Afrikaans ones; those from Japan, Korea, Vietnam, India, Indonesia and the Philippines; the Hebrew and Yiddish ones and those in the languages of northern and eastern Europe; and the opening poem of several authors in other languages. Eugene Onegin has its first chapter, with a summary of all eight. The other {{ faltan() }} remain in their own language, with a translated title. In Hawaiian, Māori, Swahili, Xhosa and Nahuatl the AI cannot be trusted: those poems wait for someone who knows the language.</li>
           <li>Translations, titles and summaries were made with AI (Claude, by Anthropic) from the original, and no specialist has reviewed them. They copy no published translation. They may contain mistakes: the original is always one touch away.</li>
           <li>The biographies were written with AI from Wikipedia and Wikidata; each one links the version consulted.</li>
           <li>The portraits come from Wikimedia Commons, all marked as public domain; each one is credited on its author's page.</li>
@@ -85,7 +85,7 @@ const wikiDe = (l: Idioma) => `${l}.wikisource.org`;
       <section>
         <h3>Texts</h3>
         <ul class="lista">
-          <li>Poems: Wikisource in {{ nombresIdiomas() }}, and a few texts quoted on Wikipedia. Each poem links to the exact revision that was read.</li>
+          <li>Poems: Wikisource in {{ nombresIdiomas() }}, a few texts quoted on Wikipedia and the Nahuatl song from Project Gutenberg. Each poem links to the exact revision that was read.</li>
           <li>Authors' dates and countries: Wikidata (date of death, property P570; citizenship, P27), corrected with Wikipedia where they disagreed.</li>
           <li>Stars to explore: Wikidata (CC0), poets who died by 1925. Their data was not checked one by one. Pablo Neruda appears as a red star, without verses: his work is still under copyright.</li>
           <li>Wikisource transcriptions are published under CC BY-SA 4.0; the poems, because of their age, are in the public domain.</li>
@@ -115,7 +115,7 @@ const wikiDe = (l: Idioma) => `${l}.wikisource.org`;
           <li>{{ L.tr('Mapa de la galaxia: espiral calculada con NumPy (BSD) y semilla fija. Viajes de cámara: el camino óptimo de Van Wijk y Nuij (2003), programado aquí.', 'Galaxy map: a spiral computed with NumPy (BSD) and a fixed seed. Camera journeys: the optimal path of Van Wijk and Nuij (2003), programmed here.') }}</li>
           <li>Pinyin: pypinyin (MIT) {{ L.tr('y', 'and') }} OpenCC (Apache 2.0). {{ L.tr('Retratos: Pillow (MIT-CMU).', 'Portraits: Pillow (MIT-CMU).') }}</li>
           <li>{{ L.tr('Página: Angular (MIT) y Three.js (MIT).', 'Page: Angular (MIT) and Three.js (MIT).') }}</li>
-          <li>{{ L.tr('Letras: Cormorant Garamond, IBM Plex Mono, Alegreya Sans, Amiri (árabe y persa), EB Garamond (griego antiguo) y Noto Serif (armenio y georgiano), todas con licencia SIL Open Font License.', 'Typefaces: Cormorant Garamond, IBM Plex Mono, Alegreya Sans, Amiri (Arabic and Persian), EB Garamond (Ancient Greek) and Noto Serif (Armenian and Georgian), all under the SIL Open Font License.') }}</li>
+          <li>{{ L.tr('Letras: Cormorant Garamond, IBM Plex Mono, Alegreya Sans, Amiri (árabe, persa y urdu), EB Garamond (griego) y Noto Serif (armenio, georgiano, hebreo, devanagari, bengalí, tamil, japonés y coreano), todas con licencia SIL Open Font License.', 'Typefaces: Cormorant Garamond, IBM Plex Mono, Alegreya Sans, Amiri (Arabic, Persian and Urdu), EB Garamond (Greek) and Noto Serif (Armenian, Georgian, Hebrew, Devanagari, Bengali, Tamil, Japanese and Korean), all under the SIL Open Font License.') }}</li>
           <li>
             {{ L.tr('Piezas de', 'Pieces from') }} <a href="https://github.com/RemiH06" target="_blank" rel="noopener">iroFactory, {{ L.tr('de', 'by') }} RemiH06</a> {{ L.tr('(MIT): lectura de poema verso a verso (iro-026), estrellas con halo en una sola textura (iro-013), girar arrastrando con deriva lenta (iro-014) y bucle que se detiene cuando no hace falta (iro-002).', '(MIT): line-by-line poem reading (iro-026), haloed stars in a single texture (iro-013), drag to turn with a slow drift (iro-014) and a loop that stops when it is not needed (iro-002).') }}
           </li>

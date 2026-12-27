@@ -200,6 +200,10 @@ LISTAS = {
         "fuego": "umlilo igazi", "agua": "amanzi ulwandle umlambo imvula", "noche": "ubusuku inyanga inkwenkwezi ubumnyama", "luz": "ilanga izulu ukukhanya", "flor": "intyatyambo*", "bosque": "umthi ihlathi intaka* amasimi",
         "hielo": "ingqele ikhephu", "piedra": "umhlaba ilizwe* ilitye intaba* lizwe* izwe*", "viento": "umoya* moya* ilifu",
     },
+    "nah": {
+        "fuego": "tletl popoca* poctli", "agua": "atl atoyatl ahuach*", "noche": "yohual* metztli citlal*", "luz": "tonameyo* tona* ilhuicac* teocuitla*", "flor": "xochi*", "bosque": "tzinitzca* quechol* zacuan* miahuatototl* tototl*",
+        "hielo": "cetl", "piedra": "chalchiuh* tepetl", "viento": "ehecatl",
+    },
     # el chino se cuenta por caracter
     "zh": {
         "fuego": "火燒焰灰血燭煙炎烽赤熱焚", "agua": "江河海水流波浪舟船湖雨溪潮帆泉池渡浦浮", "noche": "夜月星暗影夢黑暝宵昏暮夕醉燈",
@@ -275,16 +279,29 @@ def contar(texto: str, idioma: str, patrones, memoria) -> tuple[int, list[collec
     return len(palabras), cuenta
 
 
+def en_espanol() -> dict:
+    """{id: traduccion entera al espanol}. Las lenguas sin lista propia se cuentan ahi: es el mismo poema y las palabras ya estan probadas."""
+    sale: dict = {}
+    for f in (RAIZ / "datos" / "idiomas" / "fuente").glob("*.txt"):
+        for b in f.read_text(encoding="utf-8").split("## ")[1:]:
+            c, _, x = b.partition("\n")
+            sale[c.split(" | ")[0]] = "\n".join(l.split("¦")[0].strip() for l in x.split("\n"))
+    return sale
+
+
 def main() -> None:
     pub = RAIZ / "public" / "datos"
     galaxia = json.loads((pub / "galaxia.json").read_text(encoding="utf-8"))
     archivos = {a["id"]: json.loads((pub / "textos" / f"{a['id']}.json").read_text(encoding="utf-8")) for a in galaxia["autores"]}
     texto = {t["id"]: t for lista in archivos.values() for t in lista}
     poemas = galaxia["poemas"]
+    ajeno = {p["id"] for p in poemas if p["l"] not in LISTAS}
+    traducido = en_espanol()
+    lengua = {p["id"]: "es" if p["id"] in ajeno else p["l"] for p in poemas}
     usadas = [l for l in LISTAS if any(p["l"] == l for p in poemas)]
     patrones = {l: [patron(LISTAS[l][t], l) for t in TEMAS] for l in usadas if l != "zh"}
     memoria: dict = {l: {} for l in usadas}
-    datos = {p["id"]: contar(texto[p["id"]]["texto"], p["l"], patrones.get(p["l"]), memoria[p["l"]]) for p in poemas}
+    datos = {p["id"]: contar(traducido[p["id"]] if p["id"] in ajeno else texto[p["id"]]["texto"], lengua[p["id"]], patrones.get(lengua[p["id"]]), memoria[lengua[p["id"]]]) for p in poemas}
     # lo normal en cada idioma: promedio por poema, para que una obra de diez mil versos no mande
     normal = {}
     for l in usadas:
@@ -293,13 +310,13 @@ def main() -> None:
     temas: dict = {}
     for p in poemas:
         n, c = datos[p["id"]]
-        mu, peso = normal[p["l"]], 25 if p["l"] == "zh" else 55  # un poema corto necesita mas de una palabra para salirse mucho
+        mu, peso = normal[lengua[p["id"]]], 25 if p["l"] == "zh" else 55  # un poema corto necesita mas de una palabra para salirse mucho
         nota = [(sum(c[k].values()) + peso * mu[k]) / (n + peso) / mu[k] if c[k] else 0 for k in range(len(TEMAS))]
         orden = sorted(range(len(TEMAS)), key=lambda k: -nota[k])
         if nota[orden[0]] > 0:
             a, b = OBRAS.get(p["id"], (orden[0], orden[1] if nota[orden[1]] > 0 else orden[0]))
             palabras = [w for w, _ in c[a].most_common(3)] + ([w for w, _ in c[b].most_common(2)] if b != a else [])
-            temas[p["id"]] = (a, b, palabras)
+            temas[p["id"]] = (a, b, [] if p["id"] in ajeno else palabras)
     huerfanos = [p for p in poemas if p["id"] not in temas]
     for p in huerfanos:
         v = next((v for v in p["v"] if v in temas), None)
@@ -320,7 +337,7 @@ def main() -> None:
             if p.get("p"):
                 a, b, w = temas[p["id"]]
                 n, c = datos[p["id"]]
-                print(f"  {p['t']}: {TEMAS[a]}/{TEMAS[b]} {w}", [round(sum(c[k].values()) / n / normal[p['l']][k], 2) for k in range(9)])
+                print(f"  {p['t']}: {TEMAS[a]}/{TEMAS[b]} {w}", [round(sum(c[k].values()) / n / normal[lengua[p['id']]][k], 2) for k in range(9)])
         for l in usadas:
             print(l, [round(1000 * x, 1) for x in normal[l]], collections.Counter(TEMAS[int(p["c"][0])] for p in poemas if p["l"] == l).most_common())
             for k in range(9):

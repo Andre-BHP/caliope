@@ -44,16 +44,22 @@ const FAMILIA = "'Alegreya Sans', 'Alegreya Mas', 'Noto Armenio', 'Noto Georgian
 /** Letras que el worker baja solo cuando llega un verso en su escritura. */
 export const ESCRITURAS: { nombre: string; archivo: string; de: RegExp }[] = [
   { nombre: 'Amiri', archivo: 'amiri-arabe-400-normal.woff2', de: /[\u0600-\u06ff]/ },
+  { nombre: 'Noto Hebreo', archivo: 'noto-serif-hebreo-500-normal.woff2', de: /[\u0590-\u05ff]/ },
+  { nombre: 'Noto Devanagari', archivo: 'noto-serif-devanagari-500-normal.woff2', de: /[\u0900-\u0963\u0966-\u097f]/ },
+  { nombre: 'Noto Bengali', archivo: 'noto-serif-bengali-500-normal.woff2', de: /[\u0980-\u09ff]/ },
+  { nombre: 'Noto Tamil', archivo: 'noto-serif-tamil-500-normal.woff2', de: /[\u0b80-\u0bff]/ },
+  { nombre: 'Noto Japones', archivo: 'noto-serif-japones-500-normal.woff2', de: /[\u3040-\u30ff]/ },
+  { nombre: 'Noto Coreano', archivo: 'noto-serif-coreano-500-normal.woff2', de: /[\u1100-\u11ff\uac00-\ud7af]/ },
   { nombre: 'Noto Armenio', archivo: 'noto-serif-armenian-500-normal.woff2', de: /[\u0530-\u058f]/ },
   { nombre: 'Noto Georgiano', archivo: 'noto-serif-georgian-500-normal.woff2', de: /[\u10a0-\u10ff]/ },
   { nombre: 'Garamond Griego', archivo: 'eb-garamond-greek-500-normal.woff2', de: /[\u0370-\u03ff]/ },
   { nombre: 'Garamond Politonico', archivo: 'eb-garamond-greek-ext-500-normal.woff2', de: /[\u1f00-\u1fff]/ },
   { nombre: 'Alegreya Mas', archivo: 'alegreya-sans-ext-500-normal.woff2', de: /\u0259/ }, // la e invertida del azeri
 ];
-/** El arabe y el persa van enlazados: el renglon se dibuja entero, de derecha a izquierda. */
-const ENLAZADA = /[\u0600-\u06ff]/;
-const FAMILIA_ARABE = "'Amiri', 'Alegreya Sans', 'Segoe UI', serif";
-const FAMILIA_HAN = "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
+/** Escrituras cuyos signos se juntan (arabe, las de la India, silabas coreanas antiguas): el renglon se dibuja entero. */
+const DERECHA = /[\u0590-\u06ff]/, ENLAZADA = /[\u0590-\u06ff\u0900-\u097f\u0980-\u09ff\u0b80-\u0bff\u1100-\u11ff\uac00-\ud7af]/;
+const FAMILIA_ENLAZADA = "'Amiri', 'Noto Hebreo', 'Noto Devanagari', 'Noto Bengali', 'Noto Tamil', 'Noto Coreano', 'Alegreya Sans', 'Segoe UI', serif";
+const FAMILIA_HAN = "'Noto Japones', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
 /** Aire entre letra y letra, en partes del cuerpo: entre edificios hace falta mas que en un libro. */
 const AIRE = 0.085;
 
@@ -119,7 +125,7 @@ export function calcularPlano(lienzo: Lienzo, { id, verso, han, ancho: W, idioma
   const t0 = performance.now();
   const g = lienzo.getContext('2d', { willReadFrequently: true }) as Pincel;
   const enlazada = ENLAZADA.test(verso);
-  const familia = han ? FAMILIA_HAN : enlazada ? FAMILIA_ARABE : FAMILIA, peso = han ? 400 : 500, angosto = W < 500;
+  const familia = han ? FAMILIA_HAN : enlazada ? FAMILIA_ENLAZADA : FAMILIA, peso = han ? 400 : 500, angosto = W < 500;
   let tam = 104;
   g.font = `${peso} ${tam}px ${familia}`;
   const mide = (t: string) => g.measureText(t).width + (enlazada ? 0 : letras(t).length * AIRE * tam);
@@ -141,7 +147,7 @@ export function calcularPlano(lienzo: Lienzo, { id, verso, han, ancho: W, idioma
   lineas.forEach((l, i) => {
     const y = 8 + altoLinea * (i + 0.5);
     if (enlazada) {
-      g.direction = 'rtl'; g.textAlign = 'center';
+      g.direction = DERECHA.test(l) ? 'rtl' : 'ltr'; g.textAlign = 'center';
       g.strokeText(l, W / 2, y); g.fillText(l, W / 2, y);
       return;
     }

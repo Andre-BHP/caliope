@@ -263,7 +263,7 @@ export class CiudadVerso {
   /** Lleva la ciudad al verso dado: el worker hace el plano y aqui solo se sube a la GPU. */
   mostrar(verso: string, idioma: string) {
     // pantalla vertical: renglones mas cortos, para que el verso se vea grande y no un hilo
-    const p: PedidoPlano = { id: ++this.pedido, verso: verso.trim() || '·', han: idioma === 'zh', ancho: this.ancho / this.alto < 0.8 ? 400 : 860, idioma };
+    const p: PedidoPlano = { id: ++this.pedido, verso: verso.trim() || '·', han: idioma === 'zh' || idioma === 'ja', ancho: this.ancho / this.alto < 0.8 ? 400 : 860, idioma };
     if (this.obrero && trabajador) return this.obrero.postMessage(p);
     this.lienzo ??= document.createElement('canvas');
     this.aplicar(calcularPlano(this.lienzo, p));
