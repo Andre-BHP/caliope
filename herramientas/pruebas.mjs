@@ -156,9 +156,27 @@ const lang = await p.$$eval('app-lectura [lang]', (l) => [...new Set(l.map((x) =
 
 // el tamano de cada poblacion sale de sus versos y su arquitectura de la cultura y epoca del autor
 BLOQUES.poblaciones = async ({ pagina }) => {
-for (const [h, quiere] of [['es-ramon-lopez-ve-la-suave-patria&ciudad=2', 'pueblo|mx|moderna'], ['es-ramon-lopez-ve-la-suave-patria&ciudad=1', 'pueblo|mx|moderna'], ['ru-aleksandr-push-evgenii-onegin&ciudad=1', 'metrópoli|ru|media'], ['es-jose-hernandez-el-gaucho-martin-fierr&ciudad=1', '|pampa|media'], ['en-john-milton-paradise-lost&ciudad=1', 'metrópoli|en|antigua'], ['pt-luis-vaz-de-ca-os-lusiadas&ciudad=1', '|pt|antigua']]) {
+for (const [h, quiere] of [['es-ramon-lopez-ve-la-suave-patria&ciudad=2', 'pueblo|mx|moderna'], ['es-ramon-lopez-ve-la-suave-patria&ciudad=1', 'pueblo|mx|moderna'], ['ru-aleksandr-push-evgenii-onegin&ciudad=1', 'metrópoli|ru|media'], ['es-jose-hernandez-el-gaucho-martin-fierr&ciudad=1', '|pampa|media'], ['en-john-milton-paradise-lost&ciudad=1', 'metrópoli|en|antigua'], ['pt-luis-vaz-de-ca-os-lusiadas&ciudad=1', '|pt|antigua'],
+  ['ja-matsuo-basho-cuatro-haikus-del-cami&ciudad=1', '|japon|antigua'], ['ko-kim-sowol-azaleas&ciudad=1', '|corea|moderna'], ['ta-andal-tiruppavai-primer-dia&ciudad=1', '|tamil|antigua'], ['nah-anonimo-cantar-canto-otomi-de-los-mex&ciudad=1', '|nahua|antigua']]) {
   const p = await pagina(`#poema=${h}&verso=1`); await espera(1500); const l = await p.evaluate(() => document.querySelector('[data-lugar]')?.dataset.lugar ?? '');
   anota('Poblacion segun versos, cultura y epoca: ' + h.split('&')[0], l.includes(quiere), l); await p.close();
+}
+};
+
+// al entrar solo bajan las letras latinas; las de otra escritura, cuando se abre un autor que las usa
+BLOQUES.letras = async ({ pagina }) => {
+const ajenas = (p) => p.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded' && f.unicodeRange.split(',').every((r) => { const c = parseInt(r.trim().slice(2), 16); return c >= 0x370 && (c < 0x1e00 || c > 0x2bff); })).map((f) => f.family + ' ' + f.unicodeRange.slice(0, 12)));
+const p = await pagina(''); await espera(7000); const antes = await ajenas(p);
+// la visita empieza junto a alguien al azar: si su nombre va en otra escritura, esa letra si hace falta
+const sobran = await p.evaluate(() => { const hay = [...document.querySelector('.etiquetas').textContent].map((c) => c.codePointAt(0)); return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => [f.family, f.unicodeRange, f.unicodeRange.split(',').map((r) => r.trim().slice(2).split('-').map((x) => parseInt(x, 16)))]).filter(([, , r]) => r.every(([c]) => c >= 0x370 && (c < 0x1e00 || c > 0x2bff)) && !r.some(([d, h = d]) => hay.some((c) => c >= d && c <= h))).map(([f, u]) => f + ' ' + u.slice(0, 12)); });
+anota('Al entrar solo bajan las letras que se ven', !sobran.length, `ajenas ${antes.length}, sobran ${sobran.slice(0, 6).join(', ')}`);
+await p.evaluate(() => { location.hash = '#poema=ta-andal-tiruppavai-primer-dia&lengua=original'; }); await espera(6000); const luego = await ajenas(p); anota('Al abrir a Andal bajan las suyas', luego.length > antes.length, luego.join(', ')); await p.close();
+};
+
+BLOQUES.cenefa = async ({ pagina }) => {
+for (const [a, con] of [['kim-sowol', false], ['matsuo-basho', false], ['charles-baudelaire', true]]) {
+  const p = await pagina('#autor=' + a); await espera(5000); const m = await p.evaluate(() => { const f = document.querySelector('.ficha'), s = f && getComputedStyle(f, '::before'); return s ? [s.content === 'none' ? 'sin barra' : s.maskImage || s.webkitMaskImage, document.documentElement.dataset.estilo] : ['sin ficha']; });
+  anota('Cenefa de ' + a + (con ? '' : ': sin barra maciza'), con ? m[0].includes('cenefa-') || m[0] === 'sin barra' : m[0] === 'sin barra' || m[0].includes('gradient'), m.join(' ').slice(0, 120)); await p.close();
 }
 };
 

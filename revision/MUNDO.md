@@ -17,9 +17,9 @@ Lenguas: de 14 a 50. Nueve de los 37 africanos son antiguos, de Egipto, Libia y 
 
 200 de 200 pruebas (Edge, escritorio y celular, español e inglés, axe sin faltas); trece son nuevas y miran que cada letra nueva cargue la suya y se lea en su lado. `prueba_datos.py` en verde. No se probó en Firefox ni en un celular de verdad.
 
-Contra la versión publicada (382 autores, 2,181 poemas), alternadas el 2026-12-26, celular con el procesador 4 veces más lento:
+Contra la versión de 382 autores y 2,181 poemas (commit público 0734690, publicada hasta las 19:45 de ese día), alternadas el 2026-12-26, celular con el procesador 4 veces más lento:
 
-| Medida | Publicada | Esta (507 autores) |
+| Medida | 382 autores | 507 autores |
 |---|---|---|
 | Lighthouse, rendimiento (tres corridas) | 73, 78, 94 | 97, 84, 73 |
 | Lighthouse, tiempo de bloqueo | 1403, 856, 225 ms | 72, 551, 1326 ms |
@@ -37,11 +37,59 @@ Contra la versión publicada (382 autores, 2,181 poemas), alternadas el 2026-12-
 
 Lectura: 125 autores más no la hicieron más lenta. El arranque se partió en tres tareas y la más larga bajó un quinto en la mediana, pero la suma no bajó. El tiempo de bloqueo de Lighthouse varía tanto entre corridas, en las dos versiones, que no dice cuál es mejor. El bloqueo ocasional al cargar sigue: salió uno de 1.3 s en siete cargas y no se encontró su causa.
 
+Contra la de 454 autores (commit público 7b7502d), la que esta sustituyó; se midió después de publicar:
+
+| Medida | 454 autores | 507 autores |
+|---|---|---|
+| Mayor bloqueo al arrancar, mediana de nueve | 230 ms | 163 ms |
+| Peor de las nueve | 437 ms | 387 ms |
+| Suma de bloqueos al arrancar, mediana | 935 ms | 864 ms |
+| Mayor bloqueo al abrir autor | 145 ms | 164 ms |
+| Mayor bloqueo al abrir poema | 207 ms | 191 ms |
+| Mayor bloqueo al entrar a la ciudad | 74 ms | 55 ms |
+| Primera pintura grande (dos rondas) | 908, 1000 ms | 972, 1056 ms |
+| Galaxia, cuadros por segundo (dos rondas) | 51.7, 46.3 | 47.3, 49.8 |
+| Planeta | 60.3, 54.3 | 55.4, 56.4 |
+| Ciudad | 60.2, 60.2 | 58.1, 60.2 |
+| Viaje | 52.7, 52.0 | 52.8, 54.4 |
+
+Lo que salió peor: la primera pintura grande tarda unos 60 ms más (también en las tres rondas contra la de 382, de 28 a 52 ms más), y abrir autor, 19 ms más, dentro de lo que varía entre corridas.
+
 La medida anterior, con 454 autores y sin partir el arranque: aparato lento (6x, sin tarjeta), mayor bloqueo al abrir el primer autor, de 441 a 692 ms contra 485 a 947 de la publicada. No se repitió con 507.
 
 Recorrido de cinco minutos como visitante nuevo, sin buscador: 10 autores, 10 distintos, 5 regiones, 7 lenguas, 3 poco conocidos.
 
 Capturas: `mundo/celular.jpg` y `mundo/escritorio.jpg`; letras nuevas en `mundo/letras-celular.jpg` y `mundo/letras-escritorio.jpg`.
+
+## Más fluido (2026-12-26 a 2026-12-28)
+
+Contra la versión publicada con 507 autores (commit público 042fb1b). Mismo equipo y mismo celular simulado, con el procesador 4 veces más lento:
+
+| Medida | Publicada | Esta |
+|---|---|---|
+| Lighthouse, rendimiento (seis corridas, alternadas de tres en tres) | 76, 88, 97, 80, 80, 95 | 100 en las seis |
+| Lighthouse, tiempo de bloqueo | 1078, 439, 130, 759, 767, 236 ms | 47, 15, 18, 4, 33, 33 ms |
+| Primera pintura grande, mediana | 1.39 s | 1.40 s |
+| Viaje a un autor, cuadros por segundo (tres vueltas) | 41.0 | 48.7 |
+| Viaje a un autor, cuadros tarde / el peor | 15 / 267 ms | 8 / 200 ms |
+| Viaje a un planeta, cuadros por segundo | 38.0 | 38.0 |
+| Viaje a un planeta, el peor cuadro | 183 ms | 133 ms |
+| Vuelta a la galaxia, cuadros por segundo | 51.0 | 57.3 |
+| Galaxia recién llegada de vuelta, cuadros por segundo | 60.3 | 57.3 |
+| Mayor bloqueo al arrancar, medianas de siete y de once cargas | 143, 212 ms | 155, 153 ms |
+| El peor de esas dieciocho cargas | 389 ms | 480 ms |
+| Mayor bloqueo al abrir autor | 173, 166 ms | 147, 161 ms |
+| Suma de bloqueos al abrir autor | 678, 682 ms | 429, 450 ms |
+| Mayor bloqueo al abrir poema | 215, 217 ms | 162, 161 ms |
+| Mayor bloqueo al entrar a la ciudad | 65, 62 ms | 74, 67 ms |
+
+Qué cambió: al entrar solo bajan las letras de los nombres que se ven (antes bajaban las de casi todas las escrituras); la cámara espera a que la hoja esté armada, hasta 0.65 s; durante el viaje los nombres se apagan juntos y vuelven al llegar.
+
+Lo que quedó peor o igual: al volver a la galaxia, el cambio de estilo de la página cae ya con la cámara quieta y se pierden unos 4 cuadros; el viaje a un planeta tiene los mismos cuadros por segundo; entrar a la ciudad sube de 5 a 9 ms, dentro de lo que varía entre corridas. Al cargar sigue saliendo de vez en cuando un bloqueo largo; en el registro del navegador es una tarea interna de Edge, sin código de la página.
+
+Pruebas: 206 de 206 el 2026-12-27. Después se quitó una barra maciza que salía en la hoja de los autores de Asia oriental y se corrieron solo cenefa, letras, movimiento reducido y celular: en verde. La prueba de letras falló una vez porque la visita empezó junto a un autor hebreo; ahora compara con los nombres que se ven y pasó ocho de ocho. No se probó en Firefox ni en un celular de verdad, y no se repitió la medida del aparato más lento.
+
+También: ocho arquitecturas propias (`revision/ARQUITECTURA.md`), 34 textos sin restos de transcripción (`herramientas/erratas.py`) y un poema que era de William Cowper y estaba a nombre de Whittier, cambiado por «Barbara Frietchie».
 
 ## Vallejo, Lorca, Machado y Storni, poema por poema
 

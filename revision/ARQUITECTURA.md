@@ -4,7 +4,7 @@ Es ambientación: ninguna población reproduce un lugar ni dice que el poema ocu
 
 Quién decide qué se ve:
 
-- **Cultura** (14): país y lengua del autor. `src/motor/culturas.ts`.
+- **Cultura** (26): país y lengua del autor. `src/motor/culturas.ts`.
 - **Época**: año de muerte del autor. Antigua, antes de 1700. Media, de 1700 a 1904. Moderna, desde 1905: solo entonces hay asfalto y autos. En China, Tang es antigua y Song es media.
 - **Tamaño**: versos de la población. Caserío, menos de 18. Pueblo, menos de 150. Ciudad, menos de 600. Metrópoli, desde 600. Dentro de cada clase crece verso a verso. `src/motor/mundos.ts`.
 - **Aire** (nieve, mar, lava, pétalos, hora): las palabras del poema. `herramientas/climas.py` y `src/motor/ambiente.ts`.
@@ -27,11 +27,20 @@ Quién decide qué se ve:
 | Lengua alemana | Torre con bulbo, como en Baviera y Austria | Catedral de Colonia: dos agujas; y casa con hastial escalonado | [Colonia](https://en.wikipedia.org/wiki/Cologne_Cathedral), [bulbo](https://en.wikipedia.org/wiki/Onion_dome), [hastial](https://en.wikipedia.org/wiki/Stepped_gable) |
 | Rusia | Iglesia de madera de varias cúpulas, como la de Kizhi (1714) | Catedral blanca de cinco cúpulas, como la de Vladímir, con campanario suelto, como el de Iván el Grande (1508) | [Kizhi](https://www.nationalgeographic.com/travel/article/kizhi-pogost-world-heritage-site), [Vladímir](https://en.wikipedia.org/wiki/Dormition_Cathedral,_Vladimir), [Iván el Grande](https://en.wikipedia.org/wiki/Ivan_the_Great_Bell_Tower) |
 | China | Tang: pagoda cuadrada de ladrillo, como la Gran Pagoda del Ganso Salvaje (652). Song: pagoda octogonal de madera, como la de Yingxian (1056) | La misma, de siete pisos, con pailou | [Ganso Salvaje](https://en.wikipedia.org/wiki/Giant_Wild_Goose_Pagoda), [Yingxian](https://en.wikipedia.org/wiki/Pagoda_of_Fogong_Temple), [paifang](https://en.wikipedia.org/wiki/Paifang) |
+| Japón | Pagoda de madera de tres pisos, con aleros volados | La de cinco pisos de Hōryū-ji, con torii. El santuario y el templo convivieron hasta la separación legal de 1868 | [Hōryū-ji](https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji), [torii](https://en.wikipedia.org/wiki/Torii), [sincretismo](https://en.wikipedia.org/wiki/Shinbutsu-sh%C5%ABg%C5%8D) |
+| Corea | Puerta de muralla con un pabellón | Sungnyemun, Seúl, 1398: arco de piedra y pabellón de dos techos | [Namdaemun](https://en.wikipedia.org/wiki/Namdaemun) |
+| Vietnam | Torre octogonal de cuatro pisos | Torre Phước Duyên de Thiên Mụ, Huế, 1844: octogonal, de ladrillo y siete pisos | [Thiên Mụ](https://en.wikipedia.org/wiki/Thi%C3%AAn_M%E1%BB%A5_Temple) |
+| Norte de la India y Bengala | Templo de una torre curva | Kandariya Mahadeva, Khajuraho, 1025 a 1050: pórticos y torres que suben hasta la mayor | [Kandariya Mahadeva](https://en.wikipedia.org/wiki/Kandariya_Mahadeva_Temple) |
+| Sur tamil | Gopuram de cuatro gradas | Gopuram de siete gradas con figuras pintadas, como los de Madurai | [Gopuram](https://en.wikipedia.org/wiki/Gopuram), [Madurai](https://en.wikipedia.org/wiki/Meenakshi_Temple) |
+| Náhuatl | Basamento con un adoratorio | Templo Mayor de Tenochtitlan: dos adoratorios, de Tláloc y de Huitzilopochtli, cada uno con su escalinata | [Templo Mayor](https://en.wikipedia.org/wiki/Templo_Mayor) |
+| Griego moderno | Iglesia de cruz inscrita con cúpula | Kapnikarea, Atenas, siglo XI, con campanario suelto | [Kapnikarea](https://en.wikipedia.org/wiki/Church_of_Panagia_Kapnikarea) |
+| Noruega y Suecia | Iglesia de madera de techos escalonados, como la de Borgund, hacia 1200 | La misma, mayor | [Borgund](https://en.wikipedia.org/wiki/Borgund_Stave_Church) |
 
 ## Casas, calles y árboles
 
 - **Calles**: damero en América, a escuadra en China, sin plan en Europa y Rusia.
 - **Muros**: vigas a la vista en Alemania y en la Inglaterra antigua ([timber framing](https://en.wikipedia.org/wiki/Timber_framing)); troncos en la aldea rusa ([izba](https://en.wikipedia.org/wiki/Izba)); ladrillo en Inglaterra después de 1700, tras el incendio de 1666 y la [ley de reconstrucción de Londres](https://en.wikipedia.org/wiki/Rebuilding_of_London_Act_1666).
+- **Casas de las ocho últimas**: [machiya](https://en.wikipedia.org/wiki/Machiya) de madera en Japón, [hanok](https://en.wikipedia.org/wiki/Hanok) en Corea, [casa tubo](https://en.wikipedia.org/wiki/Tube_house) en Vietnam (en Hanói, desde fines del siglo XIX) y tablas pintadas de [rojo de Falun](https://en.wikipedia.org/wiki/Falun_red) en Suecia y Noruega.
 - **Árboles**: jacaranda y maguey en México, [ombú](https://en.wikipedia.org/wiki/Phytolacca_dioica) en la pampa, palmera en el Caribe y Brasil, ciprés en Italia y España, abedul en Rusia, bambú y ciruelo en China, coníferas en Alemania y Norteamérica.
 
 ## Licencias que se tomaron
@@ -44,20 +53,18 @@ Quién decide qué se ve:
 
 ## Sin comprobar
 
-Formas dibujadas de conocimiento general, sin fuente leída para este documento: detalles de Santa Prisca, la escalinata de Quito, la planta de los cabildos, el número de cúpulas de Vladímir, la espadaña española y los árboles sin enlace.
+Las arquitecturas árabe, persa, otomana y del Cáucaso (alminar cuadrado, iván, cascada de cúpulas, iglesia de tambor), y en las ocho últimas los colores de los muros, las casas mexicas, griegas e indias y los árboles. Formas dibujadas de conocimiento general, sin fuente leída para este documento: detalles de Santa Prisca, la escalinata de Quito, la planta de los cabildos, el número de cúpulas de Vladímir, la espadaña española y los árboles sin enlace.
 
 ## Préstamos (2026-12-26)
 
-Las lenguas que entraron al final no tienen modelos propios. Toman los más cercanos de esta lista (`PRESTADA` en `src/motor/culturas.ts`), y no son retratos de su lugar:
+Japón, Corea, Vietnam, India, el sur tamil, el náhuatl, Grecia, Noruega y Suecia ya tienen lo suyo. Estas lenguas todavía toman los modelos más cercanos de esta lista (`PRESTADA` en `src/motor/culturas.ts`), y no son retratos de su lugar:
 
 | Lenguas | Toman | Por qué |
 |---|---|---|
-| Japonés, coreano, vietnamita | China | pagoda y techo de teja sobre madera |
-| Tamil, sánscrito, hindi, bengalí, urdu, y el inglés de la India | Persia | cúpula y patio, que llegaron con los mogoles; para el sur tamil y para antes del siglo XVI no corresponde |
+| Urdu | Persia | cúpula y patio, que llegaron con los mogoles |
 | Malayo | Otomana | mezquita con cúpula y alminares |
 | Hebreo de al-Ándalus | Arabia | casas de azotea |
-| Griego moderno | Italia | teja mediterránea |
 | Polaco, checo, esloveno, húngaro, lituano, estonio, danés | Alemania | ladrillo y aguja |
 | Rumano, búlgaro, serbio, ucraniano, y el hebreo de Biálik | Rusia | cúpulas ortodoxas |
-| Sueco, noruego, finés, islandés | Norteamérica | casas de tabla con torre |
+| Finés e islandés | Norteamérica | casas de tabla con torre |
 | Yidis de Nueva York | Norteamérica | es su ciudad |

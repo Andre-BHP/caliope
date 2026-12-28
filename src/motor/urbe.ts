@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Cultura, Epoca } from './culturas';
+import { Cultura, Epoca, raizDe } from './culturas';
 import { conTorres, E, estampaDe, Segunda, trazaDe } from './estampa';
 import { LUZ, Obra, plazaDe } from './monumentos';
 import { TipoCiudad } from './mundos';
@@ -152,7 +152,7 @@ function formaMata(m: Mata, cultura: Cultura, segunda: Segunda): THREE.BufferGeo
   } else if (m === 'cipres') o.cono(0, 0, 0, 0.03, 0.03, 0.12, 4, '#5d463f').cono(0, 0.1, 0, 0.13, 0.12, 0.3, 6, copa, -1).cono(0, 0.4, 0, 0.12, 0, 0.55, 6, copa, -1);
   else if (m === 'agave')
     for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; o.pon(new THREE.ConeGeometry(0.055, 0.42, 3).translate(0, 0.21, 0), copa, -1, (x) => x.makeRotationFromEuler(new THREE.Euler(0, -a, k === 6 ? 0 : -0.72, 'YXZ'))); }
-  else if (m === 'farol' && cultura === 'zh') o.caja(0, 0, 0, 0.026, 0.56, 0.026, '#7a4a40').caja(0.05, 0.55, 0, 0.14, 0.02, 0.02, '#7a4a40').cono(0.1, 0.38, 0, 0.045, 0.06, 0.06, 6, '#ff7a55', 1).cono(0.1, 0.44, 0, 0.06, 0.045, 0.06, 6, '#ff7a55', 1);
+  else if (m === 'farol' && raizDe(cultura) === 'zh') o.caja(0, 0, 0, 0.026, 0.56, 0.026, '#7a4a40').caja(0.05, 0.55, 0, 0.14, 0.02, 0.02, '#7a4a40').cono(0.1, 0.38, 0, 0.045, 0.06, 0.06, 6, '#ff7a55', 1).cono(0.1, 0.44, 0, 0.06, 0.045, 0.06, 6, '#ff7a55', 1);
   else if (m === 'farol') o.caja(0, 0, 0, 0.028, 0.5, 0.028, '#8d84ab').cono(0, 0.5, 0, 0.045, 0.06, 0.09, 5, LUZ, 1).cono(0, 0.59, 0, 0.075, 0, 0.05, 5, '#8d84ab');
   else o.cono(0, 0, 0, 0.26, 0.24, 0.16, 7, copa, -1).cono(0, 0.16, 0, 0.27, 0, 0.3, 7, copa, -1);
   return o.fin();

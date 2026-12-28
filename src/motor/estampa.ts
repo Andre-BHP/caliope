@@ -45,6 +45,22 @@ const BASE: Record<Cultura, Estampa> = {
   otomana: { muros: ['#e8dcc8', '#c98a6a', '#8fa8a0', '#e8dcc8', '#b0906a', '#c8b48c'], tejas: ['#b0583c', '#a04e36', '#bc6848'], copas: ['#3f7a52', '#5f8a55', '#d88aa8'], fabrica: 1, segunda: 'cipres', tierra: '#6a5444', campo: '#5a7a4c', casas: [[C, A, C], [C, A, C, T, C], [C, C, A, L, T, C]], verso: [C, A, C, A] },
   // toba y basalto, balcones de madera; Tiflis, Guiumri
   caucaso: { muros: ['#c08a72', '#a87860', '#8a7a78', '#cfa488', '#9a8a80', '#b8947c'], tejas: ['#a85c44', '#8a5a4c', '#6a6468'], copas: ['#4f8a55', '#6a9a50', '#3f7450'], fabrica: 0, rodapie: true, segunda: 'conifera', tierra: '#5e4c40', campo: '#5a7a48', casas: [[A, C, A], [A, L, C, A], [L, C, A, L, T]], verso: [A, C, A, L] },
+  // machiya: madera oscura, papel claro y teja gris; Kioto, Kanazawa
+  japon: { muros: ['#6f5a4c', '#e0d6c4', '#7d6656', '#5f4e44', '#d8ccb6', '#86705c'], tejas: ['#4a5260', '#565c68', '#8a7650'], copas: ['#e59ab8', '#3f7a58', '#c8543c'], fabrica: 2, segunda: 'bambu', tierra: '#5a5046', campo: '#46785a', casas: [[H, A, H], [A, U, A, C], [A, U, A, C, A]], verso: [A, U, A, C] },
+  // hanok: cal entre postes y teja oscura de alero curvo; en el campo, paja
+  corea: { muros: ['#e4dccc', '#d8ccb8', '#c8b89e', '#e8e0d2', '#b09a80', '#dccfb8'], tejas: ['#434a56', '#4e5560', '#3c4450'], copas: ['#c8643c', '#3f7450', '#d8a03c'], fabrica: 1, segunda: 'conifera', tierra: '#6a5644', campo: '#5a7a4c', casas: [[H, H, U], [U, U, C, U], [U, C, U, U, C]], verso: [U, U, C, U] },
+  // casas tubo de fachada ocre y teja; Hoi An, el barrio viejo de Hanoi
+  vietnam: { muros: ['#d8b04a', '#e0c070', '#c8a050', '#e4d8b8', '#7fa890', '#cf9a48'], tejas: ['#8a4a38', '#9a5640', '#7a4436'], copas: ['#2f8a50', '#4a9a58', '#3a7f5a'], fabrica: 0, segunda: 'palmera', tierra: '#7a5642', campo: '#3f8a4c', casas: [[H, A, H], [A, U, A, T], [A, U, T, A, C]], verso: [A, U, A, T] },
+  // arenisca, azoteas y toldos; Benares, Agra, Calcuta
+  india: { muros: ['#d08a60', '#c47a54', '#e0b888', '#d8a070', '#8fb0b8', '#e4cfa8'], tejas: ['#a85a42', '#b8704c', '#9a5240'], copas: ['#3f8a4c', '#5a9a4c', '#d8703c'], fabrica: 0, rodapie: true, segunda: 'palmera', tierra: '#8a6246', campo: '#6f8a48', casas: [[H, P, H, P], [P, L, T, P, K], [P, L, K, T, P]], verso: [P, K, L, P] },
+  // muros de cal con franja roja, corredor de postes y palma; Tamil Nadu
+  tamil: { muros: ['#ece0c8', '#d8785a', '#e8c878', '#6fb0a8', '#ece0c8', '#d89a6a'], tejas: ['#b05a3c', '#a04e34', '#c06a48'], copas: ['#2f8a48', '#3f9a50', '#d8a83c'], fabrica: 4, segunda: 'palmera', tierra: '#8a4e36', campo: '#4a8a44', casas: [[H, L, H], [L, H, A, L, T], [L, P, T, A, K]], verso: [L, P, A, L] },
+  // cal bruñida y greca roja, azotea y choza de zacate; el valle de Mexico antes de 1521
+  nahua: { muros: ['#ece6dc', '#e2dacc', '#b8463c', '#ece6dc', '#d8c8ac', '#e6ded0'], tejas: ['#a08a58', '#8a7648', '#b09a64'], copas: ['#4a8a55', '#3f7a52', '#6a9a50'], fabrica: 0, rodapie: true, segunda: 'cipres', tierra: '#7a6048', campo: '#4a7a50', casas: [[H, H, P], [P, H, P, P], [P, P, K, P, H]], verso: [P, P, K, P] },
+  // cal, postigos de color y teja baja; las islas y la Atenas vieja
+  grecia: { muros: ['#f0ece4', '#e8d8b8', '#f0ece4', '#e0b890', '#d8c8a8', '#b8ccd8'], tejas: ['#c07850', '#b06a44', '#cc8a60'], copas: ['#7f9068', '#6a8058', '#8f9a70'], fabrica: 0, segunda: 'cipres', tierra: '#8a745c', campo: '#80845a', casas: [[P, A, P], [A, P, C, P, A], [C, P, A, C, L]], verso: [P, A, C, P] },
+  // tablas pintadas de rojo falun, ocre y blanco; Bergen, Dalarna
+  nordica: { muros: ['#9a3a30', '#8a342c', '#d8a850', '#e4dcd0', '#a84438', '#6a7a80'], tejas: ['#4a4a50', '#5a5048', '#3f464e'], copas: ['#3f6a4c', '#4a7a50', '#7a9a58'], fabrica: 2, segunda: 'abedul', tierra: '#4e4840', campo: '#4f7450', casas: [[A, V, A], [V, A, V, G], [V, G, A, V, M]], verso: [A, V, A, G] },
 };
 
 export function estampaDe(c: Cultura, e: Epoca, tipo: TipoCiudad): Estampa {

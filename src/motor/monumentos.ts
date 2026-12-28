@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Cultura, Epoca } from './culturas';
+import { Cultura, Epoca, raizDe } from './culturas';
 import { TipoCiudad } from './mundos';
 
 /*
@@ -454,7 +454,175 @@ const caucaso: Alzar = (o, z, s, grande) => {
   } else o.caja(0.95 * s, 0, c + 0.55 * s, 0.26 * s, 0.5 * s, 0.09 * s, '#c89a80').cruz(0.95 * s, 0.14 * s, c + 0.61 * s, s * 0.9); // jachkar, la piedra con cruz
 };
 
-const MAYOR: Record<Cultura, Alzar> = { arabe: arabia, persa: persia, otomana, caucaso, mx: parroquia, andes: convento, pampa: cabildo, caribe: catedralHabana, es: espana, pt: portugal, br: minas, it: italia, fr: francia, en: inglaterra, us: norte, de: alemania, ru: rusia, zh: china };
+/** Japon: pagoda cuadrada de madera con aleros muy volados y aguja de anillos, como la de cinco pisos de Horyu-ji. */
+const japon: Alzar = (o, z, s, grande) => {
+  const pisos = grande ? 5 : 3, G = Math.PI / 4, teja = '#4a5262';
+  o.cono(0, 0, z, 1.12 * s, 1.06 * s, 0.14 * s, 4, '#8a8494', 0, G).caja(0, 0, z + 0.82 * s, 0.4 * s, 0.09 * s, 0.24 * s, '#9a94a4');
+  let y = 0.14 * s;
+  for (let k = 0; k < pisos; k++) {
+    const m = (0.42 - k * 0.045) * s, h = (k ? 0.2 : 0.36) * s, r = m * 1.414, alero = r + 0.52 * s;
+    o.caja(0, y, z, m * 2, h, m * 2, '#ece2d0');
+    for (const e of [-1, -0.34, 0.34, 1]) o.caja(e * m, y, z + m, 0.06 * s, h, 0.05 * s, '#a8402f');
+    o.caja(0, y + h * 0.12, z + m + 0.015 * s, m * 0.52, h * 0.7, 0.03, LUZ, 0.95);
+    y += h;
+    o.cono(0, y, z, r * 1.05, alero * 0.92, 0.07 * s, 4, '#a8402f', 0.25, G).cono(0, y + 0.07 * s, z, alero, r * 0.8, 0.2 * s, 4, teja, 0, G);
+    y += 0.25 * s;
+  }
+  o.cono(0, y, z, 0.035 * s, 0.02 * s, 0.85 * s, 5, ORO, 0.7);
+  for (let k = 0; k < 5; k++) o.cono(0, y + (0.2 + k * 0.1) * s, z, (0.1 - k * 0.011) * s, (0.1 - k * 0.011) * s, 0.03 * s, 8, ORO, 0.7);
+};
+/** Torii: dos postes, travesano y dintel curvo. */
+function torii(o: Obra, z: number, s: number) {
+  for (const e of [-1, 1]) o.cono(e * 0.62 * s, 0, z, 0.075 * s, 0.06 * s, 1.15 * s, 8, '#c8452f', 0.22).cono(e * 0.62 * s, 0, z, 0.1 * s, 0.1 * s, 0.1 * s, 8, '#3a343e');
+  o.caja(0, 0.86 * s, z, 1.5 * s, 0.09 * s, 0.07 * s, '#c8452f', 0.22).caja(0, 1.13 * s, z, 1.62 * s, 0.09 * s, 0.11 * s, '#c8452f', 0.22).caja(0, 1.22 * s, z, 1.76 * s, 0.05 * s, 0.16 * s, '#3a343e').caja(0, 0.95 * s, z, 0.14 * s, 0.18 * s, 0.05 * s, '#3a343e');
+  for (const e of [-1, 1]) o.pon(new THREE.BoxGeometry(0.3 * s, 0.05 * s, 0.16 * s), '#3a343e', 0, (m) => m.makeRotationZ(e * 0.22).setPosition(e * 0.98 * s, 1.275 * s, z));
+}
+
+/** Techo de cuatro aguas con el alero levantado y el lomo a lo largo de x. */
+function techoCurvo(o: Obra, y: number, z: number, w: number, d: number, h: number, color: string) {
+  const v = [[-w, 0.1 * h, d], [w, 0.1 * h, d], [w, 0.1 * h, -d], [-w, 0.1 * h, -d], [-w * 0.86, 0.3 * h, d * 0.5], [w * 0.86, 0.3 * h, d * 0.5], [w * 0.86, 0.3 * h, -d * 0.5], [-w * 0.86, 0.3 * h, -d * 0.5], [-w * 0.7, h, 0], [w * 0.7, h, 0], [0, -0.04 * h, d * 0.96], [0, -0.04 * h, -d * 0.96]];
+  const c = [[0, 10, 4], [10, 5, 4], [10, 1, 5], [1, 2, 5], [2, 6, 5], [2, 11, 6], [11, 7, 6], [11, 3, 7], [3, 0, 7], [0, 4, 7], [4, 5, 9], [4, 9, 8], [6, 7, 8], [6, 8, 9], [5, 6, 9], [7, 4, 8]];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap((t) => t.flatMap((i) => v[i])), 3));
+  o.pon(g, color, 0, (m) => m.makeTranslation(0, y, z)).caja(0, y + h * 0.97, z, w * 1.44, h * 0.09, h * 0.12, '#d8d0c4');
+}
+/** Corea: puerta de muralla con arco y pabellon de dos techos, como Sungnyemun, en Seul (1398). */
+const corea: Alzar = (o, z, s, grande) => {
+  const w = (grande ? 1.25 : 0.85) * s, d = 0.42 * s, h = (grande ? 0.62 : 0.4) * s, zz = z - 0.1 * s;
+  o.caja(0, 0, zz, w * 2, h, d * 2, '#b0a698').caja(0, h, zz, w * 2.04, 0.06 * s, d * 2.06, '#8f8578');
+  const a = (grande ? 0.2 : 0.14) * s;
+  o.caja(0, 0, zz + d, a * 2, h * 0.5, 0.03, LUZ, 0.85).disco(0, h * 0.5, zz + d + 0.016 * s, a, LUZ, 0.85);
+  let y = h + 0.06 * s;
+  for (let k = 0; k < (grande ? 2 : 1); k++) {
+    const m = w * (k ? 0.62 : 0.76), p = d * (k ? 0.6 : 0.72), al = (k ? 0.22 : 0.3) * s, n = k ? 4 : 5;
+    o.caja(0, y, zz, m * 2, al, p * 2, k ? '#7a3a30' : '#2f6a5c').vanos(0, y + al * 0.12, zz + p, n, (m * 2) / n, (m * 1.3) / n, al * 0.66, 0.85);
+    for (let j = 0; j <= n; j++) o.caja(-m + (j * m * 2) / n, y, zz + p + 0.01 * s, 0.05 * s, al, 0.05 * s, '#b0402f');
+    y += al;
+    o.caja(0, y, zz, m * 2.12, 0.08 * s, p * 2.2, '#3f9a80', 0.28);
+    techoCurvo(o, y + 0.07 * s, zz, m * 1.36, p * 1.75, 0.36 * s, '#444c5a');
+    y += 0.26 * s;
+  }
+};
+
+/** Vietnam: torre octogonal de siete pisos junto al rio, como la de la pagoda Thien Mu, en Hue (1844). */
+const vietnam: Alzar = (o, z, s, grande) => {
+  const pisos = grande ? 7 : 4, G = Math.PI / 8;
+  o.cono(0, 0, z, 0.9 * s, 0.86 * s, 0.1 * s, 8, '#a08a76', 0, G).cono(0, 0.1 * s, z, 0.74 * s, 0.7 * s, 0.1 * s, 8, '#b89a80', 0, G);
+  let y = 0.2 * s;
+  for (let k = 0; k < pisos; k++) {
+    const r = (0.52 - k * 0.043) * s, h = (0.34 - k * 0.012) * s;
+    o.cono(0, y, z, r, r * 0.97, h, 8, '#d8a48a', 0, G).caja(0, y + h * 0.14, z + r * 0.92, 0.14 * s, h * 0.5, 0.03, LUZ, 0.95).disco(0, y + h * 0.64, z + r * 0.92 + 0.016 * s, 0.07 * s, LUZ, 0.95);
+    o.cono(0, y + h, z, r * 1.04, r * 1.2, 0.05 * s, 8, '#e8d8b8', 0.12, G).cono(0, y + h + 0.05 * s, z, r * 1.2, r * 0.9, 0.06 * s, 8, '#8a5a48', 0, G);
+    y += h + 0.1 * s;
+  }
+  o.cono(0, y, z, 0.13 * s, 0.05 * s, 0.14 * s, 8, '#e8d8b8', 0.3).cono(0, y + 0.14 * s, z, 0.05 * s, 0, 0.26 * s, 6, ORO, 0.8);
+};
+
+/** Norte de la India: plataforma, salas que suben y torre curva con su rueda de piedra, como Kandariya Mahadeva, en Khajuraho (1025 a 1050). */
+const india: Alzar = (o, z, s, grande) => {
+  const piedra = '#d09a68', clara = '#e4bc88', sombra = '#b07a50', zz = z - (grande ? 0.5 : 0.2) * s;
+  const torre = (x: number, y: number, tz: number, r: number, luz = 0.06) => {
+    o.torno(x, y, tz, [[r, 0], [r * 1.02, r * 0.5], [r * 0.95, r * 1.1], [r * 0.8, r * 1.8], [r * 0.58, r * 2.45], [r * 0.34, r * 2.9]], 8, clara, luz);
+    o.cono(x, y + r * 2.86, tz, r * 0.46, r * 0.46, r * 0.16, 12, sombra).cono(x, y + r * 3.02, tz, r * 0.16, r * 0.2, r * 0.14, 8, ORO, 0.6).cono(x, y + r * 3.16, tz, r * 0.16, 0, r * 0.3, 6, ORO, 0.8);
+  };
+  const w = grande ? 1.05 : 0.7, fondo = grande ? 2.3 : 1.35;
+  o.caja(0, 0, zz, w * 2 * s, 0.16 * s, fondo * s, sombra).caja(0, 0.16 * s, zz, w * 1.8 * s, 0.14 * s, (fondo - 0.2) * s, piedra);
+  for (let k = 0; k < 4; k++) o.caja(0, 0, zz + (fondo / 2 + 0.24 - k * 0.07) * s, 0.42 * s, (0.08 + k * 0.075) * s, 0.08 * s, '#c08a5c');
+  const y = 0.3 * s, tz = zz - (grande ? 0.55 : 0.2) * s, r = (grande ? 0.52 : 0.4) * s;
+  o.caja(0, y, tz, r * 2.1, 0.5 * s, r * 2.1, piedra);
+  for (let k = 0; k < 3; k++) o.caja(0, y + (0.1 + k * 0.15) * s, tz, r * 2.2, 0.035 * s, r * 2.2, clara, 0.15);
+  if (grande) for (const [dx, dz] of [[-1, 0], [1, 0], [0, 1], [-0.72, 0.72], [0.72, 0.72]]) torre(dx * r * 0.86, y + 0.42 * s, tz + dz * r * 0.86, r * (dx && dz ? 0.36 : 0.5));
+  torre(0, y + 0.5 * s, tz, r * 0.92);
+  // las salas, cada vez mas bajas hacia la entrada, con techo escalonado
+  for (let k = 0; k < (grande ? 2 : 1); k++) {
+    const m = (grande ? 0.44 - k * 0.12 : 0.27) * s, cz = tz + r + (grande ? 0.36 + k * 0.62 : 0.2) * s, h = (0.42 - k * 0.08) * s;
+    o.caja(0, y, cz, m * 2, h, m * 1.7, piedra).cono(0, y + h, cz, m * 1.5, m * 0.9, 0.18 * s, 4, clara, 0.05, Math.PI / 4).cono(0, y + h + 0.18 * s, cz, m * 0.9, m * 0.2, 0.2 * s, 4, clara, 0.05, Math.PI / 4).cono(0, y + h + 0.38 * s, cz, m * 0.2, 0, 0.12 * s, 6, ORO, 0.7);
+    for (const e of [-1, 1]) o.caja(e * (m + 0.01 * s), y + h * 0.35, cz, 0.03, h * 0.42, m * 0.9, LUZ, 0.85);
+    if (k === (grande ? 1 : 0)) o.caja(0, y, cz + m * 0.86, m * 0.8, h * 0.8, 0.03, LUZ, 0.95);
+  }
+};
+
+/** Sur tamil: gopuram, la torre de entrada en gradas llenas de figuras pintadas, como las de Madurai y Srirangam. */
+const tamil: Alzar = (o, z, s, grande) => {
+  const pisos = grande ? 7 : 4, tonos = ['#3f9a98', '#d8604a', '#e0a83c', '#5a82c0', '#cf6f98', '#6aa858'], W = (grande ? 0.95 : 0.72) * s, D = (grande ? 0.55 : 0.44) * s;
+  o.caja(0, 0, z, W * 2.1, 0.5 * s, D * 2.1, '#c8b498').caja(0, 0, z + D * 1.05, 0.34 * s, 0.42 * s, 0.03, LUZ, 0.95);
+  for (const e of [-1, 1]) for (const k of [0.38, 0.74]) o.caja(e * W * k * 1.2, 0.03 * s, z + D * 1.06, 0.06 * s, 0.44 * s, 0.05 * s, '#e4d4b8');
+  if (grande) for (const e of [-1, 1]) { o.caja(e * (W + 0.72 * s), 0, z - 0.1 * s, 1.2 * s, 0.42 * s, 0.18 * s, '#e8dcc8'); for (let k = 0; k < 6; k++) o.caja(e * (W + (0.24 + k * 0.2) * s), 0, z - 0.005 * s, 0.1 * s, 0.4 * s, 0.03, '#c0483a'); }
+  let y = 0.5 * s;
+  for (let k = 0; k < pisos; k++) {
+    const u = 1 - k * (grande ? 0.088 : 0.13), w = W * u, d = D * u, h = (0.27 - k * 0.008) * s, n = Math.max(3, 9 - k);
+    o.caja(0, y, z, w * 1.9, h, d * 1.9, '#d8b48c', 0.1).caja(0, y + h * 0.88, z, w * 2.02, h * 0.16, d * 2.04, '#f0dcb0', 0.22).caja(0, y + h * 0.1, z + d * 0.97, 0.15 * s * u, h * 0.62, 0.03, LUZ, 0.95);
+    for (let j = 0; j < n; j++) { const x = (j - (n - 1) / 2) * ((w * 1.8) / n); if (Math.abs(x) > 0.11 * s) o.caja(x, y + h * 0.06, z + d * 0.98, w * 0.13, h * 0.66, 0.07 * s, tonos[(j * 2 + k) % 6], 0.3).cono(x, y + h * 0.72, z + d * 0.98, w * 0.075, w * 0.03, w * 0.08, 5, tonos[(j + k * 3) % 6], 0.35); }
+    for (const e of [-1, 1]) for (const q of [-0.4, 0.4]) o.caja(e * w * 0.97, y + h * 0.06, z + q * d, 0.06 * s, h * 0.66, d * 0.4, tonos[(k + (q > 0 ? 1 : 4)) % 6], 0.25);
+    y += h;
+  }
+  const u = 1 - pisos * (grande ? 0.088 : 0.13), w = W * u, r = D * u * 0.95;
+  o.pon(new THREE.CylinderGeometry(r, r, w * 2, 12, 1, false, 0, Math.PI), '#3f9a98', 0.25, (m) => m.makeRotationZ(Math.PI / 2).setPosition(0, y, z));
+  for (const e of [-1, 1]) o.pon(new THREE.CircleGeometry(r * 1.2, 12, 0, Math.PI), '#e0a83c', 0.4, (m) => m.makeRotationY(e * Math.PI / 2).setPosition(e * w * 1.02, y, z));
+  for (let k = 0; k < 5; k++) o.cono((k - 2) * w * 0.42, y + r * 0.95, z, 0.035 * s, 0, 0.2 * s, 6, ORO, 0.9);
+};
+
+/** Mexicas: basamento escalonado con dos escalinatas y dos adoratorios, el rojo y el azul, como el Templo Mayor; en el pueblo, uno solo. */
+const nahua: Alzar = (o, z, s, grande) => {
+  const cuerpos = grande ? 4 : 3, W = (grande ? 1.45 : 0.85) * s, D = (grande ? 0.95 : 0.75) * s, h = (grande ? 0.32 : 0.25) * s, cal = '#d8cbb8', zz = z - 0.35 * s;
+  for (let k = 0; k < cuerpos; k++) { const q = k * 0.17 * s; o.caja(0, k * h, zz, (W - q) * 2, h, (D - q) * 2, k % 2 ? '#cfc0aa' : cal).caja(0, (k + 0.82) * h, zz, (W - q) * 2.02, h * 0.18, (D - q) * 2.02, '#b0443a', 0.12); }
+  const alto = cuerpos * h, sube = (cuerpos - 1) * 0.17 * s + 0.12 * s, frente = zz + D, lados = grande ? [-0.42 * s, 0.42 * s] : [0], a = (grande ? 0.52 : 0.46) * s;
+  const largo = Math.hypot(alto, sube + 0.1 * s), giro = Math.atan2(alto, sube + 0.1 * s);
+  for (const x of lados) {
+    for (let k = 0; k < 8; k++) { const f = (k + 1) / 8; o.caja(x, 0, frente + (0.1 * s - (k / 8) * (sube + 0.1 * s)), a, alto * f, 0.05 * s + (sube + 0.1 * s) / 8, k % 2 ? '#e8dcc8' : '#cbbca4', 0.1); }
+    for (const e of [-1, 1]) o.pon(new THREE.BoxGeometry(0.07 * s, 0.09 * s, largo), '#ece2d2', 0.15, (m) => m.makeRotationX(giro).setPosition(x + e * (a / 2 + 0.02 * s), alto / 2 + 0.05 * s, frente + 0.1 * s - (sube + 0.1 * s) / 2));
+  }
+  const tonos = grande ? ['#3f7fb8', '#b8402f'] : ['#b8402f'];
+  lados.forEach((x, i) => {
+    const m = (grande ? 0.3 : 0.27) * s, cz = zz - 0.08 * s;
+    o.caja(x, alto, cz, m * 2, 0.34 * s, m * 1.6, '#ece2d2').caja(x, alto, cz + m * 0.81, m * 0.8, 0.27 * s, 0.03, LUZ, 0.95);
+    o.cono(x, alto + 0.34 * s, cz, m * 1.5, m * 1.1, 0.36 * s, 4, tonos[i], 0.22, Math.PI / 4);
+    for (const e of [-1, 0, 1]) o.disco(x + e * m * 0.55, alto + 0.53 * s, cz + m * 0.95, 0.045 * s, '#f0e6d4', 0.6);
+    for (const e of [-1, 0, 1]) o.caja(x + e * m * 0.6, alto + 0.7 * s, cz, 0.08 * s, 0.1 * s, 0.08 * s, '#ece2d2', 0.2);
+  });
+  // braseros a los pies de la escalinata
+  for (const x of grande ? [-0.86, 0, 0.86] : [-0.42, 0.42]) o.cono(x * s, 0, frente + 0.3 * s, 0.09 * s, 0.13 * s, 0.24 * s, 8, '#a08a78').cono(x * s, 0.24 * s, frente + 0.3 * s, 0.1 * s, 0, 0.22 * s, 6, '#ff9a4a', 1);
+};
+
+/** Grecia: iglesia bizantina de cruz inscrita, con cupula sobre tambor de ocho lados, como Kapnikarea, en Atenas (siglo XI). */
+const grecia: Alzar = (o, z, s, grande) => {
+  const muro = '#d8bc98', teja = '#b8683f', w = (grande ? 0.82 : 0.55) * s, h = (grande ? 0.72 : 0.5) * s, zz = z - 0.35 * s;
+  o.caja(0, 0, zz, w * 2, h, w * 2, muro).cono(0, h, zz, w * 1.5, w * 0.9, 0.12 * s, 4, teja, 0, Math.PI / 4);
+  o.aguas(0, h, zz, w * 0.95, 0.34 * s, w * 2.04, teja).aguas(0, h, zz, w * 0.95, 0.34 * s, w * 2.04, teja, true);
+  o.caja(0, h * 0.95, zz, w * 0.86, 0.12 * s, w * 1.98, muro).caja(0, h * 0.95, zz, w * 1.98, 0.12 * s, w * 0.86, muro);
+  for (let k = 1; k < 4; k++) o.caja(0, (h * k) / 4, zz, w * 2.01, 0.025 * s, w * 2.01, '#b0603f');
+  const cupulin = (x: number, y: number, cz: number, r: number, al: number) => {
+    o.cono(x, y, cz, r, r, al, 8, muro, 0, Math.PI / 8);
+    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; o.pon(new THREE.BoxGeometry(r * 0.3, al * 0.62, 0.03), LUZ, 0.95, (m) => m.makeRotationY(a).setPosition(x + Math.sin(a) * r * 0.94, y + al * 0.52, cz + Math.cos(a) * r * 0.94)); }
+    o.cono(x, y + al, cz, r * 1.12, r * 1.02, 0.03 * s, 8, '#ece0cc', 0.1, Math.PI / 8).cupula(x, y + al + 0.03 * s, cz, r * 1.04, teja, 0.72).cruz(x, y + al + r * 0.74, cz, s * 0.9);
+  };
+  cupulin(0, h + 0.16 * s, zz, w * 0.44, 0.38 * s);
+  // nartex con tres frontones y portico
+  const f = zz + w + 0.18 * s;
+  o.caja(0, 0, f - 0.05 * s, w * 1.9, h * 0.62, 0.36 * s, muro);
+  for (const e of [-1, 0, 1]) o.aguas(e * w * 0.63, h * 0.62, f - 0.05 * s, w * 0.6, 0.16 * s, 0.38 * s, teja).caja(e * w * 0.63, 0.03 * s, f + 0.135 * s, w * 0.24, h * 0.38, 0.03, LUZ, e ? 0.7 : 0.95).disco(e * w * 0.63, 0.03 * s + h * 0.38, f + 0.152 * s, w * 0.12, LUZ, e ? 0.7 : 0.95);
+  if (grande) { const x = -w - 0.32 * s; o.caja(x, 0, zz + 0.3 * s, 0.36 * s, 1.3 * s, 0.36 * s, muro).caja(x, 0.85 * s, zz + 0.49 * s, 0.13 * s, 0.3 * s, 0.03, LUZ, 0.9).cono(x, 1.3 * s, zz + 0.3 * s, 0.31 * s, 0, 0.24 * s, 4, teja, 0, Math.PI / 4).cruz(x, 1.52 * s, zz + 0.3 * s, s * 0.8); }
+};
+
+/** Noruega y Suecia: iglesia de madera de techos escalonados y remates de dragon, como la de Borgund (hacia 1200). */
+const nordica: Alzar = (o, z, s, grande) => {
+  const pared = '#5f4232', tabla = '#7a5640', techo = '#3c3434', e0 = grande ? 1.15 : 0.85, S = s * e0, zz = z - 0.3 * s;
+  o.caja(0, 0, zz, 1.5 * S, 0.1 * S, 1.75 * S, '#8a8290').caja(0, 0.1 * S, zz, 1.36 * S, 0.3 * S, 1.6 * S, tabla);
+  for (let k = 0; k < 6; k++) o.caja((k - 2.5) * 0.23 * S, 0.2 * S, zz + 0.805 * S, 0.1 * S, 0.15 * S, 0.02, LUZ, 0.75);
+  // galeria, nave y torrecilla: cada techo sale de entre el de abajo
+  const cuerpo = (y: number, w: number, h: number, t: number, d: number, hueco: boolean) => { o.caja(0, y, zz, w * S, h * S, d * S, pared).aguas(0, y + h * S, zz, (w + 0.22) * S, t * S, (d + 0.14) * S, techo); if (hueco) o.caja(0, y + h * 0.45 * S, zz + (d / 2 + 0.005) * S, w * 0.3 * S, h * 0.5 * S, 0.03, LUZ, 0.9); };
+  for (const x of [-1, 1]) o.pon(new THREE.BoxGeometry(0.46 * S, 0.05 * S, 1.8 * S), techo, 0, (m) => m.makeRotationZ(-x * 0.75).setPosition(x * 0.6 * S, 0.53 * S, zz));
+  o.caja(0, 0.4 * S, zz, 1.02 * S, 0.2 * S, 1.66 * S, tabla);
+  cuerpo(0.4 * S, 0.8, 0.42, 0.62, 1.3, true);
+  cuerpo(1.2 * S, 0.4, 0.26, 0.34, 0.56, true);
+  cuerpo(1.66 * S, 0.22, 0.18, 0.2, 0.3, true);
+  o.cono(0, 1.98 * S, zz, 0.09 * S, 0, 0.55 * S, 4, techo, 0, Math.PI / 4).caja(0, 2.5 * S, zz, 0.02 * S, 0.12 * S, 0.02 * S, ORO, 0.8);
+  // portico con su fronton y las cabezas de dragon en las puntas
+  o.caja(0, 0.1 * S, zz + 0.9 * S, 0.42 * S, 0.38 * S, 0.24 * S, tabla).aguas(0, 0.48 * S, zz + 0.9 * S, 0.6 * S, 0.36 * S, 0.3 * S, techo).caja(0, 0.1 * S, zz + 1.025 * S, 0.2 * S, 0.32 * S, 0.03, LUZ, 0.95);
+  for (const [y, d] of [[1.44, 0.72], [1.8, 0.35]] as const) for (const q of [-1, 1]) o.pon(new THREE.ConeGeometry(0.035 * S, 0.26 * S, 5), '#8a6a48', 0.25, (m) => m.makeRotationX(q * 0.9).setPosition(0, y * S, zz + q * (d + 0.08) * S));
+};
+
+const MAYOR: Record<Cultura, Alzar> = { japon, corea, vietnam, india, tamil, nahua, grecia, nordica, arabe: arabia, persa: persia, otomana, caucaso, mx: parroquia, andes: convento, pampa: cabildo, caribe: catedralHabana, es: espana, pt: portugal, br: minas, it: italia, fr: francia, en: inglaterra, us: norte, de: alemania, ru: rusia, zh: china };
 
 /** Molino de campo: torre y aspas. */
 function molino(o: Obra, x: number, z: number, muro: string, techo: string) {
@@ -471,7 +639,10 @@ export function plazaDe(tipo: TipoCiudad, c: Cultura, e: Epoca, [hx, hz]: [numbe
   MAYOR[c](o, atras - 0.35 * s, s, mayorGrande, e);
   o.piso = 0;
   if (c === 'mx') { if (campo) pozo(o, 0.9, '#a5583f'); else { kiosco(o, 0, grande ? 1.35 : 1.15, '#2f8f7a', '#e8e0f0'); papelPicado(o, hx, hz, 0); } }
-  else if (c === 'zh') { if (campo) pozo(o, 0.9, '#45596b'); else pailou(o, hz * 0.35, grande ? 1.35 : 1.1); }
+  else if (c === 'japon') { if (campo) pozo(o, 0.9, '#4a5262'); else torii(o, hz * 0.5, grande ? 1.35 : 1.1); }
+  else if (c === 'tamil' || c === 'india') { if (campo) pozo(o, 0.9, '#b08a60'); else fuente(o, 0, grande ? 1.2 : 0.9, '#d8b088'); }
+  else if (c === 'nahua') { if (!campo) o.cono(0, 0, 0, 0.62, 0.58, 0.16, 12, '#b0a090').cono(0, 0.16, 0, 0.46, 0.46, 0.05, 12, '#c8b49c', 0.1).cono(0, 0.21, 0, 0.12, 0.15, 0.16, 8, '#a08a78').cono(0, 0.37, 0, 0.13, 0, 0.26, 6, '#ff9a4a', 1); else pozo(o, 0.8, '#a08a58'); }
+  else if (raizDe(c) === 'zh') { if (campo) pozo(o, 0.9, '#45596b'); else if (c === 'zh') pailou(o, hz * 0.35, grande ? 1.35 : 1.1); else fuente(o, 0, grande ? 1.1 : 0.85, '#b8b0a4'); }
   else if (c === 'pampa') { if (campo) pozo(o, 0.95, '#a08a58'); else obelisco(o, grande ? 1.25 : 0.95); }
   else if (c === 'pt') { if (campo) pozo(o, 0.9, '#b5603f'); else columna(o, grande ? 1.3 : 1.05, 'bola'); }
   else if (c === 'br') { if (campo) columna(o, 0.75, 'cruz'); else if (e === 'moderna') kiosco(o, 0, 1.25, '#5f8a6a', '#efe9e2'); else fuente(o, 0, grande ? 1.2 : 0.95); }

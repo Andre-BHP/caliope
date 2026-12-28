@@ -341,7 +341,7 @@ export class CiudadVerso {
     }
     // en pantalla ancha cabe tambien el edificio mayor, que esta detras de la plaza
     if (!vertical) {
-      const [, hz, atrio] = this.u.uPlaza.value, z = -(this.fondo / 2 + 0.95 + hz * 2 + atrio * 0.55), alto = atrio * (this.donde.includes('|zh|') ? 1.75 : 0.95);
+      const [, hz, atrio] = this.u.uPlaza.value, z = -(this.fondo / 2 + 0.95 + hz * 2 + atrio * 0.55), alto = atrio * (/\|(zh|japon|vietnam|tamil)\|/.test(this.donde) ? 1.75 : 0.95);
       d = Math.max(d, ((alto * cu - z * cg * su) * 1.12) / tv + z * cg * cu + alto * su);
     }
     this.distMeta = d;

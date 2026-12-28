@@ -390,4 +390,7 @@
   .lc-otro { margin: -4px 0 6px; }
 }
 
+/* en un viaje los nombres se apagan todos de una vez */
+.etiquetas { transition: opacity 0.22s var(--curva); }
+.etiquetas.callados { opacity: 0; transition-duration: 0.16s; }
 @starting-style { .etiquetas ::ng-deep .etiqueta { opacity: 0; } }

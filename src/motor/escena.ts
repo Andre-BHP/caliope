@@ -331,7 +331,9 @@ function vuelo(w0: number, w1: number, D: number) {
 const suave = (k: number) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 const vuelta = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)); // el giro mas corto
 
-const CIRILICO = /[\u0400-\u052f]/, SOLO_HAN = /^[\u3000-\u303f\u3400-\u9fff\uff00-\uffef\u{20000}-\u{2ffff}…]+$/u;
+/** Letras que no trae la latina de la pagina: cada una vive en su archivo y se baja al verse. */
+const OTRA_LETRA = /[\u0259\u0370-\u1cff\u1f00-\u1fff\u3040-\u30ff\uac00-\ud7af]/;
+const SOLO_HAN = /^[\u3000-\u303f\u3400-\u9fff\uff00-\uffef\u{20000}-\u{2ffff}…]+$/u;
 
 /** Cede el hilo: lo que la persona haga entra antes que el paso siguiente. */
 const respiro = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
@@ -958,6 +960,7 @@ export class Escena {
     if (e.lang) el.lang = e.lang;
     el.setAttribute('aria-hidden', 'true');
     this.capaEtiquetas.appendChild(el);
+    if (OTRA_LETRA.test(e.texto)) [e.ancho, e.alto] = this.medirTexto(e.texto, e.clases, true);
     return (e.el = el);
   }
 
@@ -966,7 +969,7 @@ export class Escena {
   private regla = document.createElement('canvas').getContext('2d')!;
   private medidas = new Map<string, [number, number]>();
   /** Mide el nombre con un lienzo: leer offsetWidth obligaria a acomodar toda la pagina a media animacion. */
-  private medirTexto(texto: string, clase: string): [number, number] {
+  private medirTexto(texto: string, clase: string, deVerdad = false): [number, number] {
     const k = `${clase}|${texto}`, ya = this.medidas.get(k);
     if (ya) return ya;
     let l = this.letras.get(clase);
@@ -986,6 +989,8 @@ export class Escena {
       this.medidas.set(k, m);
       return m;
     }
+    // medir en hebreo, hindi o griego baja su letra: antes de que el nombre se vea basta un calculo
+    if (!deVerdad && OTRA_LETRA.test(texto)) return [Math.ceil([...texto].length * (l.tam * 0.52 + (parseFloat(l.entre) || 0))) + 1, Math.ceil(l.alto)];
     this.regla.font = l.font;
     this.regla.letterSpacing = l.entre;
     const m: [number, number] = [Math.ceil(this.regla.measureText(l.mayus ? texto.toUpperCase() : texto).width) + 1, Math.ceil(l.alto)];
@@ -993,17 +998,17 @@ export class Escena {
     return m;
   }
 
-  /** Llego una letra (la cirilica se baja al primer titulo ruso): las medidas hechas con otra no valen. */
+  /** Llego una letra (cada escritura se baja con su primer nombre a la vista): las medidas hechas con otra no valen. */
   private volverAMedir = () => {
-    for (const k of this.medidas.keys()) if (CIRILICO.test(k)) this.medidas.delete(k);
-    for (const e of this.etiquetas) if (CIRILICO.test(e.texto)) [e.ancho, e.alto] = this.medirTexto(e.texto, e.clases);
+    for (const k of this.medidas.keys()) if (OTRA_LETRA.test(k)) this.medidas.delete(k);
+    for (const e of this.etiquetas) if (e.el && OTRA_LETRA.test(e.texto)) [e.ancho, e.alto] = this.medirTexto(e.texto, e.clases, true);
     this.pedirCuadro();
   };
 
   /** Cada letra y grosor de las hojas, en ratos libres: la primera vez que se usa una, acomodar el texto tarda el doble y el nombre brinca. */
   private calentarLetras() {
     const c = getComputedStyle(this.capaEtiquetas), [t, u, m] = ['--letra-texto', '--letra-ui', '--letra-mono'].map((v) => c.getPropertyValue(v));
-    const cola = [`500 38px ${t}`, `400 17px ${t}`, `italic 400 17px ${t}`, `italic 500 20px ${t}`, `400 15px ${u}`, `500 13px ${u}`, `italic 400 13px ${u}`, `500 11px ${m}`, `400 11px ${m}`], cirilicas = [`400 17px ${t}`, `400 13px ${u}`];
+    const cola = [`500 38px ${t}`, `600 24px ${t}`, `400 17px ${t}`, `italic 400 17px ${t}`, `italic 500 20px ${t}`, `400 15px ${u}`, `500 13px ${u}`, `italic 400 13px ${u}`, `500 11px ${m}`, `400 11px ${m}`], cirilicas = [`400 17px ${t}`, `400 13px ${u}`];
     // por trozos: el abecedario de un golpe detiene la pagina el doble que sus partes
     const trozos = ['abcdefghijklm', 'nopqrstuvwxyz', 'ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789 .,;:¿?¡!', 'ñáéíóúüçãõàèêöäß', '·–«»’'];
     const calentar = (f: string, k = 0) => this.ocio(() => {
@@ -1019,7 +1024,7 @@ export class Escena {
     this.ocio(seguir, 600);
   }
 
-  /** Mide todos los titulos en ratos libres: la primera vez que se mide ruso o chino el sistema busca la letra y tarda. */
+  /** Mide en ratos libres los titulos en letra latina y china; los demas, cuando se vean. */
   private medirDeAntemano() {
     const lista = [...this.datos.autores.map((a) => [this.rotulos.letrero(a), 'etiqueta de-autor']), ...this.datos.poemas.map((p) => [recortar(this.rotulos.titulo(p)), 'etiqueta de-planeta'])];
     let i = 0;
@@ -1128,6 +1133,8 @@ export class Escena {
     }
   }
 
+  private callados = false;
+  private desdeCallados = 0;
   private colocadas: unknown = null;
   private vueltasNombres = 0;
   private seguirEtiquetas() {
@@ -1445,7 +1452,17 @@ export class Escena {
     }
     const ruta = vuelo(this.dist, d1, this.centro.distanceTo(c1));
     this.viaje = { c0: this.centro.clone(), c1: c1.clone(), ruta, t0: performance.now(), dur: dur ?? Math.max(750, Math.min(3400, 500 + ruta.S * 400)), p0: this.pitch, p1: pitch, y0: this.yaw, dy: vuelta(yaw - this.yaw) };
+    this.perdon = 400;
     this.correr();
+  }
+
+  private perdon = 0; // ms de tirones que un viaje puede reponer
+  private retenida = 0;
+  /** La camara no despega hasta que la hoja termino de armarse: los dos juntos daban tirones. Con tope, para que tocar siempre responda. */
+  retener(lista: Promise<unknown>, tope = 650) {
+    if (!this.viaje) return;
+    const mio = (this.retenida = performance.now() + tope);
+    lista.then(() => { if (this.retenida === mio) this.retenida = 0; });
   }
 
   /** Desde donde mirar un sector: el angulo en que sus mundos, con todo y anillos, menos se enciman. */
@@ -1495,7 +1512,11 @@ export class Escena {
   }
 
   enfocar(xyz: [number, number, number] | null, dist?: number) {
-    if (!xyz) return this.viajar(new THREE.Vector3(), this.lejos(), PITCH_GALAXIA, this.yaw);
+    if (!xyz) {
+      this.viajar(new THREE.Vector3(), this.lejos(), PITCH_GALAXIA, this.yaw);
+      // quitar una hoja con cientos de renglones ocupa los primeros cuadros
+      return this.retener(new Promise<void>((r) => { let n = 3; const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), 250);
+    }
     const v = this.vistaSector(xyz);
     this.viajar(new THREE.Vector3(...xyz), dist ?? Math.min(this.dist, this.movil ? 3.1 : 2.25), v.pitch, v.yaw);
   }
@@ -1805,8 +1826,7 @@ export class Escena {
     this.ancho = Math.max(1, Math.round(r.width));
     this.alto = Math.max(1, Math.round(r.height));
     this.px = Math.min(devicePixelRatio || 1, 1.5) * ESCALA_PX[this.calidad.nivel];
-    if (this.renderer.getPixelRatio() !== this.px) this.renderer.setPixelRatio(this.px);
-    this.renderer.setSize(this.ancho, this.alto, false);
+    this.renderer.setDrawingBufferSize(this.ancho, this.alto, this.px); // de una vez: por separado el lienzo se rehacia dos veces
     this.vista();
     for (const c of this.capas) this.escalar(c);
     this.ciudad?.medir(this.ancho, this.alto, this.desplazarMeta);
@@ -1853,13 +1873,16 @@ export class Escena {
   private cuadro(t: number) {
     this.raf = 0;
     if (this.ultimo && this.calidad.cuadro(t, t - this.ultimo)) this.aplicarCalidad();
-    const dt = this.ultimo ? Math.min(64, t - this.ultimo) : 16, quieto = this.sinMovimiento;
+    const paso = this.ultimo ? t - this.ultimo : 16, dt = Math.min(64, paso), quieto = this.sinMovimiento;
     this.ultimo = t;
     if (!quieto && t > this.quietoHasta && !this.dentro) {
       // deriva lenta; ante un planeta abierto es un vaiven corto, para que ningun vecino termine enfrente
       if (this.planetaAbierto) { this.vaiven += dt * 0.00024; this.yaw += dt * 0.00024 * VAIVEN * Math.cos(this.vaiven); } else this.yaw += dt * 0.000035;
     }
     if (this.viaje) {
+      if (performance.now() < this.retenida) this.viaje.t0 = performance.now();
+      // tras un tiron se sigue desde donde iba, en vez de saltar a donde ya deberia ir
+      else if (paso > 45 && this.perdon > 0) { const p = Math.min(this.perdon, paso - 24); this.perdon -= p; this.viaje.t0 += p; }
       // si la ciudad aun no esta lista, la bajada se hace lenta a media altura en vez de esperar pegada al suelo
       if (this.dentro && this.paso.k === 0 && !this.ciudadLista) this.viaje.t0 += dt * Math.max(0, Math.min(0.985, ((performance.now() - this.viaje.t0) / this.viaje.dur - 0.28) / 0.22));
       const v = this.viaje, k = Math.min(1, (performance.now() - v.t0) / v.dur), s = suave(k), [u, d] = v.ruta.en(s);
@@ -1940,7 +1963,9 @@ export class Escena {
     this.camara.updateMatrixWorld();
     const vista = `${this.centro.x.toFixed(2)},${this.centro.y.toFixed(2)},${this.centro.z.toFixed(2)},${this.dist.toFixed(2)},${this.yaw.toFixed(1)}`;
     // durante un viaje basta revisar cada seis cuadros que sectores estan cerca
-    const sigue = this.porSeguir.shift();
+    const callar = !!this.viaje && !this.dentro && mov;
+    if (callar !== this.callados) { this.callados = callar; this.capaEtiquetas.classList.toggle('callados', callar); this.desdeCallados = t; this.colocadas = null; }
+    const sigue = callar && this.porSeguir.length === 1 ? undefined : this.porSeguir.shift(); // nombrar puede esperar a llegar
     if (sigue) { sigue(); this.pedirCuadro(); }
     if (this.porRearmar && this.espera-- > 0) this.pedirCuadro();
     else if (this.porRearmar) { this.porRearmar = false; this.revisarSectores(); }
@@ -1976,7 +2001,9 @@ export class Escena {
       this.pasar(e, k, t);
     }
     else if (this.nube > 0 && this.nubesListas) this.pasar(this.prepararPaso().e, 0, t);
-    if (this.dentro || this.uEntra.value < 0.72) this.ocultarEtiquetas(); else if (this.calidad.nivel < 2 || !this.viaje || this.vueltaNombres++ % 2) this.moverEtiquetas(); // al entrar, primero las luces y luego los nombres
+    // en un viaje los nombres no se alcanzan a leer y moverlos en cada cuadro es lo que mas lo traba: se apagan juntos y vuelven al llegar
+    if (callar) { if (t - this.desdeCallados < 200) this.seguirEtiquetas(); }
+    else if (this.dentro || this.uEntra.value < 0.72) this.ocultarEtiquetas(); else if (this.calidad.nivel < 2 || !this.viaje || this.vueltaNombres++ % 2) this.moverEtiquetas(); // al entrar, primero las luces y luego los nombres
   }
 
   /** Encima del planeta: las nubes de la bajada y, por el hueco que se abre, la ciudad. */

@@ -53,6 +53,7 @@ node herramientas/descubrir.mjs                       # mil visitantes simulados
 .venv/Scripts/python herramientas/retratos.py         # retratos de dominio público de Commons -> public/datos/retratos/
 .venv/Scripts/python herramientas/fichas.py           # revisa extensión y poema inicial de las biografías
 .venv/Scripts/python herramientas/olas.py             # suma las olas del catálogo (datos/olas); va antes de posiciones.py
+.venv/Scripts/python herramientas/erratas.py          # quita restos de la transcripción; va justo después de olas.py
 .venv/Scripts/python herramientas/traducciones.py     # datos/idiomas -> nombres, fichas, traducciones, pinyin y búsqueda por lengua
 .venv/Scripts/python herramientas/parejas.py          # -> revision/PAREJAS_50.md
 npm install
@@ -88,7 +89,7 @@ Medido el 2026-12-26 con `herramientas/rendimiento.mjs` y `herramientas/lighthou
 
 Con 507 autores: pruebas, medidas contra la versión publicada y capturas en `revision/MUNDO.md`.
 
-Lo que no cumple: al cargar en celular siempre hay una tarea de unos 0.16 s, y de vez en cuando una mucho más larga (una de 1.3 s en siete cargas) cuya causa no se encontró; y en el aparato más lento, abrir el primer autor detiene la página cerca de medio segundo. La tabla completa por aparato y tamaño está en `revision/CUALQUIER_CELULAR.md`.
+Lo que no cumple: al cargar en celular siempre hay una tarea de unos 0.16 s, y de vez en cuando una más larga (hasta 0.48 s en dieciocho cargas), que es trabajo interno de Edge; al volver a la galaxia se pierden unos cuatro cuadros ya con la cámara quieta; y en el aparato más lento, abrir el primer autor detiene la página cerca de medio segundo. La tabla completa por aparato y tamaño está en `revision/CUALQUIER_CELULAR.md`.
 
 Cómo se logra:
 - Una sola escena WebGL en un solo lienzo. Galaxia: todos los poemas en una llamada de dibujo (puntos), autores en otra, polvo en otra.

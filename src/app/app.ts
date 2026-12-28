@@ -131,12 +131,18 @@ export class App implements OnDestroy {
 
   protected readonly idiomas = computed(() => {
     const d = this.datos();
-    return d ? IDIOMAS.filter((l) => d.poemas.some((p) => p.l === l)).map((l) => ({ l, nombre: this.L.idioma(l), n: d.poemas.filter((p) => p.l === l).length })) : [];
+    if (!d) return [];
+    const n = new Map<string, number>(); // de una pasada: contar lengua por lengua eran cientos de miles de vueltas al arrancar
+    for (const p of d.poemas) n.set(p.l, (n.get(p.l) ?? 0) + 1);
+    return IDIOMAS.filter((l) => n.has(l)).map((l) => ({ l, nombre: this.L.idioma(l), n: n.get(l)! }));
   });
   /** En la leyenda van las ocho primeras lenguas (seis en tableta); las demas, al pedirlas o si estan filtradas. En celular se desliza y van todas. */
   protected readonly todasLasLenguas = signal(false);
+  /** Las que no caben de entrada en la tira del celular esperan a que la galaxia ya se mueva. */
+  private readonly tiraEntera = (() => { const s = signal(false); setTimeout(() => s.set(true), 3500); return s; })();
   protected readonly idiomasALaVista = computed(() => {
     const t = this.idiomas();
+    if (ancho() <= 760 && !this.tiraEntera() && this.todosVisibles()) return t.slice(0, 9);
     return t.length <= 9 || ancho() <= 760 || this.todasLasLenguas() ? t : t.filter((i, k) => k < (ancho() < 1000 ? 6 : 8) || (!this.todosVisibles() && this.esVisible(i.l)));
   });
   protected readonly total = computed(() => miles(this.datos()?.poemas.length ?? 0));
@@ -322,7 +328,7 @@ export class App implements OnDestroy {
     if (!sigue()) return;
     this.escena?.marcar(id);
     this.encuadrar();
-    if (opciones.viaje !== false) this.escena?.enfocarPlaneta(poema, this.distPlaneta(poema));
+    if (opciones.viaje !== false) { this.escena?.enfocarPlaneta(poema, this.distPlaneta(poema)); this.escena?.retener(this.hojaLista()); }
     await otroCuadro();
     if (sigue()) this.ponerEtiquetas();
   }
@@ -349,9 +355,15 @@ export class App implements OnDestroy {
       this.escena?.fijarSector(id);
       this.escena?.marcar(null);
       this.encuadrar();
-      if (opciones.viaje !== false) this.escena?.enfocar(autor.xyz, this.distSector(autor));
+      if (opciones.viaje !== false) { this.escena?.enfocar(autor.xyz, this.distSector(autor)); this.escena?.retener(this.hojaLista()); }
       return otroCuadro().then(() => { if (sigue()) this.ponerEtiquetas(); });
     });
+  }
+
+  /** Cuando la hoja abierta ya esta vestida y armada. */
+  private async hojaLista() {
+    for (let i = 0; i < 40 && (this.etapa() < 3 || document.documentElement.classList.contains('vistiendo')); i++) await otroCuadro();
+    await otroCuadro();
   }
 
   /** Su biografia y unos versos suyos para recibir a quien llega; los versos cambian en cada visita. */

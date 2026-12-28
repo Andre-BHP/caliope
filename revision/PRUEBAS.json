@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T03:57:20.105Z",
+ "fecha": "2026-12-27T06:08:08.435Z",
  "resultados": [
   {
    "prueba": "Zoom continuo con la rueda, ida y vuelta",
@@ -9,7 +9,7 @@
   {
    "prueba": "Ningun nombre ni titulo solo en chino o ruso (es)",
    "ok": true,
-   "dato": "945 textos"
+   "dato": "705 textos"
   },
   {
    "prueba": "Biografia antes de la lista, con sus fuentes",
@@ -72,11 +72,6 @@
    "dato": "AutorVelimir Jlébnikov · Велимир Хлебников1885–1922 · 8 poemas"
   },
   {
-   "prueba": "Ningun nombre ni titulo solo en chino o ruso (en)",
-   "ok": true,
-   "dato": "931 textos"
-  },
-  {
    "prueba": "Busca por nombre en chino",
    "ok": true,
    "dato": "AutorLi Bai · 李白701–762 · 19 poemas"
@@ -87,9 +82,19 @@
    "dato": ""
   },
   {
+   "prueba": "Ningun nombre ni titulo solo en chino o ruso (en)",
+   "ok": true,
+   "dato": "699 textos"
+  },
+  {
    "prueba": "AA (axe) en galaxia",
    "ok": true,
    "dato": "sin faltas"
+  },
+  {
+   "prueba": "El planeta llega a dibujarse",
+   "ok": true,
+   "dato": ""
   },
   {
    "prueba": "Busca por titulo",
@@ -100,11 +105,6 @@
    "prueba": "Enter abre el resultado",
    "ok": true,
    "dato": "#poema=it-dante-alighier-purgatorio"
-  },
-  {
-   "prueba": "El planeta llega a dibujarse",
-   "ok": true,
-   "dato": ""
   },
   {
    "prueba": "Escape sube de nivel: planeta, sector, galaxia",
@@ -134,17 +134,12 @@
   {
    "prueba": "Camino de luz entre dos idiomas",
    "ok": true,
-   "dato": "Infierno (es) > Al otro (es) > Estaba yo en un lugar alto (es) > La cruz (es) > La Pasión (es) > El paraíso perdido (es)"
+   "dato": "Infierno (es) > Al otro (es) > A un mártir (es) > El jesuita (es) > El reparto de la tierra (es) > El paraíso perdido (es)"
   },
   {
    "prueba": "Compartir copia un enlace con #",
    "ok": true,
-   "dato": "http://127.0.0.1:4316/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
-  },
-  {
-   "prueba": "AA (axe) en camino de luz",
-   "ok": true,
-   "dato": "sin faltas"
+   "dato": "http://127.0.0.1:4317/#camino=it-dante-alighier-inferno,en-john-milton-paradise-lost&poema=en-john-milton-paradise-lost"
   },
   {
    "prueba": "Buscar un verso abre su poema en ese verso",
@@ -152,14 +147,19 @@
    "dato": "{\"parte\":\"Rima LIII\",\"verso\":\"1Volverán las oscuras golondrinas\",\"vista\":true} #poema=es-gustavo-adolfo-rimas&linea=877"
   },
   {
-   "prueba": "El enlace vuelve a abrir el mismo camino",
+   "prueba": "AA (axe) en camino de luz",
    "ok": true,
-   "dato": "6 poemas"
+   "dato": "sin faltas"
   },
   {
    "prueba": "El enlace al verso vuelve a abrirlo",
    "ok": true,
    "dato": "1Volverán las oscuras golondrinas"
+  },
+  {
+   "prueba": "El enlace vuelve a abrir el mismo camino",
+   "ok": true,
+   "dato": "6 poemas"
   },
   {
    "prueba": "Entrar llega a la calle de ese verso",
@@ -187,24 +187,24 @@
    "dato": "«Mi tío, hombre de reglas honradísimas, -> cuando enfermó, y no en broma, [es]"
   },
   {
-   "prueba": "En la ciudad, «Ver original» cambia el verso",
-   "ok": true,
-   "dato": "Когда не в шутку занемог,"
-  },
-  {
    "prueba": "Llegan las estrellas por explorar",
    "ok": true,
    "dato": "28813"
   },
   {
-   "prueba": "Escape sale de la ciudad",
+   "prueba": "En la ciudad, «Ver original» cambia el verso",
    "ok": true,
-   "dato": "#poema=ru-aleksandr-push-evgenii-onegin"
+   "dato": "Когда не в шутку занемог,"
   },
   {
    "prueba": "La búsqueda las encuentra y las distingue",
    "ok": true,
    "dato": "0"
+  },
+  {
+   "prueba": "Escape sale de la ciudad",
+   "ok": true,
+   "dato": "#poema=ru-aleksandr-push-evgenii-onegin"
   },
   {
    "prueba": "Su tarjeta dice quién es y que faltan sus poemas",
@@ -242,24 +242,24 @@
    "dato": "#estrella=3046947"
   },
   {
-   "prueba": "Abre la galaxia Pintada y solo baja esa",
-   "ok": true,
-   "dato": "pintada"
-  },
-  {
-   "prueba": "Las tres galaxias se ven con nombre y lamina",
-   "ok": true,
-   "dato": "true,true,true"
-  },
-  {
    "prueba": "Llegan las estrellas por explorar en celular",
    "ok": true,
    "dato": "28813"
   },
   {
+   "prueba": "Abre la galaxia Pintada y solo baja esa",
+   "ok": true,
+   "dato": "pintada"
+  },
+  {
    "prueba": "La búsqueda las encuentra y las distingue en celular",
    "ok": true,
    "dato": "0"
+  },
+  {
+   "prueba": "Las tres galaxias se ven con nombre y lamina",
+   "ok": true,
+   "dato": "true,true,true"
   },
   {
    "prueba": "AA (axe) en el selector de galaxia",
@@ -307,14 +307,14 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "La estrella de Neruda se ve roja",
-   "ok": true,
-   "dato": "46 puntos"
-  },
-  {
    "prueba": "Cambiar de galaxia no recarga la página en celular",
    "ok": true,
    "dato": "{\"g\":\"joya\",\"sigo\":1,\"m\":\"Joya\"} joya"
+  },
+  {
+   "prueba": "La estrella de Neruda se ve roja",
+   "ok": true,
+   "dato": "48 puntos"
   },
   {
    "prueba": "Se recuerda la galaxia escogida en celular",
@@ -332,6 +332,11 @@
    "dato": "sin faltas"
   },
   {
+   "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
+   "ok": true,
+   "dato": "pueblo|mx|moderna"
+  },
+  {
    "prueba": "Neruda sin versos y con su fundación en inglés",
    "ok": true,
    "dato": "Cannot be read here yet\n\nPablo Neruda\n\n1904 – 1973\nParral, C | cabe true"
@@ -347,9 +352,34 @@
    "dato": "pueblo|mx|moderna"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: es-ramon-lopez-ve-la-suave-patria",
+   "prueba": "Poblacion segun versos, cultura y epoca: ru-aleksandr-push-evgenii-onegin",
    "ok": true,
-   "dato": "pueblo|mx|moderna"
+   "dato": "metrópoli|ru|media"
+  },
+  {
+   "prueba": "Al entrar no bajan letras de otras escrituras",
+   "ok": true,
+   "dato": ""
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: es-jose-hernandez-el-gaucho-martin-fierr",
+   "ok": true,
+   "dato": "pueblo|pampa|media"
+  },
+  {
+   "prueba": "Al abrir a Andal bajan las suyas",
+   "ok": true,
+   "dato": "Cormorant Garamond U+530-58F, U, Alegreya Sans U+530-58F, U, Cormorant Garamond U+B80-BFF, Cormorant Garamond U+B80-BFF, Cormorant Garamond U+B80-BFF, Cormorant Garamond U+B80-BFF, Cormorant Garamond U+B80-BFF, Alegreya Sans U+B80-BFF, Alegreya Sans U+B80-BFF"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: en-john-milton-paradise-lost",
+   "ok": true,
+   "dato": "metrópoli|en|antigua"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: pt-luis-vaz-de-ca-os-lusiadas",
+   "ok": true,
+   "dato": "metrópoli|pt|antigua"
   },
   {
    "prueba": "AA (axe) en creditos",
@@ -357,9 +387,9 @@
    "dato": "sin faltas"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: ru-aleksandr-push-evgenii-onegin",
+   "prueba": "Poblacion segun versos, cultura y epoca: ja-matsuo-basho-cuatro-haikus-del-cami",
    "ok": true,
-   "dato": "metrópoli|ru|media"
+   "dato": "caserío|japon|antigua"
   },
   {
    "prueba": "AA (axe) en lista de autores",
@@ -372,24 +402,24 @@
    "dato": "195 poco conocidos; 507,50,507,76,507,9"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: es-jose-hernandez-el-gaucho-martin-fierr",
-   "ok": true,
-   "dato": "pueblo|pampa|media"
-  },
-  {
    "prueba": "De la lista se viaja al autor",
    "ok": true,
    "dato": "#autor=hafez"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: en-john-milton-paradise-lost",
+   "prueba": "Poblacion segun versos, cultura y epoca: ko-kim-sowol-azaleas",
    "ok": true,
-   "dato": "metrópoli|en|antigua"
+   "dato": "caserío|corea|moderna"
   },
   {
    "prueba": "AA (axe) en lista de autores (celular)",
    "ok": true,
    "dato": "sin faltas"
+  },
+  {
+   "prueba": "Poblacion segun versos, cultura y epoca: ta-andal-tiruppavai-primer-dia",
+   "ok": true,
+   "dato": "caserío|tamil|antigua"
   },
   {
    "prueba": "Autores por lengua, lugar, epoca y poco conocidos (celular)",
@@ -402,9 +432,9 @@
    "dato": "#autor=hafez"
   },
   {
-   "prueba": "Poblacion segun versos, cultura y epoca: pt-luis-vaz-de-ca-os-lusiadas",
+   "prueba": "Poblacion segun versos, cultura y epoca: nah-anonimo-cantar-canto-otomi-de-los-mex",
    "ok": true,
-   "dato": "metrópoli|pt|antigua"
+   "dato": "caserío|nahua|antigua"
   },
   {
    "prueba": "Se lee en su lado y con su letra: ar-al-jansa-el-recuerdo-me-desvela",
@@ -414,7 +444,7 @@
   {
    "prueba": "Teclado: + acerca y Enter abre",
    "ok": true,
-   "dato": "#poema=zh-li-bai-t8077c06d"
+   "dato": "#poema=es-medardo-angel--dialogo"
   },
   {
    "prueba": "Tab recorre los controles con foco visible",
@@ -477,12 +507,17 @@
    "dato": "rtl"
   },
   {
+   "prueba": "Se adapta a 320x568, ciudad",
+   "ok": true,
+   "dato": ""
+  },
+  {
    "prueba": "Se lee en su lado y con su letra: yi-morris-rosenfe-mi-nino-fragmento",
    "ok": true,
    "dato": "rtl"
   },
   {
-   "prueba": "Se adapta a 320x568, ciudad",
+   "prueba": "Se adapta a 360x640, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -492,7 +527,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 360x640, galaxia",
+   "prueba": "Se adapta a 360x640, planeta",
    "ok": true,
    "dato": ""
   },
@@ -502,7 +537,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 360x640, planeta",
+   "prueba": "Se adapta a 360x640, ciudad",
    "ok": true,
    "dato": ""
   },
@@ -512,7 +547,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 360x640, ciudad",
+   "prueba": "Se adapta a 390x844, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -522,7 +557,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 390x844, galaxia",
+   "prueba": "Se adapta a 390x844, planeta",
    "ok": true,
    "dato": ""
   },
@@ -532,7 +567,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 390x844, planeta",
+   "prueba": "Se adapta a 390x844, ciudad",
    "ok": true,
    "dato": ""
   },
@@ -542,7 +577,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 390x844, ciudad",
+   "prueba": "Se adapta a 412x915, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -552,7 +587,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 412x915, galaxia",
+   "prueba": "Se adapta a 412x915, planeta",
    "ok": true,
    "dato": ""
   },
@@ -562,7 +597,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 412x915, planeta",
+   "prueba": "Se adapta a 412x915, ciudad",
    "ok": true,
    "dato": ""
   },
@@ -572,7 +607,7 @@
    "dato": "ltr"
   },
   {
-   "prueba": "Se adapta a 412x915, ciudad",
+   "prueba": "Se adapta a 600x960, galaxia",
    "ok": true,
    "dato": ""
   },
@@ -580,11 +615,6 @@
    "prueba": "Se lee en su lado y con su letra: uk-taras-shevchen-testamento",
    "ok": true,
    "dato": "ltr"
-  },
-  {
-   "prueba": "Se adapta a 600x960, galaxia",
-   "ok": true,
-   "dato": ""
   },
   {
    "prueba": "Se adapta a 600x960, planeta",
@@ -762,11 +792,6 @@
    "dato": ""
   },
   {
-   "prueba": "Letra al 200 % en 390x844, galaxia",
-   "ok": true,
-   "dato": "crece 2.0"
-  },
-  {
    "prueba": "Sin gráfica se ve la lista de autores",
    "ok": true,
    "dato": "{\"n\":195,\"t\":\"507 autores\",\"vacio\":false}"
@@ -780,6 +805,11 @@
    "prueba": "Sin gráfica abre un autor con sus poemas",
    "ok": true,
    "dato": "#autor=ada-cambridge"
+  },
+  {
+   "prueba": "Letra al 200 % en 390x844, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
   },
   {
    "prueba": "Letra al 200 % en 390x844, autor",
@@ -797,11 +827,6 @@
    "dato": "1142 letras, #poema=en-ada-cambridge-desesperanza"
   },
   {
-   "prueba": "Letra al 200 % en 844x390, galaxia",
-   "ok": true,
-   "dato": "crece 2.0"
-  },
-  {
    "prueba": "Sin gráfica se ve la lista de autores en celular",
    "ok": true,
    "dato": "{\"n\":195,\"t\":\"507 autores\",\"vacio\":false}"
@@ -815,6 +840,11 @@
    "prueba": "Sin gráfica abre un autor con sus poemas en celular",
    "ok": true,
    "dato": "#autor=ada-cambridge"
+  },
+  {
+   "prueba": "Letra al 200 % en 844x390, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
   },
   {
    "prueba": "Letra al 200 % en 844x390, autor",
@@ -832,11 +862,6 @@
    "dato": "1142 letras, #poema=en-ada-cambridge-desesperanza"
   },
   {
-   "prueba": "Letra al 200 % en 1440x900, galaxia",
-   "ok": true,
-   "dato": "crece 2.0"
-  },
-  {
    "prueba": "Sin gráfica se ve la lista de autores acostado",
    "ok": true,
    "dato": "{\"n\":195,\"t\":\"507 autores\",\"vacio\":false}"
@@ -850,6 +875,11 @@
    "prueba": "Sin gráfica abre un autor con sus poemas acostado",
    "ok": true,
    "dato": "#autor=ada-cambridge"
+  },
+  {
+   "prueba": "Letra al 200 % en 1440x900, galaxia",
+   "ok": true,
+   "dato": "crece 2.0"
   },
   {
    "prueba": "Letra al 200 % en 1440x900, autor",
@@ -889,12 +919,12 @@
   {
    "prueba": "Cada visita empieza junto a alguien distinto",
    "ok": true,
-   "dato": "José María Gabriel y Galán / Philippe Desportes"
+   "dato": "Juan Antonio Pérez Bonalde / Augusto dos Anjos"
   },
   {
    "prueba": "Llévame con alguien nuevo: seis sin repetir, ni dos seguidos de la misma lengua o región",
    "ok": true,
-   "dato": "julio-florez, jaim-najman-bialik, fatma-janum-kamina, sayyid-abdallah-bin-ali-bin-nasir, kishvari, sergio-corazzini"
+   "dato": "ibn-al-qaysarani, gaspar-nunez-de-arce, ahmed-shawqi, edib-harabi, juan-clemente-zenea, fanny-howie-te-rangi-pai"
   },
   {
    "prueba": "En un aparato lento la calidad baja sola, galaxia joya",
@@ -909,7 +939,7 @@
   {
    "prueba": "Al terminar un poema hay con quien seguir, y por qué",
    "ok": true,
-   "dato": "Sigue con alguien nuevo | Léon Dierx | Después del baño | También nombró las flores, en francés, hace unos 110 años."
+   "dato": "Sigue con alguien nuevo | Rubén Sevak | Duerme… | También nombró la nieve, en armenio, hace unos 110 años."
   },
   {
    "prueba": "AA (axe) en poema con sugerencia",
@@ -919,7 +949,7 @@
   {
    "prueba": "La sugerencia abre el poema de alguien no visto",
    "ok": true,
-   "dato": "fr-leon-dierx-apres-le-bain"
+   "dato": "hy-ruben-sevak-duerme"
   },
   {
    "prueba": "La lista de autores dice a cuántos se ha conocido",
@@ -944,12 +974,12 @@
   {
    "prueba": "Cada visita empieza junto a alguien distinto (celular)",
    "ok": true,
-   "dato": "Mary Jane Montano / Barcroft Boake"
+   "dato": "Tản Đà / Mamia Gurieli"
   },
   {
    "prueba": "Llévame con alguien nuevo: seis sin repetir, ni dos seguidos de la misma lengua o región (celular)",
    "ok": true,
-   "dato": "saadi, william-chapman, felicia-hemans, baha-al-din-zuhayr, jules-laforgue, aleksandre-orbeliani"
+   "dato": "phillis-wheatley, mary-jane-montano, jose-rosas-moreno, alphonse-de-lamartine, ibrahim-al-yaziyi, guerra-junqueiro"
   },
   {
    "prueba": "Los conocidos se guardan solo en el aparato (celular)",
@@ -959,7 +989,7 @@
   {
    "prueba": "Al terminar un poema hay con quien seguir, y por qué (celular)",
    "ok": true,
-   "dato": "Sigue con alguien nuevo | Mohamed Hachaichi | La bandera de la dicha | También nombró las flores, en árabe, hace unos 110 años."
+   "dato": "Sigue con alguien nuevo | Cecco Angiolieri | CXXIX: Saludos te manda tu buen Martini | También nombró la nieve, en italiano, hace unos 700 años."
   },
   {
    "prueba": "AA (axe) en poema con sugerencia (celular)",
@@ -969,7 +999,7 @@
   {
    "prueba": "La sugerencia abre el poema de alguien no visto (celular)",
    "ok": true,
-   "dato": "ar-mohamed-hachai-la-bandera-de-la-dicha"
+   "dato": "it-cecco-angiolie-cxxix-salute-manda-lo"
   },
   {
    "prueba": "La lista de autores dice a cuántos se ha conocido (celular)",
