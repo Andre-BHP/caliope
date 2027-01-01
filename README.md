@@ -4,6 +4,8 @@ Una galaxia de poemas. 2,387 poemas de dominio público de 507 autores en 50 len
 
 **Página: https://andre-bhp.github.io/caliope/**
 
+En construcción, para probarla en un teléfono de verdad: https://andre-bhp.github.io/caliope/camina/ (el mundo que camina: letras hechas del lugar; con [`?medir=1`](https://andre-bhp.github.io/caliope/camina/letras/?medir=1) mide la fluidez en el aparato y no manda nada).
+
 Antes se llamaba «Cien años luz». Calíope es la musa griega de la poesía. Cómo está hecha:
 
 - **Sector = autor.** Tres brazos en espiral. Los sectores están mezclados a propósito, sin orden alfabético, por región ni por siglo: junto a un autor con muchos poemas va uno con pocos, y dos vecinos no comparten lengua si se puede.
@@ -131,6 +133,7 @@ Volcados y API: el límite del encargo es 2 GB de descargas. Caben los volcados 
 
 ### Página
 - [Angular](https://angular.dev) (MIT) y [Three.js](https://threejs.org) (MIT). Sin bibliotecas nuevas para la galaxia por zoom: mallas instanciadas, sombreadores y lienzo 2D son de Three.js y del navegador.
+- **Blender** (GPL), con Cycles: modelado y grabado de los lugares de `public/camina/`. Las formas de las letras de roca y de árboles parten de Arial Black y Bahnschrift, de Windows, solo como imagen; esas fuentes no se incluyen.
 - Letras (SIL Open Font License, archivos `public/fuentes/OFL-*.txt`): Cormorant Garamond, IBM Plex Mono (vía [Fontsource](https://fontsource.org)) y Alegreya Sans, en latino y cirílico; Amiri para árabe, persa y urdu; EB Garamond para griego; [Noto Serif](https://fonts.google.com/noto) para armenio, georgiano, hebreo, devanagari, bengalí, tamil, japonés y coreano, partidas a lo que usan los poemas (`herramientas/letras.py`, con [fontTools](https://github.com/fonttools/fonttools), MIT) y bajadas solo al abrir a esos autores. El chino usa la letra del sistema.
 
 ### Piezas reutilizadas
