@@ -11,3 +11,5 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-wi
 .medida{position:fixed;z-index:9;inset:0;background:#051d42;padding:28px 24px;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:16px}.medida dl{margin:0;display:grid;gap:12px}.medida dt{font-size:18px;color:#cfe4f2}.medida dd{margin:0;font-size:46px;line-height:1;font-weight:500;color:#f6e6c6}.medida p{margin:0;font-size:16px}
 @media(min-width:900px){.fija{max-width:none;margin:0;padding:0 0 44px 60px;font-size:24px}.cielo .fija{padding:0 0 40px;align-items:center}.barra{padding:0 24px}.estrofa .fija{width:620px}.fija span{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.libro img,.reverso{transition:none}}
+
+.midiendo{overflow:hidden;touch-action:none}.medida h1{font-size:32px;line-height:1.1;font-weight:500;margin:0}
